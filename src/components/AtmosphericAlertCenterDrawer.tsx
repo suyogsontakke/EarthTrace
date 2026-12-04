@@ -322,7 +322,7 @@ export default function AtmosphericAlertCenterDrawer({
               >
                 <Activity className="w-3.5 h-3.5" />
                 <span>Live probes</span>
-                <span className="w-2 h-2 rounded-full bg-[#4CC38A] animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-[#4CC38A]"></span>
               </button>
             </div>
 
@@ -746,7 +746,7 @@ export default function AtmosphericAlertCenterDrawer({
             
             <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-mono">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A] animate-pulse"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A]"></span>
                 <span className="font-medium text-[#F0EBDD]">Live multi-sensor atmospheric grid</span>
               </div>
               <span className="text-[#A3A9B8] text-[11px]">Continuous MERRA-2 Fluctuation Tick</span>

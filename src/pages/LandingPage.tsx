@@ -11,7 +11,6 @@ import {
   Activity, 
   CheckCircle2, 
   TrendingUp, 
-  Sparkles, 
   CloudRain,
   Radar,
   LayoutDashboard,

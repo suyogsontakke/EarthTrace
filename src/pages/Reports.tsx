@@ -10,7 +10,6 @@ import {
   GitCompare, 
   CheckCircle2, 
   AlertTriangle, 
-  Sparkles, 
   MapPin, 
   Calendar, 
   Layers, 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import EarthObservatory3D from '../components/EarthObservatory3D';
 import { PRESET_LOCATIONS, PresetLocation } from '../lib/nasaPowerService';
-import { Globe, ArrowLeft, MapPin, Sparkles, Orbit } from 'lucide-react';
+import { Globe, ArrowLeft, MapPin, Orbit } from 'lucide-react';
 
 export default function EarthObservatoryPage() {
   const navigate = useNavigate();

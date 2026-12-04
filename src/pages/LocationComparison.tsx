@@ -17,7 +17,6 @@ import {
   Info,
   BrainCircuit,
   Sliders,
-  Sparkles,
   Download,
   ShieldCheck,
   Thermometer,
