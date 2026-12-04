@@ -248,7 +248,7 @@ export default function EarthExplorer() {
               {/* Target Location Card */}
               <div className="bg-[#151922] border border-[#252A35] rounded-lg p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-[#A3A9B8] font-semibold">Active Station</span>
+                  <span className="text-[11px] font-mono text-[#A3A9B8] font-medium">Active station</span>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[11px] font-mono text-[#4CC38A] bg-[#0E1118] px-1.5 py-0.5 rounded border border-[#252A35]">
                       PROBE ONLINE
@@ -262,7 +262,7 @@ export default function EarthExplorer() {
                     </button>
                   </div>
                 </div>
-                <div className="font-medium text-sm text-[#F0EBDD] font-space truncate">{selectedLocation.name}</div>
+                <div className="font-medium text-sm text-[#F0EBDD] truncate">{selectedLocation.name}</div>
                 <div className="text-[11px] font-mono text-[#A3A9B8]">
                   {selectedLocation.lat.toFixed(4)}°N, {selectedLocation.lon.toFixed(4)}°E
                 </div>
@@ -288,7 +288,7 @@ export default function EarthExplorer() {
               {/* Environmental Layer Selector */}
               <div className="bg-[#151922] border border-[#252A35] rounded-lg p-3 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[11px] font-mono text-[#A3A9B8] font-semibold">Atmospheric Layer</span>
+                  <span className="text-[11px] font-mono text-[#A3A9B8] font-medium">Atmospheric layer</span>
                   <span className="text-[11px] font-mono text-[#A6B7D4] font-medium">{activeLayer}</span>
                 </div>
 
@@ -315,7 +315,7 @@ export default function EarthExplorer() {
                 {/* Layer Opacity Slider */}
                 <div className="pt-2 border-t border-[#1B1F28] space-y-1 text-xs">
                   <div className="flex items-center justify-between text-[11px] font-mono text-[#A3A9B8]">
-                    <span>Layer Opacity</span>
+                    <span>Layer opacity</span>
                     <span className="text-[#F0EBDD] font-medium">{layerOpacity}%</span>
                   </div>
                   <input

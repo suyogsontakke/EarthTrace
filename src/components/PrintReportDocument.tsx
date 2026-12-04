@@ -115,12 +115,12 @@ export function PrintTimeSeriesChart({
         <div className="flex items-center gap-4 text-[11px]">
           <span className="flex items-center gap-1.5">
             <span className="w-3 h-0.5 bg-sky-700 inline-block"></span>
-            <span>Monthly Observations</span>
+            <span>Monthly observations</span>
           </span>
           {trendStart && (
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-0.5 border-t border-purple-700 border-dashed inline-block"></span>
-              <span>Fitted Trajectory</span>
+              <span>Fitted trajectory</span>
             </span>
           )}
         </div>
@@ -309,7 +309,7 @@ export function SingleReportPrintTemplate({
           </div>
         </div>
 
-        <div className="mt-3 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between text-[8px] font-mono text-slate-500">
+        <div className="mt-3 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-500">
           <span>CLASSIFICATION: {config.classification}</span>
           <span>SPONSORED BY: NASA SPACE APPS CHALLENGE 2026 · TEAM 404 ERR</span>
         </div>
@@ -329,7 +329,7 @@ export function SingleReportPrintTemplate({
         {/* Technical Target Parameters Strip */}
         <div className="bg-slate-50 border border-slate-200 rounded p-3 text-[11px] font-mono grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-slate-700">
           <div>
-            <span className="text-slate-500 block text-[11px]">Station Target</span>
+            <span className="text-slate-500 block text-[11px]">Station target</span>
             <strong className="text-slate-900">{inv.locationName}</strong>
           </div>
           <div>
@@ -337,11 +337,11 @@ export function SingleReportPrintTemplate({
             <span>{inv.lat.toFixed(4)}°N, {inv.lon.toFixed(4)}°E ({inv.elevationMeters ?? 'N/A'}m)</span>
           </div>
           <div>
-            <span className="text-slate-500 block text-[11px]">Target Parameter</span>
+            <span className="text-slate-500 block text-[11px]">Target parameter</span>
             <strong className="text-slate-900">{inv.parameterName} ({inv.units})</strong>
           </div>
           <div>
-            <span className="text-slate-500 block text-[11px]">Temporal Horizon</span>
+            <span className="text-slate-500 block text-[11px]">Temporal horizon</span>
             <span>{inv.startYear} – {inv.endYear} ({inv.points.length} Mo)</span>
           </div>
         </div>
@@ -349,7 +349,7 @@ export function SingleReportPrintTemplate({
 
       {/* 3. Section 1.0: Executive Abstract & Synthesis */}
       <div className="mb-6 print-keep-together space-y-2">
-        <h2 className="text-xs font-mono font-medium text-slate-900 border-b border-slate-300 pb-1">
+        <h2 className="text-xs font-medium text-slate-900 border-b border-slate-300 pb-1">
           1.0 Executive Abstract & Empirical Synthesis
         </h2>
         
@@ -376,13 +376,13 @@ export function SingleReportPrintTemplate({
 
       {/* 4. Section 2.0: Empirical Observations & Statistical Diagnostic Matrix */}
       <div className="mb-6 print-keep-together space-y-2">
-        <h2 className="text-xs font-mono font-medium text-slate-900 border-b border-slate-300 pb-1">
+        <h2 className="text-xs font-medium text-slate-900 border-b border-slate-300 pb-1">
           2.0 Observational Data & Non-Parametric Statistics
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-slate-900 text-xs">
           <div className="bg-slate-50 border border-slate-200 p-2.5 rounded">
-            <div className="text-[11px] text-slate-500">Mean Telemetry</div>
+            <div className="text-[11px] text-slate-500">Mean telemetry</div>
             <div className="text-sm font-medium text-slate-900 mt-0.5 tabular-nums">
               {inv.stats.mean.toFixed(2)} <span className="text-[11px] font-normal text-slate-500">{inv.units}</span>
             </div>
@@ -390,7 +390,7 @@ export function SingleReportPrintTemplate({
           </div>
 
           <div className="bg-slate-50 border border-slate-200 p-2.5 rounded">
-            <div className="text-[11px] text-slate-500">Extrema Range</div>
+            <div className="text-[11px] text-slate-500">Extrema range</div>
             <div className="text-sm font-medium text-slate-900 mt-0.5 tabular-nums">
               {inv.stats.min.toFixed(1)} – {inv.stats.max.toFixed(1)}
             </div>
@@ -411,7 +411,7 @@ export function SingleReportPrintTemplate({
             <div className={`text-sm font-medium mt-0.5 tabular-nums ${inv.mannKendall.pValue < 0.05 ? 'text-emerald-700' : 'text-slate-700'}`}>
               p = {inv.mannKendall.pValue.toFixed(4)}
             </div>
-            <div className="text-[11px] font-semibold text-slate-600">
+            <div className="text-[11px] font-medium text-slate-600">
               {inv.mannKendall.pValue < 0.05 ? 'Significant (α < 0.05)' : 'Not Significant'}
             </div>
           </div>
@@ -422,34 +422,34 @@ export function SingleReportPrintTemplate({
           <table className="w-full text-left font-mono text-[11px] border border-slate-200 mt-2">
             <thead className="bg-slate-100 text-slate-700">
               <tr>
-                <th className="py-1.5 px-2.5 border-b border-slate-200">Statistical Parameter</th>
-                <th className="py-1.5 px-2.5 border-b border-slate-200 text-right">Computed Value</th>
-                <th className="py-1.5 px-2.5 border-b border-slate-200">Scientific Interpretation</th>
+                <th className="py-1.5 px-2.5 border-b border-slate-200">Statistical parameter</th>
+                <th className="py-1.5 px-2.5 border-b border-slate-200 text-right">Computed value</th>
+                <th className="py-1.5 px-2.5 border-b border-slate-200">Scientific interpretation</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 text-slate-800">
               <tr>
-                <td className="py-1.5 px-2.5 font-semibold">Sen's Slope Rate per Year</td>
+                <td className="py-1.5 px-2.5 font-medium">Sen's Slope Rate per Year</td>
                 <td className="py-1.5 px-2.5 text-right tabular-nums">{inv.regression.trendPerYear.toFixed(4)} {inv.units}/yr</td>
                 <td className="py-1.5 px-2.5">Non-parametric linear rate of change over time series</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2.5 font-semibold">95% Confidence Interval for Slope</td>
+                <td className="py-1.5 px-2.5 font-medium">95% Confidence Interval for Slope</td>
                 <td className="py-1.5 px-2.5 text-right tabular-nums">[{inv.regression.ciSlope[0].toFixed(3)}, {inv.regression.ciSlope[1].toFixed(3)}]</td>
                 <td className="py-1.5 px-2.5">Empirical bounds under standard Gaussian assumption</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2.5 font-semibold">Mann-Kendall S-Statistic</td>
+                <td className="py-1.5 px-2.5 font-medium">Mann-Kendall S-Statistic</td>
                 <td className="py-1.5 px-2.5 text-right tabular-nums">{inv.mannKendall.s}</td>
                 <td className="py-1.5 px-2.5">Sum of relative pairwise signs across monotonic chronology</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2.5 font-semibold">Standardized Test Statistic (Z)</td>
+                <td className="py-1.5 px-2.5 font-medium">Standardized Test Statistic (Z)</td>
                 <td className="py-1.5 px-2.5 text-right tabular-nums">{inv.mannKendall.z.toFixed(2)}</td>
                 <td className="py-1.5 px-2.5">Standard score compared against critical value Z_0.025 = ±1.96</td>
               </tr>
               <tr>
-                <td className="py-1.5 px-2.5 font-semibold">Trend Classification</td>
+                <td className="py-1.5 px-2.5 font-medium">Trend classification</td>
                 <td className="py-1.5 px-2.5 text-right font-medium">{inv.classification}</td>
                 <td className="py-1.5 px-2.5">
                   {inv.mannKendall.pValue < 0.05 
@@ -464,7 +464,7 @@ export function SingleReportPrintTemplate({
 
       {/* 5. Section 3.0: High-Resolution Scalable Vector Graph */}
       <div className="mb-6 print-keep-together space-y-2">
-        <h2 className="text-xs font-mono font-medium text-slate-900 border-b border-slate-300 pb-1">
+        <h2 className="text-xs font-medium text-slate-900 border-b border-slate-300 pb-1">
           3.0 Time-Series Graphic Telemetry
         </h2>
         
@@ -480,14 +480,14 @@ export function SingleReportPrintTemplate({
       {/* 6. Section 4.0: Atmospheric Physics & Environmental Dynamics */}
       {config.includeAiInsight && inv.aiInsight && (
         <div className="mb-6 print-keep-together space-y-2">
-          <h2 className="text-xs font-mono font-medium text-slate-900 border-b border-slate-300 pb-1">
+          <h2 className="text-xs font-medium text-slate-900 border-b border-slate-300 pb-1">
             4.0 Atmospheric Physics & Planetary Boundary Layer Dynamics
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1">
               <div className="text-[11px] font-mono font-medium text-slate-900">
-                Environmental & Exposure Meaning
+                Environmental & exposure meaning
               </div>
               <p className="text-slate-800 leading-relaxed font-serif">
                 {inv.aiInsight.environmentalMeaning}
@@ -496,7 +496,7 @@ export function SingleReportPrintTemplate({
 
             <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-1">
               <div className="text-[11px] font-mono font-medium text-slate-900">
-                Observed Spatial & Magnitude Dynamics
+                Observed spatial & magnitude dynamics
               </div>
               <p className="text-slate-800 leading-relaxed font-serif">
                 {inv.aiInsight.howMuchChanged}
@@ -509,7 +509,7 @@ export function SingleReportPrintTemplate({
       {/* 7. Section 5.0: Limitations & Sensor Uncertainty */}
       {config.includeMethodology && (
         <div className="mb-6 print-keep-together space-y-2">
-          <h2 className="text-xs font-mono font-medium text-slate-900 border-b border-slate-300 pb-1">
+          <h2 className="text-xs font-medium text-slate-900 border-b border-slate-300 pb-1">
             5.0 Data Limitations, Sensor Calibration & Uncertainty
           </h2>
 
@@ -536,7 +536,7 @@ export function SingleReportPrintTemplate({
       {displayPoints.length > 0 && (
         <div className="mb-6 space-y-2">
           <div className="flex items-center justify-between border-b border-slate-300 pb-1">
-            <h2 className="text-xs font-mono font-medium text-slate-900">
+            <h2 className="text-xs font-medium text-slate-900">
               6.0 Empirical Observations Chronological Dataset ({displayPoints.length} Records)
             </h2>
             <span className="text-[11px] font-mono text-slate-500">
@@ -549,10 +549,10 @@ export function SingleReportPrintTemplate({
               <tr>
                 <th className="py-1 px-2 border-b border-slate-200 text-center w-10">#</th>
                 <th className="py-1 px-2 border-b border-slate-200">Month / Year</th>
-                <th className="py-1 px-2 border-b border-slate-200">Period Code</th>
-                <th className="py-1 px-2 border-b border-slate-200 text-right">Observed Value</th>
+                <th className="py-1 px-2 border-b border-slate-200">Period code</th>
+                <th className="py-1 px-2 border-b border-slate-200 text-right">Observed value</th>
                 <th className="py-1 px-2 border-b border-slate-200 text-right">Δ from Mean</th>
-                <th className="py-1 px-2 border-b border-slate-200">Anomaly Classification</th>
+                <th className="py-1 px-2 border-b border-slate-200">Anomaly classification</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-800">
@@ -564,7 +564,7 @@ export function SingleReportPrintTemplate({
                 return (
                   <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
                     <td className="py-1 px-2 text-center text-slate-500 tabular-nums">{idx + 1}</td>
-                    <td className="py-1 px-2 font-semibold text-slate-900">{pt.dateLabel}</td>
+                    <td className="py-1 px-2 font-medium text-slate-900">{pt.dateLabel}</td>
                     <td className="py-1 px-2 text-slate-600">{pt.period}</td>
                     <td className="py-1 px-2 text-right font-medium tabular-nums">
                       {pt.value.toFixed(2)}
@@ -607,33 +607,33 @@ export function SingleReportPrintTemplate({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono text-slate-800 pt-2">
             <div className="border border-slate-300 rounded p-3 space-y-3">
-              <div className="text-[11px] text-slate-500">Lead Investigator</div>
+              <div className="text-[11px] text-slate-500">Lead investigator</div>
               <div className="font-serif text-sm text-slate-950 font-medium border-b border-slate-300 pb-1">
                 {config.leadAuthor.split(',')[0]}
               </div>
               <div className="text-[11px] text-slate-600">
-                Atmospheric Modeling Division <br />
+                Atmospheric modeling division <br />
                 Date: {new Date().toLocaleDateString()}
               </div>
             </div>
 
             <div className="border border-slate-300 rounded p-3 space-y-3">
-              <div className="text-[11px] text-slate-500">Scientific Quality Assurance</div>
+              <div className="text-[11px] text-slate-500">Scientific quality assurance</div>
               <div className="font-serif text-sm text-slate-950 font-medium border-b border-slate-300 pb-1">
                 Dr. Marcus Thorne
               </div>
               <div className="text-[11px] text-slate-600">
-                Earth Data Custodian & Verification <br />
+                Earth data custodian & verification <br />
                 Status: VERIFIED & NOMINAL
               </div>
             </div>
 
             <div className="border border-slate-300 rounded p-3 space-y-2 bg-slate-50">
-              <div className="text-[11px] text-slate-500">Data Provenance Seal</div>
+              <div className="text-[11px] text-slate-500">Data provenance seal</div>
               <div className="text-[11px] text-slate-700 space-y-0.5">
                 <div>Source: {inv.source}</div>
                 <div>Retrieved: {inv.retrievedAt}</div>
-                <div className="font-mono text-[8px] text-slate-500 break-all pt-1">
+                <div className="font-mono text-[11px] text-slate-500 break-all pt-1">
                   SHA-256: {inv.id}-NASA-TM-2026-VERIFIED
                 </div>
               </div>
@@ -643,7 +643,7 @@ export function SingleReportPrintTemplate({
       )}
 
       {/* 10. Running Print Footer */}
-      <div className="mt-8 pt-3 border-t border-slate-200 flex items-center justify-between text-[8px] font-mono text-slate-500">
+      <div className="mt-8 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-500">
         <span>NASA Technical Memorandum · EARTH TRACE Planetary Intelligence Systems</span>
         <span>Page 1 of Document · Official Record</span>
         <span>NASA Space Apps Challenge 2026</span>
@@ -705,14 +705,14 @@ export function ComparativeReportPrintTemplate({
 
       {/* Comparative Matrix Table */}
       <div className="mb-6 space-y-2">
-        <h2 className="text-xs font-mono font-medium text-slate-900 border-b border-slate-300 pb-1">
-          Comparative Empirical Metrics
+        <h2 className="text-xs font-medium text-slate-900 border-b border-slate-300 pb-1">
+          Comparative empirical metrics
         </h2>
 
         <table className="w-full text-left font-mono text-xs border border-slate-200">
           <thead className="bg-slate-100 text-slate-700 text-[11px]">
             <tr>
-              <th className="py-2 px-3 border-b border-slate-200">Analytical Metric</th>
+              <th className="py-2 px-3 border-b border-slate-200">Analytical metric</th>
               <th className="py-2 px-3 border-b border-slate-200 text-sky-800 font-medium">
                 Station A: {invA.locationName}
               </th>
@@ -724,19 +724,19 @@ export function ComparativeReportPrintTemplate({
           </thead>
           <tbody className="divide-y divide-slate-200 text-slate-800 text-[11px]">
             <tr>
-              <td className="py-2 px-3 font-semibold">Coordinates & Elevation</td>
+              <td className="py-2 px-3 font-medium">Coordinates & elevation</td>
               <td className="py-2 px-3">{invA.lat.toFixed(2)}°N, {invA.lon.toFixed(2)}°E ({invA.elevationMeters ?? 'N/A'}m)</td>
               <td className="py-2 px-3">{invB.lat.toFixed(2)}°N, {invB.lon.toFixed(2)}°E ({invB.elevationMeters ?? 'N/A'}m)</td>
               <td className="py-2 px-3 text-right text-slate-500">—</td>
             </tr>
             <tr>
-              <td className="py-2 px-3 font-semibold">Parameter Examined</td>
+              <td className="py-2 px-3 font-medium">Parameter examined</td>
               <td className="py-2 px-3">{invA.parameterName} ({invA.units})</td>
               <td className="py-2 px-3">{invB.parameterName} ({invB.units})</td>
               <td className="py-2 px-3 text-right text-slate-500">—</td>
             </tr>
             <tr className="bg-slate-50/50">
-              <td className="py-2 px-3 font-semibold">Mean Concentration</td>
+              <td className="py-2 px-3 font-medium">Mean concentration</td>
               <td className="py-2 px-3 font-medium tabular-nums">{invA.stats.mean.toFixed(2)} {invA.units}</td>
               <td className="py-2 px-3 font-medium tabular-nums">{invB.stats.mean.toFixed(2)} {invB.units}</td>
               <td className="py-2 px-3 text-right font-medium tabular-nums">
@@ -744,7 +744,7 @@ export function ComparativeReportPrintTemplate({
               </td>
             </tr>
             <tr>
-              <td className="py-2 px-3 font-semibold">Decadal Sen's Slope</td>
+              <td className="py-2 px-3 font-medium">Decadal Sen's Slope</td>
               <td className="py-2 px-3 tabular-nums">{invA.regression.trendPerDecade.toFixed(2)} {invA.units}/dec</td>
               <td className="py-2 px-3 tabular-nums">{invB.regression.trendPerDecade.toFixed(2)} {invB.units}/dec</td>
               <td className="py-2 px-3 text-right tabular-nums">
@@ -752,17 +752,17 @@ export function ComparativeReportPrintTemplate({
               </td>
             </tr>
             <tr className="bg-slate-50/50">
-              <td className="py-2 px-3 font-semibold">Mann-Kendall Significance</td>
-              <td className="py-2 px-3 font-semibold">
+              <td className="py-2 px-3 font-medium">Mann-Kendall significance</td>
+              <td className="py-2 px-3 font-medium">
                 p = {invA.mannKendall.pValue.toFixed(4)} ({invA.mannKendall.pValue < 0.05 ? 'Significant' : 'Non-Sig'})
               </td>
-              <td className="py-2 px-3 font-semibold">
+              <td className="py-2 px-3 font-medium">
                 p = {invB.mannKendall.pValue.toFixed(4)} ({invB.mannKendall.pValue < 0.05 ? 'Significant' : 'Non-Sig'})
               </td>
               <td className="py-2 px-3 text-right text-slate-500">—</td>
             </tr>
             <tr>
-              <td className="py-2 px-3 font-semibold">Peak Exposure Range</td>
+              <td className="py-2 px-3 font-medium">Peak exposure range</td>
               <td className="py-2 px-3 tabular-nums">{invA.stats.min.toFixed(1)} to {invA.stats.max.toFixed(1)}</td>
               <td className="py-2 px-3 tabular-nums">{invB.stats.min.toFixed(1)} to {invB.stats.max.toFixed(1)}</td>
               <td className="py-2 px-3 text-right tabular-nums">

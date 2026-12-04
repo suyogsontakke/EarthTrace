@@ -249,15 +249,9 @@ export default function Reports() {
         {/* Top Window Control Bar */}
         <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-[#0E1118] rounded-md border border-[#1B1F28]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F0B44D]"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A]"></span>
-            </div>
-            <div className="h-4 w-px bg-[#252A35]"></div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-medium text-[#F0EBDD]">EARTH SYSTEM SCIENTIFIC REPORTS</span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0E1118] text-[#A6B7D4] border border-[#252A35] font-semibold">
+              <span className="text-xs font-mono font-medium text-[#F0EBDD]">Earth system scientific reports</span>
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0E1118] text-[#A6B7D4] border border-[#252A35] font-medium">
                 NASA TM FORMAT
               </span>
             </div>
@@ -286,7 +280,7 @@ export default function Reports() {
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Technical Dossier</span>
+              <span>Technical dossier</span>
             </button>
             <button
               onClick={() => setActiveTab('compare')}
@@ -297,7 +291,7 @@ export default function Reports() {
               }`}
             >
               <GitCompare className="w-3.5 h-3.5" />
-              <span>Comparative Dossier</span>
+              <span>Comparative dossier</span>
             </button>
             <button
               onClick={() => setActiveTab('new')}
@@ -308,7 +302,7 @@ export default function Reports() {
               }`}
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Compile Report</span>
+              <span>Compile report</span>
             </button>
           </div>
         </div>
@@ -337,7 +331,7 @@ export default function Reports() {
                 onChange={(e) => setVariableFilter(e.target.value)}
                 className="bg-[#0E1118] border border-[#252A35] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
               >
-                <option value="ALL">All Environmental Layers</option>
+                <option value="ALL">All environmental layers</option>
                 {Object.values(NASA_PARAMETERS).map(p => (
                   <option key={p.key} value={p.key}>{p.name}</option>
                 ))}
@@ -360,7 +354,7 @@ export default function Reports() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#11141C] text-[#A6B7D4] border border-[#252A35] font-semibold">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#11141C] text-[#A6B7D4] border border-[#252A35] font-medium">
                       {inv.parameterName}
                     </span>
                     <button
@@ -495,13 +489,13 @@ export default function Reports() {
             {/* Observational Statistics Matrix */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3">
-                <div className="text-[11px] font-mono text-[#7A8296]">Mean Value</div>
+                <div className="text-[11px] font-mono text-[#7A8296]">Mean value</div>
                 <div className="text-lg font-mono font-medium text-[#F0EBDD] mt-0.5">
                   {selectedInvestigation.stats.mean.toFixed(2)} {selectedInvestigation.units}
                 </div>
               </div>
               <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3">
-                <div className="text-[11px] font-mono text-[#7A8296]">Decadal Trend Rate</div>
+                <div className="text-[11px] font-mono text-[#7A8296]">Decadal trend rate</div>
                 <div className="text-lg font-mono font-medium text-[#A6B7D4] mt-0.5">
                   {selectedInvestigation.regression.trendPerDecade > 0 ? '+' : ''}{selectedInvestigation.regression.trendPerDecade.toFixed(2)} {selectedInvestigation.units}/dec
                 </div>
@@ -552,9 +546,9 @@ export default function Reports() {
       {activeTab === 'compare' && (
         <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
-            <h3 className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-2">
+            <h3 className="text-xs font-medium text-[#F0EBDD] flex items-center gap-2">
               <GitCompare className="w-4 h-4 text-[#A6B7D4]" />
-              Cross-Report Comparative Synthesis
+              Cross-report comparative synthesis
             </h3>
             <button
               onClick={() => handleOpenPrintModal(undefined, 'compare')}
@@ -601,22 +595,22 @@ export default function Reports() {
                 </thead>
                 <tbody className="divide-y divide-[#252A35]/60 text-[#A3A9B8]">
                   <tr>
-                    <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Variable</td>
+                    <td className="py-2 px-3 font-medium text-[#F0EBDD]">Variable</td>
                     <td className="py-2 px-3 text-[#A6B7D4]">{invA.parameterName}</td>
                     <td className="py-2 px-3 text-[#A3A9B8]">{invB.parameterName}</td>
                   </tr>
                   <tr>
-                    <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Mean Value</td>
+                    <td className="py-2 px-3 font-medium text-[#F0EBDD]">Mean value</td>
                     <td className="py-2 px-3 font-medium text-[#F0EBDD]">{invA.stats.mean.toFixed(2)} {invA.units}</td>
                     <td className="py-2 px-3 font-medium text-[#F0EBDD]">{invB.stats.mean.toFixed(2)} {invB.units}</td>
                   </tr>
                   <tr>
-                    <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Decadal Trend</td>
+                    <td className="py-2 px-3 font-medium text-[#F0EBDD]">Decadal trend</td>
                     <td className="py-2 px-3 text-[#A6B7D4]">{invA.regression.trendPerDecade.toFixed(2)} / dec</td>
                     <td className="py-2 px-3 text-[#A3A9B8]">{invB.regression.trendPerDecade.toFixed(2)} / dec</td>
                   </tr>
                   <tr>
-                    <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Significance</td>
+                    <td className="py-2 px-3 font-medium text-[#F0EBDD]">Significance</td>
                     <td className="py-2 px-3">{invA.mannKendall.pValue < 0.05 ? 'Significant' : 'Not Significant'}</td>
                     <td className="py-2 px-3">{invB.mannKendall.pValue < 0.05 ? 'Significant' : 'Not Significant'}</td>
                   </tr>
@@ -631,15 +625,15 @@ export default function Reports() {
       {activeTab === 'new' && (
         <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 space-y-4 max-w-3xl mx-auto">
           <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
-            <h3 className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-2">
+            <h3 className="text-xs font-medium text-[#F0EBDD] flex items-center gap-2">
               <Plus className="w-4 h-4 text-[#A6B7D4]" />
-              Compile New Technical Investigation
+              Compile new technical investigation
             </h3>
           </div>
 
           <form onSubmit={handleCreateNew} className="space-y-4 font-mono text-xs">
             <div className="space-y-1">
-              <label className="text-[#A3A9B8]">Target Geographical Station</label>
+              <label className="text-[#A3A9B8]">Target geographical station</label>
               <select
                 value={newPresetIdx}
                 onChange={(e) => setNewPresetIdx(Number(e.target.value))}
@@ -652,7 +646,7 @@ export default function Reports() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[#A3A9B8]">Environmental Parameter</label>
+              <label className="text-[#A3A9B8]">Environmental parameter</label>
               <select
                 value={newParamKey}
                 onChange={(e) => setNewParamKey(e.target.value)}
@@ -666,7 +660,7 @@ export default function Reports() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[#A3A9B8]">Start Year</label>
+                <label className="text-[#A3A9B8]">Start year</label>
                 <select
                   value={newStartYear}
                   onChange={(e) => setNewStartYear(Number(e.target.value))}
@@ -676,7 +670,7 @@ export default function Reports() {
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-[#A3A9B8]">End Year</label>
+                <label className="text-[#A3A9B8]">End year</label>
                 <select
                   value={newEndYear}
                   onChange={(e) => setNewEndYear(Number(e.target.value))}
@@ -744,7 +738,7 @@ export default function Reports() {
                   <span className="text-xs font-mono font-medium text-[#F0EBDD]">
                     NASA TECHNICAL MEMORANDUM · PRINT & PDF STUDIO
                   </span>
-                  <span className="px-1.5 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/50 rounded text-[11px] font-mono font-semibold">
+                  <span className="px-1.5 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/50 rounded text-[11px] font-mono font-medium">
                     VECTOR 300+ DPI
                   </span>
                 </div>
@@ -792,7 +786,7 @@ export default function Reports() {
             <div className="w-full lg:w-96 bg-[#11141C] border-b lg:border-b-0 lg:border-r border-[#252A35] p-4 overflow-y-auto space-y-4 shrink-0 text-xs font-mono">
               <div className="flex items-center gap-1.5 text-[#A6B7D4] font-medium text-[11px] pb-2 border-b border-[#252A35]">
                 <Sliders className="w-3.5 h-3.5" />
-                <span>Document Parameters & Formatting</span>
+                <span>Document parameters & formatting</span>
               </div>
 
               {/* Lead Author */}
@@ -809,7 +803,7 @@ export default function Reports() {
 
               {/* Affiliation */}
               <div className="space-y-1">
-                <label className="text-[#A3A9B8] text-[11px]">Institutional Affiliation</label>
+                <label className="text-[#A3A9B8] text-[11px]">Institutional affiliation</label>
                 <input
                   type="text"
                   value={printConfig.affiliation}
@@ -828,14 +822,14 @@ export default function Reports() {
                   className="w-full bg-[#0E1118] border border-[#252A35] focus:border-[#A6B7D4] rounded px-2.5 py-1.5 text-[#F0EBDD] text-xs outline-none"
                 >
                   <option value="APPROVED FOR PUBLIC RELEASE · DISTRIBUTION UNLIMITED">Approved for Public Release (NASA Open Data)</option>
-                  <option value="TECHNICAL ASSESSMENT · PROVISIONAL WORKING PAPER">Provisional Working Paper</option>
+                  <option value="TECHNICAL ASSESSMENT · PROVISIONAL WORKING PAPER">Provisional working paper</option>
                   <option value="OFFICIAL SCIENTIFIC ARCHIVE · NASA-TM-2026">Official Scientific Archive (NASA-TM)</option>
                 </select>
               </div>
 
               {/* Table Rows Option */}
               <div className="space-y-1">
-                <label className="text-[#A3A9B8] text-[11px]">Chronological Data Table</label>
+                <label className="text-[#A3A9B8] text-[11px]">Chronological data table</label>
                 <select
                   value={printConfig.tableRowsOption}
                   onChange={(e) => setPrintConfig(prev => ({ ...prev, tableRowsOption: e.target.value as any }))}
@@ -858,7 +852,7 @@ export default function Reports() {
                     onChange={(e) => setPrintConfig(prev => ({ ...prev, includeRegression: e.target.checked }))}
                     className="rounded border-[#252A35] accent-[#A6B7D4]"
                   />
-                  <span>Statistical Regression Diagnostic Table</span>
+                  <span>Statistical regression diagnostic table</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer text-[#A3A9B8] hover:text-[#F0EBDD]">
@@ -868,7 +862,7 @@ export default function Reports() {
                     onChange={(e) => setPrintConfig(prev => ({ ...prev, includeAiInsight: e.target.checked }))}
                     className="rounded border-[#252A35] accent-[#A6B7D4]"
                   />
-                  <span>Planetary Boundary Layer & Physics Notes</span>
+                  <span>Planetary boundary layer & physics notes</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer text-[#A3A9B8] hover:text-[#F0EBDD]">
@@ -878,7 +872,7 @@ export default function Reports() {
                     onChange={(e) => setPrintConfig(prev => ({ ...prev, includeMethodology: e.target.checked }))}
                     className="rounded border-[#252A35] accent-[#A6B7D4]"
                   />
-                  <span>Sensor Calibration & Grid Limitations</span>
+                  <span>Sensor calibration & grid limitations</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer text-[#A3A9B8] hover:text-[#F0EBDD]">
@@ -888,7 +882,7 @@ export default function Reports() {
                     onChange={(e) => setPrintConfig(prev => ({ ...prev, includeSignature: e.target.checked }))}
                     className="rounded border-[#252A35] accent-[#A6B7D4]"
                   />
-                  <span>Institutional Clearance & Signature Seal</span>
+                  <span>Institutional clearance & signature seal</span>
                 </label>
               </div>
 

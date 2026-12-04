@@ -374,8 +374,8 @@ export default function AtmosphericColumn3D({
       <div className="w-full lg:w-80 space-y-4 shrink-0 flex flex-col justify-between">
         <div className="space-y-4">
           <div>
-            <div className="text-xs font-mono text-[#A6B7D4]">Atmospheric Physics Deck</div>
-            <h3 className="text-base font-medium text-[#F0EBDD] mt-0.5">Boundary Layer & Scavenging</h3>
+            <div className="text-xs font-mono text-[#A6B7D4]">Atmospheric physics deck</div>
+            <h3 className="text-base font-medium text-[#F0EBDD] mt-0.5">Boundary layer & scavenging</h3>
             <p className="text-xs text-[#A3A9B8] mt-1 leading-relaxed">
               Adjust meteorological forcing parameters to see how nocturnal temperature inversions trap particulate matter close to breathing level.
             </p>
@@ -451,7 +451,7 @@ export default function AtmosphericColumn3D({
           {/* Toggle: Precipitation Wet Scavenging */}
           <button
             onClick={() => setIsRaining(!isRaining)}
-            className={`w-full py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer border ${
+            className={`w-full py-2.5 px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition cursor-pointer border ${
               isRaining 
                 ? 'bg-[#A6B7D4] text-[#0B0D14] border-[#A6B7D4] font-medium shadow-sm' 
                 : 'bg-[#11141C] text-[#A3A9B8] border-[#252A35] hover:border-[#343A47] hover:text-[#F0EBDD]'
@@ -475,7 +475,7 @@ export default function AtmosphericColumn3D({
               }}
               className="px-2 py-1 bg-[#11141C] hover:bg-[#1A1E28] text-[11px] text-[#E5484D] rounded border border-[#E5484D]/40 text-left font-mono"
             >
-              Winter Smog Trap
+              Winter smog trap
             </button>
             <button
               onClick={() => {
@@ -486,7 +486,7 @@ export default function AtmosphericColumn3D({
               }}
               className="px-2 py-1 bg-[#11141C] hover:bg-[#1A1E28] text-[11px] text-[#A6B7D4] rounded border border-[#252A35] text-left font-mono"
             >
-              Monsoon Washout
+              Monsoon washout
             </button>
           </div>
         </div>

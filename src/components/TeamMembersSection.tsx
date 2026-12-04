@@ -136,7 +136,7 @@ export default function TeamMembersSection({
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-[#0E1118] text-[#A6B7D4] p-6 text-center">
                       <Users className="w-12 h-12 mb-2 opacity-75" />
-                      <span className="text-base font-medium text-[#F0EBDD] font-space">
+                      <span className="text-base font-medium text-[#F0EBDD]">
                         {member.name}
                       </span>
                     </div>

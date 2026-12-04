@@ -36,6 +36,7 @@ import {
   FileText,
   Sliders
 } from 'lucide-react';
+import ObsDot from '../components/ObsDot';
 import ArcGauge from '../components/ArcGauge';
 import { 
   fetchNasaLocationData, 
@@ -347,8 +348,8 @@ export default function OverviewDashboard() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3 text-xs">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#A6B7D4]"></span>
-              <h2 className="text-sm font-semibold text-[#F0EBDD] tracking-tight font-space">
-                Geographical Earth Intelligence Map
+              <h2 className="text-sm font-medium text-[#F0EBDD]">
+                Geographical Earth intelligence map
               </h2>
               <span className="text-[11px] text-[#A3A9B8] hidden sm:inline">
                 · MERRA-2 Multi-Sensor Assimilation
@@ -429,7 +430,7 @@ export default function OverviewDashboard() {
                 >
                   <div className="flex items-center gap-1.5 font-medium text-[#F0EBDD] text-[11px]">
                     <Layers className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                    <span>Environmental Layers</span>
+                    <span>Environmental layers</span>
                   </div>
                   <span className="text-[11px] text-[#A3A9B8] hover:text-[#F0EBDD]">
                     {isLayersPanelOpen ? 'Collapse' : 'Configure'}
@@ -484,97 +485,50 @@ export default function OverviewDashboard() {
             </div>
           </div>
 
-          {/* Telemetry Gauges Deck (Under Map) */}
-          <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-            <div className="flex flex-col items-center">
-              <ArcGauge
-                value={latestWind}
-                min={0}
-                max={15}
-                label="WIND"
-                sublabel="Ventilation"
-                unit="m/s"
-                color="#A6B7D4"
-                size={70}
-              />
-              <div className="text-[11px] font-mono text-[#A3A9B8] mt-0.5">{(latestWind * 1.5).toFixed(1)} m/s gust</div>
+          {/* Current conditions */}
+          <div className="bg-[#11141C] border border-[#1B1F28] rounded-xl p-4">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-4 text-center">
+            <div className="flex flex-col items-center gap-1">
+              <ArcGauge value={latestWind} min={0} max={15} label="Wind" unit="m/s" color="#A6B7D4" size={72} />
+              <ObsDot observed={true} />
+              <div className="text-xs text-[#7A8296]">{(latestWind * 1.5).toFixed(1)} m/s gust</div>
             </div>
-
-            <div className="flex flex-col items-center">
-              <ArcGauge
-                value={latestPrecip}
-                min={0}
-                max={25}
-                label="RAIN"
-                sublabel="Scavenging"
-                unit="mm"
-                color="#8296B5"
-                size={70}
-              />
-              <div className="text-[11px] font-mono text-[#A3A9B8] mt-0.5">{latestPrecip > 0.5 ? 'Active Washout' : 'Dry Period'}</div>
+            <div className="flex flex-col items-center gap-1">
+              <ArcGauge value={latestPrecip} min={0} max={25} label="Rain" unit="mm" color="#A6B7D4" size={72} />
+              <ObsDot observed={true} />
+              <div className="text-xs text-[#7A8296]">{latestPrecip > 0.5 ? 'Active washout' : 'Dry period'}</div>
             </div>
-
-            <div className="flex flex-col items-center">
-              <ArcGauge
-                value={1012}
-                min={950}
-                max={1050}
-                label="PRESSURE"
-                sublabel="Barometric"
-                unit="hPa"
-                color="#A3A9B8"
-                size={70}
-              />
-              <div className="text-[11px] font-mono text-[#A3A9B8] mt-0.5">1012 hPa Steady</div>
+            <div className="flex flex-col items-center gap-1">
+              <ArcGauge value={1012} min={950} max={1050} label="Pressure" unit="hPa" color="#A6B7D4" size={72} />
+              <ObsDot observed={false} />
+              <div className="text-xs text-[#7A8296]">Steady</div>
             </div>
-
-            <div className="flex flex-col items-center">
-              <ArcGauge
-                value={42}
-                min={0}
-                max={100}
-                label="HUMIDITY"
-                sublabel="2m Relative"
-                unit="%"
-                color="#4CC38A"
-                size={70}
-              />
-              <div className="text-[11px] font-mono text-[#A3A9B8] mt-0.5">Dew Point 14°C</div>
+            <div className="flex flex-col items-center gap-1">
+              <ArcGauge value={42} min={0} max={100} label="Humidity" unit="%" color="#A6B7D4" size={72} />
+              <ObsDot observed={false} />
+              <div className="text-xs text-[#7A8296]">Dew point 14 °C</div>
             </div>
-
-            <div className="flex flex-col items-center">
-              <ArcGauge
-                value={5}
-                min={0}
-                max={12}
-                label="UV FLUX"
-                sublabel="Clearness"
-                unit="Index"
-                color="#F0B44D"
-                size={70}
-              />
-              <div className="text-[11px] font-mono text-[#A3A9B8] mt-0.5">Moderate Solar</div>
+            <div className="flex flex-col items-center gap-1">
+              <ArcGauge value={5} min={0} max={12} label="UV index" unit="" color="#A6B7D4" size={72} />
+              <ObsDot observed={false} />
+              <div className="text-xs text-[#7A8296]">Moderate</div>
             </div>
-
-            <div className="flex flex-col items-center">
-              <ArcGauge
-                value={16}
-                min={0}
-                max={20}
-                label="VISIBILITY"
-                sublabel="Optical Ext"
-                unit="km"
-                color="#D28B71"
-                size={70}
-              />
-              <div className="text-[11px] font-mono text-[#A3A9B8] mt-0.5">Clear Column</div>
+            <div className="flex flex-col items-center gap-1">
+              <ArcGauge value={16} min={0} max={20} label="Visibility" unit="km" color="#A6B7D4" size={72} />
+              <ObsDot observed={false} />
+              <div className="text-xs text-[#7A8296]">Clear column</div>
+            </div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#1B1F28] flex flex-wrap items-center gap-4">
+              <ObsDot observed label="NASA POWER observation" />
+              <ObsDot observed={false} label="Reference value, not live" />
             </div>
           </div>
 
           {/* Historical Timeline Playback */}
           <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-mono text-[#A3A9B8] font-semibold mr-1">Playback:</span>
+              <span className="text-[11px] font-mono text-[#A3A9B8] font-medium mr-1">Playback:</span>
               
               <button
                 onClick={() => setSelectedYear(prev => Math.max(2001, prev - 1))}
@@ -633,7 +587,7 @@ export default function OverviewDashboard() {
                   onClick={() => setSelectedVarKey(vKey)}
                   className={`px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer transition-colors ${
                     selectedVarKey === vKey
-                      ? 'bg-[#A6B7D4] text-[#0B0D14] font-semibold'
+                      ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium'
                       : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35]'
                   }`}
                 >
@@ -651,12 +605,12 @@ export default function OverviewDashboard() {
           {/* Header */}
           <div className="border-b border-[#252A35] pb-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[11px] font-mono text-[#A6B7D4] font-semibold">Earth Intelligence Dossier</span>
+              <span className="text-[11px] font-mono text-[#A6B7D4] font-medium">Earth intelligence dossier</span>
               <span className="text-[11px] font-mono text-[#4CC38A] bg-[#11141C] px-2 py-0.5 rounded border border-[#252A35]">
                 NASA MERRA-2
               </span>
             </div>
-            <h3 className="text-base font-medium text-[#F0EBDD] mt-1 font-space">
+            <h3 className="text-base font-medium text-[#F0EBDD] mt-1">
               {activeLocation.name}
             </h3>
             <div className="text-xs font-mono text-[#A3A9B8] mt-0.5">
@@ -685,21 +639,21 @@ export default function OverviewDashboard() {
 
           {/* Historical Climatology Statistics */}
           <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 space-y-2 text-xs">
-            <div className="text-[11px] font-mono text-[#A6B7D4] font-semibold flex items-center justify-between">
-              <span>Historical Climatology</span>
+            <div className="text-[11px] font-mono text-[#A6B7D4] font-medium flex items-center justify-between">
+              <span>Historical climatology</span>
               <span className="text-[#A3A9B8]">2018–2024</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1 font-mono">
               <div className="p-2 bg-[#0E1118] rounded border border-[#252A35]">
-                <div className="text-[#A3A9B8] text-[11px]">Average Mean</div>
+                <div className="text-[#A3A9B8] text-[11px]">Average mean</div>
                 <div className="text-[#F0EBDD] font-medium text-sm mt-0.5">
                   {trendResults ? trendResults.stats.mean.toFixed(2) : latestTemp.toFixed(1)} {NASA_PARAMETERS[selectedVarKey]?.units || '°C'}
                 </div>
               </div>
 
               <div className="p-2 bg-[#0E1118] rounded border border-[#252A35]">
-                <div className="text-[#A3A9B8] text-[11px]">Extreme Range</div>
+                <div className="text-[#A3A9B8] text-[11px]">Extreme range</div>
                 <div className="text-[#F0EBDD] font-medium text-sm mt-0.5">
                   {trendResults ? `${trendResults.stats.min.toFixed(1)} ~ ${trendResults.stats.max.toFixed(1)}` : '20.1 ~ 32.4'}
                 </div>
@@ -713,7 +667,7 @@ export default function OverviewDashboard() {
               </div>
 
               <div className="p-2 bg-[#0E1118] rounded border border-[#252A35]">
-                <div className="text-[#A3A9B8] text-[11px]">Dataset Source</div>
+                <div className="text-[#A3A9B8] text-[11px]">Dataset source</div>
                 <div className="text-[#A6B7D4] font-medium text-xs mt-0.5 truncate">NASA POWER</div>
               </div>
             </div>
@@ -721,8 +675,8 @@ export default function OverviewDashboard() {
 
           {/* Statistical Trend Detection */}
           <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 space-y-2 text-xs">
-            <div className="text-[11px] font-mono text-[#A6B7D4] font-semibold flex items-center justify-between">
-              <span>Statistical Trend Detection</span>
+            <div className="text-[11px] font-mono text-[#A6B7D4] font-medium flex items-center justify-between">
+              <span>Statistical trend detection</span>
               <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-medium ${
                 trendResults?.mannKendall.pValue && trendResults.mannKendall.pValue < 0.05
                   ? 'bg-[#0E1118] text-[#F0B44D] border border-[#F0B44D]/50'
@@ -770,7 +724,7 @@ export default function OverviewDashboard() {
             <div className="flex items-center justify-between font-medium text-[#F0B44D]">
               <span className="flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 text-[#F0B44D]" />
-                <span>Atmospheric Boundary Layer</span>
+                <span>Atmospheric boundary layer</span>
               </span>
               <span className="font-mono">PM2.5: {latestPm25.toFixed(1)} µg/m³</span>
             </div>
@@ -793,7 +747,7 @@ export default function OverviewDashboard() {
               className="py-2 px-3 bg-[#11141C] hover:bg-[#1A1E28] text-[#F0EBDD] border border-[#252A35] font-medium rounded-lg text-center transition-colors flex items-center justify-center gap-1 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#A3A9B8]" />
-              <span>Export Report</span>
+              <span>Export report</span>
             </Link>
           </div>
 
@@ -805,24 +759,24 @@ export default function OverviewDashboard() {
       <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 shadow-sm space-y-3 font-sans">
         <div className="flex items-center justify-between border-b border-[#252A35] pb-2 text-xs">
           <div className="flex items-center gap-2">
-            <h3 className="font-semibold text-[#F0EBDD] tracking-tight font-space">
-              Empirical Observations & Fitted Regression Trends (2018–2024)
+            <h3 className="text-base font-medium text-[#F0EBDD]">
+              Observations and fitted trends, 2018–2024
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-[#A3A9B8]">NASA POWER Daily Assimilations</span>
+          <span className="text-xs font-mono text-[#7A8296]">NASA POWER daily</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           
-          {/* Card 1: Temperature Trend (T2M) */}
-          <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 flex flex-col justify-between">
+          {/* Main chart: temperature and its fitted trend */}
+          <div className="md:col-span-3 bg-[#11141C] border border-[#1B1F28] rounded-xl p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-semibold text-[#F0EBDD] flex items-center gap-1.5">
-                <Thermometer className="w-3.5 h-3.5 text-[#F0B44D]" /> Temperature
+              <span className="font-medium text-[#F0EBDD] flex items-center gap-1.5">
+                <Thermometer className="w-4 h-4 text-[#7A8296]" strokeWidth={1.5} /> Temperature
               </span>
-              <span className="text-[#F0B44D] font-mono font-medium">+0.21°C/dec</span>
+              <span className="text-[#F0EBDD] font-mono">+0.21°C/dec</span>
             </div>
-            <div className="h-28 w-full">
+            <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={bottomAnalyticsData} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
                   <CartesianGrid stroke="#1B1F28" strokeDasharray="2 2" vertical={false} />
@@ -832,8 +786,8 @@ export default function OverviewDashboard() {
                     contentStyle={{ backgroundColor: '#11141C', borderColor: '#252A35', fontSize: '11px', color: '#F0EBDD' }}
                     formatter={(v: any) => [`${v} °C`, 'Actual Temp']}
                   />
-                  <Line type="monotone" dataKey="temp" stroke="#F0B44D" strokeWidth={1.5} dot={false} name="Actual" />
-                  <Line type="monotone" dataKey="fittedTemp" stroke="#A6B7D4" strokeWidth={1.5} strokeDasharray="3 3" dot={false} name="Trend" />
+                  <Line type="monotone" dataKey="temp" stroke="#A6B7D4" strokeWidth={1.5} dot={false} name="Actual" />
+                  <Line type="monotone" dataKey="fittedTemp" stroke="#F0EBDD" strokeWidth={1.5} strokeDasharray="4 4" dot={false} name="Trend" />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -846,7 +800,7 @@ export default function OverviewDashboard() {
           {/* Card 2: Rainfall Trend (PRECTOTCORR) */}
           <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 flex flex-col justify-between">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-semibold text-[#F0EBDD] flex items-center gap-1.5">
+              <span className="font-medium text-[#F0EBDD] flex items-center gap-1.5">
                 <CloudRain className="w-3.5 h-3.5 text-[#A6B7D4]" /> Precipitation
               </span>
               <span className="text-[#A6B7D4] font-mono font-medium">{latestPrecip.toFixed(1)} mm/d</span>
@@ -861,7 +815,7 @@ export default function OverviewDashboard() {
                     contentStyle={{ backgroundColor: '#11141C', borderColor: '#252A35', fontSize: '11px', color: '#F0EBDD' }}
                     formatter={(v: any) => [`${v} mm/day`, 'Precipitation']}
                   />
-                  <Bar dataKey="precip" fill="#A6B7D4" radius={[2, 2, 0, 0]} />
+                  <Bar dataKey="precip" fill="#343A47" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -874,18 +828,18 @@ export default function OverviewDashboard() {
           {/* Card 3: Clearness Index (ALLSKY_KT) */}
           <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 flex flex-col justify-between">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-semibold text-[#F0EBDD] flex items-center gap-1.5">
-                <Sun className="w-3.5 h-3.5 text-[#4CC38A]" /> Clearness Index (Kt)
+              <span className="font-medium text-[#F0EBDD] flex items-center gap-1.5">
+                <Sun className="w-4 h-4 text-[#7A8296]" strokeWidth={1.5} /> Clearness index (Kt)
               </span>
-              <span className="text-[#4CC38A] font-mono font-medium">0.58 Mean</span>
+              <span className="text-[#F0EBDD] font-mono">0.58 mean</span>
             </div>
             <div className="h-28 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={bottomAnalyticsData} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
                   <defs>
                     <linearGradient id="solarGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#4CC38A" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#4CC38A" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#7A8296" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#7A8296" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="#1B1F28" strokeDasharray="2 2" vertical={false} />
@@ -895,21 +849,21 @@ export default function OverviewDashboard() {
                     contentStyle={{ backgroundColor: '#11141C', borderColor: '#252A35', fontSize: '11px', color: '#F0EBDD' }}
                     formatter={(v: any) => [`${v}`, 'Clearness Index']}
                   />
-                  <Area type="monotone" dataKey="solar" stroke="#4CC38A" strokeWidth={1.5} fill="url(#solarGrad)" />
+                  <Area type="monotone" dataKey="solar" stroke="#7A8296" strokeWidth={1.5} fill="url(#solarGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
             <div className="flex justify-between text-[11px] font-mono text-[#A3A9B8] pt-1.5 border-t border-[#1B1F28]">
               <span>Unit: Fraction (0–1)</span>
-              <span className="text-[#4CC38A]">NASA SSE</span>
+              <span>NASA SSE</span>
             </div>
           </div>
 
           {/* Card 4: Wind & Ventilation (WS10M) */}
           <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 flex flex-col justify-between">
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="font-semibold text-[#F0EBDD] flex items-center gap-1.5">
-                <Wind className="w-3.5 h-3.5 text-[#A3A9B8]" /> Wind Dispersion
+              <span className="font-medium text-[#F0EBDD] flex items-center gap-1.5">
+                <Wind className="w-3.5 h-3.5 text-[#A3A9B8]" /> Wind dispersion
               </span>
               <span className="text-[#A3A9B8] font-mono font-medium">{latestWind.toFixed(1)} m/s</span>
             </div>
@@ -923,7 +877,7 @@ export default function OverviewDashboard() {
                     contentStyle={{ backgroundColor: '#11141C', borderColor: '#252A35', fontSize: '11px', color: '#F0EBDD' }}
                     formatter={(v: any) => [`${v} m/s`, 'Wind Velocity']}
                   />
-                  <Line type="monotone" dataKey="wind" stroke="#D28B71" strokeWidth={1.5} dot={false} />
+                  <Line type="monotone" dataKey="wind" stroke="#7A8296" strokeWidth={1.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

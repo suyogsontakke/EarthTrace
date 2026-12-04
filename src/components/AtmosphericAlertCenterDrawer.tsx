@@ -227,12 +227,12 @@ export default function AtmosphericAlertCenterDrawer({
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-mono text-[#A6B7D4] font-medium flex items-center gap-1">
                   <Radio className={`w-3 h-3 ${isStreaming ? 'text-[#4CC38A] animate-pulse' : 'text-[#7A8296]'}`} />
-                  {isStreaming ? 'LIVE TELEMETRY STREAM' : 'STREAM PAUSED'}
+                  {isStreaming ? 'Live telemetry stream' : 'Stream paused'}
                 </span>
                 <span className="text-[#7A8296] font-mono text-[11px]">· MERRA-2 L3</span>
               </div>
-              <h2 className="text-base font-medium text-[#F0EBDD] tracking-tight flex items-center gap-2">
-                <span>Atmospheric Breach Notification Center</span>
+              <h2 className="text-base font-medium text-[#F0EBDD] flex items-center gap-2">
+                <span>Atmospheric breach notification center</span>
               </h2>
             </div>
           </div>
@@ -285,7 +285,7 @@ export default function AtmosphericAlertCenterDrawer({
                 }`}
               >
                 <Bell className="w-3.5 h-3.5" />
-                <span>Breach Feed</span>
+                <span>Breach feed</span>
                 {unacknowledgedCount > 0 && (
                   <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
                     activeTab === 'breaches' ? 'bg-[#0B0D14] text-[#F0EBDD]' : 'bg-[#E5484D]/30 text-[#E5484D]'
@@ -304,7 +304,7 @@ export default function AtmosphericAlertCenterDrawer({
                 }`}
               >
                 <Sliders className="w-3.5 h-3.5" />
-                <span>Threshold Rules</span>
+                <span>Threshold rules</span>
                 <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
                   activeTab === 'rules' ? 'bg-[#0B0D14] text-[#F0EBDD]' : 'bg-[#151922] text-[#A3A9B8]'
                 }`}>
@@ -321,7 +321,7 @@ export default function AtmosphericAlertCenterDrawer({
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" />
-                <span>Live Probes</span>
+                <span>Live probes</span>
                 <span className="w-2 h-2 rounded-full bg-[#4CC38A] animate-pulse"></span>
               </button>
             </div>
@@ -345,7 +345,7 @@ export default function AtmosphericAlertCenterDrawer({
                 className="px-2 py-1 bg-[#F0B44D]/15 hover:bg-[#F0B44D]/25 border border-[#F0B44D]/50 text-[#F0B44D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <AlertTriangle className="w-3 h-3 text-[#F0B44D]" />
-                <span>Wind Stagnation</span>
+                <span>Wind stagnation</span>
               </button>
             </div>
           </div>
@@ -378,7 +378,7 @@ export default function AtmosphericAlertCenterDrawer({
                       className="px-2.5 py-1 bg-[#4CC38A]/20 hover:bg-[#4CC38A]/30 border border-[#4CC38A]/50 text-[#4CC38A] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <CheckCheck className="w-3.5 h-3.5" />
-                      <span>Acknowledge All</span>
+                      <span>Acknowledge all</span>
                     </button>
                   )}
                   <button
@@ -440,7 +440,7 @@ export default function AtmosphericAlertCenterDrawer({
             {filteredBreaches.length === 0 ? (
               <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-8 text-center space-y-3">
                 <ShieldCheck className="w-10 h-10 text-[#4CC38A] mx-auto opacity-70" />
-                <h4 className="text-sm font-medium text-[#F0EBDD]">No Atmospheric Breaches Recorded</h4>
+                <h4 className="text-sm font-medium text-[#F0EBDD]">No atmospheric breaches recorded</h4>
                 <p className="text-xs text-[#A3A9B8] max-w-md mx-auto">
                   All active satellite telemetry readings are currently within nominal thresholds. You can trigger a simulated breach using the quick actions above to test alert firing.
                 </p>
@@ -486,7 +486,7 @@ export default function AtmosphericAlertCenterDrawer({
                               {breach.variableKey}
                             </span>
 
-                            <span className="text-xs font-semibold text-[#F0EBDD] flex items-center gap-1">
+                            <span className="text-xs font-medium text-[#F0EBDD] flex items-center gap-1">
                               <MapPin className="w-3 h-3 text-[#A3A9B8]" />
                               <span>{breach.locationName}</span>
                             </span>
@@ -578,8 +578,8 @@ export default function AtmosphericAlertCenterDrawer({
             {/* Header with New Rule & Reset Actions */}
             <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="text-xs font-medium text-[#F0EBDD] font-mono">
-                  Configured Atmospheric Threshold Rules
+                <h4 className="text-xs font-medium text-[#F0EBDD]">
+                  Configured atmospheric threshold rules
                 </h4>
                 <p className="text-[11px] text-[#A3A9B8]">
                   Rules actively evaluated against real-time MERRA-2 sensor streams.
@@ -592,7 +592,7 @@ export default function AtmosphericAlertCenterDrawer({
                   className="px-3 py-1.5 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] font-medium rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>Add Custom Rule</span>
+                  <span>Add custom rule</span>
                 </button>
                 <button
                   onClick={onResetRules}
@@ -600,7 +600,7 @@ export default function AtmosphericAlertCenterDrawer({
                   title="Restore NASA & WHO Default Rules"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Reset Defaults</span>
+                  <span>Reset defaults</span>
                 </button>
               </div>
             </div>
@@ -617,7 +617,7 @@ export default function AtmosphericAlertCenterDrawer({
                 onClick={onRequestDesktopPermission}
                 className="px-2.5 py-1 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] font-medium font-mono rounded-lg transition-colors shrink-0 cursor-pointer"
               >
-                Request Permission
+                Request permission
               </button>
             </div>
 
@@ -747,7 +747,7 @@ export default function AtmosphericAlertCenterDrawer({
             <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-mono">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A] animate-pulse"></span>
-                <span className="font-medium text-[#F0EBDD]">Live Multi-Sensor Atmospheric Grid</span>
+                <span className="font-medium text-[#F0EBDD]">Live multi-sensor atmospheric grid</span>
               </div>
               <span className="text-[#A3A9B8] text-[11px]">Continuous MERRA-2 Fluctuation Tick</span>
             </div>
@@ -757,7 +757,7 @@ export default function AtmosphericAlertCenterDrawer({
                 <table className="w-full text-left font-mono text-xs">
                   <thead className="bg-[#0E1118] border-b border-[#252A35] text-[#A3A9B8] text-[11px]">
                     <tr>
-                      <th className="p-3">Reference Station</th>
+                      <th className="p-3">Reference station</th>
                       <th className="p-3 text-right">PM2.5 (µg/m³)</th>
                       <th className="p-3 text-right">AOD (550nm)</th>
                       <th className="p-3 text-right">Temp (°C)</th>
@@ -853,7 +853,7 @@ export default function AtmosphericAlertCenterDrawer({
               <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
                 <h3 className="text-sm font-medium text-[#F0EBDD] flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-[#A6B7D4]" />
-                  <span>Create Custom Atmospheric Rule</span>
+                  <span>Create custom atmospheric rule</span>
                 </h3>
                 <button 
                   onClick={() => setShowAddRuleModal(false)}
@@ -866,7 +866,7 @@ export default function AtmosphericAlertCenterDrawer({
               <form onSubmit={handleCreateRule} className="space-y-3.5 text-xs font-mono">
                 {/* Variable Selector */}
                 <div>
-                  <label className="text-[#A3A9B8] block mb-1">Target Atmospheric Variable</label>
+                  <label className="text-[#A3A9B8] block mb-1">Target atmospheric variable</label>
                   <select
                     value={newRuleVar}
                     onChange={(e) => setNewRuleVar(e.target.value)}
@@ -900,7 +900,7 @@ export default function AtmosphericAlertCenterDrawer({
                   </div>
 
                   <div>
-                    <label className="text-[#A3A9B8] block mb-1">Threshold Value</label>
+                    <label className="text-[#A3A9B8] block mb-1">Threshold value</label>
                     <input
                       type="number"
                       step="any"
@@ -915,7 +915,7 @@ export default function AtmosphericAlertCenterDrawer({
                 {/* Severity & Target Station */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[#A3A9B8] block mb-1">Alert Severity</label>
+                    <label className="text-[#A3A9B8] block mb-1">Alert severity</label>
                     <select
                       value={newRuleSeverity}
                       onChange={(e) => setNewRuleSeverity(e.target.value as AlertSeverity)}
@@ -928,7 +928,7 @@ export default function AtmosphericAlertCenterDrawer({
                   </div>
 
                   <div>
-                    <label className="text-[#A3A9B8] block mb-1">Target Station</label>
+                    <label className="text-[#A3A9B8] block mb-1">Target station</label>
                     <select
                       value={newRuleStation}
                       onChange={(e) => setNewRuleStation(e.target.value)}
@@ -944,7 +944,7 @@ export default function AtmosphericAlertCenterDrawer({
 
                 {/* Title */}
                 <div>
-                  <label className="text-[#A3A9B8] block mb-1">Alert Headline</label>
+                  <label className="text-[#A3A9B8] block mb-1">Alert headline</label>
                   <input
                     type="text"
                     placeholder="e.g. Urban Basin High PM2.5 Accumulation"
@@ -956,7 +956,7 @@ export default function AtmosphericAlertCenterDrawer({
 
                 {/* Rationale */}
                 <div>
-                  <label className="text-[#A3A9B8] block mb-1">Atmospheric Physics Rationale</label>
+                  <label className="text-[#A3A9B8] block mb-1">Atmospheric physics rationale</label>
                   <textarea
                     rows={2}
                     placeholder="Scientific explanation of the boundary layer or meteorological mechanism..."
@@ -979,7 +979,7 @@ export default function AtmosphericAlertCenterDrawer({
                     type="submit"
                     className="px-4 py-1.5 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] font-medium rounded-lg transition-colors cursor-pointer shadow-sm"
                   >
-                    Save Rule
+                    Save rule
                   </button>
                 </div>
               </form>

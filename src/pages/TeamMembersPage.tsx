@@ -18,9 +18,9 @@ export default function TeamMembersPage() {
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#A6B7D4]">
                 <span>NASA International Space Apps Challenge 2026</span>
                 <span aria-hidden="true">·</span>
-                <span>Nagpur Benchmark Observatory</span>
+                <span>Nagpur benchmark observatory</span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD] font-space">
+              <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD]">
                 EARTH TRACE · Team 404 Err Roster
               </h1>
             </div>
@@ -29,17 +29,17 @@ export default function TeamMembersPage() {
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#A3A9B8]">
             <span className="flex items-center gap-1.5">
               <Users className="w-4 h-4 text-[#A6B7D4]" />
-              <span>Core Research & Engineering Unit</span>
+              <span>Core research & engineering unit</span>
             </span>
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5">
               <Globe className="w-4 h-4 text-[#A3A9B8]" />
-              <span>Earth System Trend Detective</span>
+              <span>Earth system Trend Detective</span>
             </span>
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5 text-[#4CC38A]">
               <ShieldCheck className="w-4 h-4" />
-              <span>Open Science Attribution</span>
+              <span>Open science attribution</span>
             </span>
           </div>
         </div>

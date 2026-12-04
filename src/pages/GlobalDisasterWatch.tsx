@@ -187,7 +187,7 @@ export default function GlobalDisasterWatch() {
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
             <div>
-              <h1 className="text-base font-medium text-[#F0EBDD] tracking-tight font-space">
+              <h1 className="text-base font-medium text-[#F0EBDD]">
                 Global Disaster Watch
               </h1>
               <p className="text-[11px] text-[#A3A9B8] font-mono">
@@ -203,14 +203,14 @@ export default function GlobalDisasterWatch() {
               className="px-3 py-1.5 rounded-lg bg-[#11141C] hover:bg-[#1A1E28] text-[#F0EBDD] border border-[#252A35] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
             >
               <GitCompare className="w-3.5 h-3.5 text-[#A6B7D4]" />
-              <span>Compare Countries</span>
+              <span>Compare countries</span>
             </button>
             <button
               onClick={() => setShowSourcesModal(true)}
               className="px-3 py-1.5 rounded-lg bg-[#11141C] hover:bg-[#1A1E28] text-[#A6B7D4] border border-[#252A35] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
             >
               <Database className="w-3.5 h-3.5 text-[#A6B7D4]" />
-              <span>Data Sources</span>
+              <span>Data sources</span>
             </button>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function GlobalDisasterWatch() {
           <div className="lg:col-span-8 bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex items-center gap-3 overflow-hidden shadow-sm">
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0E1118] text-[#E5484D] text-[11px] font-mono font-medium border border-[#E5484D]/40 shrink-0">
               <Flame className="w-3 h-3 text-[#E5484D]" />
-              <span>LIVE ALERTS</span>
+              <span>Live alerts</span>
             </div>
             <div className="flex-1 overflow-x-auto whitespace-nowrap text-xs font-mono text-[#F0EBDD] flex items-center gap-6 scrollbar-none py-0.5">
               {allActiveAlerts.map(alert => (
@@ -280,7 +280,7 @@ export default function GlobalDisasterWatch() {
                       : 'bg-[#11141C] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35]'
                   }`}
                 >
-                  <span>{meta.icon}</span>
+                  <meta.icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   <span>{meta.label}</span>
                 </button>
               );
@@ -334,7 +334,7 @@ export default function GlobalDisasterWatch() {
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#A6B7D4] shrink-0" />
                 <span className="text-xs font-mono font-medium text-[#F0EBDD]">
-                  Interactive Geospatial Risk Explorer
+                  Interactive geospatial risk explorer
                 </span>
               </div>
               <div className="text-[11px] font-mono text-[#A3A9B8]">
@@ -391,7 +391,7 @@ export default function GlobalDisasterWatch() {
                             <div>Rank: <strong>#{c.informRisk.rank}</strong></div>
                           </div>
                           {c.activeAlerts.length > 0 ? (
-                            <div className="p-1 bg-[#E5484D]/15 border border-[#E5484D]/40 rounded text-[#E5484D] font-semibold text-[11px]">
+                            <div className="p-1 bg-[#E5484D]/15 border border-[#E5484D]/40 rounded text-[#E5484D] font-medium text-[11px]">
                               Active: {c.activeAlerts[0].title}
                             </div>
                           ) : (
@@ -401,7 +401,7 @@ export default function GlobalDisasterWatch() {
                             onClick={() => handleCountrySelect(c)}
                             className="w-full mt-1 px-2 py-1 bg-[#A6B7D4] text-[#0B0D14] rounded text-[11px] font-medium font-mono cursor-pointer"
                           >
-                            Inspect Country Profile
+                            Inspect country profile
                           </button>
                         </div>
                       </Popup>
@@ -413,7 +413,7 @@ export default function GlobalDisasterWatch() {
               {/* Map Floating Legend */}
               <div className="absolute bottom-3 left-3 bg-[#11141C]/95 backdrop-blur-md border border-[#252A35] rounded-xl p-3 z-[1000] font-mono text-[11px] text-[#A3A9B8] space-y-1.5 max-w-xs pointer-events-auto">
                 <div className="font-medium text-[#F0EBDD] text-[11px] border-b border-[#252A35] pb-1 flex items-center justify-between">
-                  <span>MAP SYMBOLOGY</span>
+                  <span>Map symbology</span>
                   <span className="text-[#A6B7D4]">WGS 84</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -422,11 +422,11 @@ export default function GlobalDisasterWatch() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#A6B7D4]"></span>
-                  <span>Selected Focus Country Profile</span>
+                  <span>Selected focus country profile</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#7A8296]"></span>
-                  <span>Baseline Surveillance Station</span>
+                  <span>Baseline surveillance station</span>
                 </div>
               </div>
             </div>
@@ -480,7 +480,7 @@ export default function GlobalDisasterWatch() {
                   detailTab === 'overview' ? 'bg-[#151922] text-[#F0EBDD] border border-[#A6B7D4] font-medium' : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
-                Risk Overview
+                Risk overview
               </button>
               <button
                 onClick={() => setDetailTab('inform')}
@@ -540,7 +540,7 @@ export default function GlobalDisasterWatch() {
                           key={h}
                           className="px-2.5 py-1 rounded-lg bg-[#11141C] border border-[#252A35] text-xs font-mono text-[#A6B7D4] flex items-center gap-1.5"
                         >
-                          <span>{HAZARDS_META[h].icon}</span>
+                          {(() => { const HIcon = HAZARDS_META[h].icon; return <HIcon className="w-4 h-4 text-[#7A8296]" strokeWidth={1.5} />; })()}
                           <span>{HAZARDS_META[h].label}</span>
                         </span>
                       ))}
@@ -553,7 +553,7 @@ export default function GlobalDisasterWatch() {
                       <span className="text-[11px] font-mono text-[#A3A9B8]">
                         Current Active Alerts (GDACS / FIRMS):
                       </span>
-                      <span className="text-[11px] font-mono text-[#A6B7D4]">Real-Time Sensor Feeds</span>
+                      <span className="text-[11px] font-mono text-[#A6B7D4]">Real-time sensor feeds</span>
                     </div>
 
                     {selectedCountry.activeAlerts.length > 0 ? (
@@ -593,7 +593,7 @@ export default function GlobalDisasterWatch() {
                     </span>
                     <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Surface Temp Rate</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Surface temp rate</div>
                         <div className="text-[#F0EBDD] font-medium text-sm mt-0.5">
                           {selectedCountry.nasaClimatology.tempTrendDecadeC > 0 ? '+' : ''}
                           {selectedCountry.nasaClimatology.tempTrendDecadeC}°C / decade
@@ -602,7 +602,7 @@ export default function GlobalDisasterWatch() {
                       </div>
 
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Precipitation Trend</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Precipitation trend</div>
                         <div className="text-[#F0EBDD] font-medium text-sm mt-0.5">
                           {selectedCountry.nasaClimatology.precipTrendAnomalyPercent > 0 ? '+' : ''}
                           {selectedCountry.nasaClimatology.precipTrendAnomalyPercent}% / decade
@@ -619,18 +619,18 @@ export default function GlobalDisasterWatch() {
                       </div>
 
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Max Fire Radiative Power</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Max fire radiative power</div>
                         <div className="text-[#F0EBDD] font-medium text-sm mt-0.5">
                           {selectedCountry.nasaClimatology.firmsMaxFRP_MW} MW
                         </div>
-                        <div className="text-[11px] text-[#F0B44D]">Thermal Radiance</div>
+                        <div className="text-[11px] text-[#F0B44D]">Thermal radiance</div>
                       </div>
                     </div>
                   </div>
 
                   {/* UNDRR Focal Point */}
                   <div className="text-[11px] font-mono text-[#A3A9B8] pt-2 border-t border-[#252A35]">
-                    Sendai DRR Focal Agency: <span className="text-[#F0EBDD] font-semibold">{selectedCountry.undrrSendaiFocalPoint}</span>
+                    Sendai DRR Focal Agency: <span className="text-[#F0EBDD] font-medium">{selectedCountry.undrrSendaiFocalPoint}</span>
                   </div>
                 </div>
               )}
@@ -684,23 +684,23 @@ export default function GlobalDisasterWatch() {
                     </span>
                     <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] flex justify-between items-center">
-                        <span className="text-[#F0EBDD]">💧 Flood Hazard</span>
+                        <span className="text-[#F0EBDD]">Flood</span>
                         <strong className="text-[#A6B7D4]">{selectedCountry.informRisk.floodHazardScore} / 10</strong>
                       </div>
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] flex justify-between items-center">
-                        <span className="text-[#F0EBDD]">🌀 Tropical Cyclone</span>
+                        <span className="text-[#F0EBDD]">Tropical cyclone</span>
                         <strong className="text-[#A6B7D4]">{selectedCountry.informRisk.cycloneHazardScore} / 10</strong>
                       </div>
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] flex justify-between items-center">
-                        <span className="text-[#F0EBDD]">⚡ Earthquake</span>
+                        <span className="text-[#F0EBDD]">Earthquake</span>
                         <strong className="text-[#F0B44D]">{selectedCountry.informRisk.earthquakeHazardScore} / 10</strong>
                       </div>
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] flex justify-between items-center">
-                        <span className="text-[#F0EBDD]">☀️ Drought Hazard</span>
+                        <span className="text-[#F0EBDD]">Drought</span>
                         <strong className="text-[#F0B44D]">{selectedCountry.informRisk.droughtHazardScore} / 10</strong>
                       </div>
                       <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] col-span-2 flex justify-between items-center">
-                        <span className="text-[#F0EBDD]">🌊 Coastal Tsunami Hazard</span>
+                        <span className="text-[#F0EBDD]">Coastal tsunami</span>
                         <strong className="text-[#8296B5]">{selectedCountry.informRisk.tsunamiHazardScore} / 10</strong>
                       </div>
                     </div>
@@ -723,33 +723,33 @@ export default function GlobalDisasterWatch() {
 
                     <div className="grid grid-cols-2 gap-3 font-mono text-xs">
                       <div className="p-2.5 bg-[#0E1118] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Recorded Disasters</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Recorded disasters</div>
                         <div className="text-lg font-medium text-[#F0EBDD] mt-0.5">{selectedCountry.emDatStats.totalEvents} Events</div>
                       </div>
 
                       <div className="p-2.5 bg-[#0E1118] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Total Fatalities</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Total fatalities</div>
                         <div className="text-lg font-medium text-[#E5484D] mt-0.5">{selectedCountry.emDatStats.totalFatalities.toLocaleString()}</div>
                       </div>
 
                       <div className="p-2.5 bg-[#0E1118] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Affected Population</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Affected population</div>
                         <div className="text-lg font-medium text-[#F0B44D] mt-0.5">{selectedCountry.emDatStats.totalAffectedMillions} Million</div>
                       </div>
 
                       <div className="p-2.5 bg-[#0E1118] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Economic Damages</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Economic damages</div>
                         <div className="text-lg font-medium text-[#4CC38A] mt-0.5">${selectedCountry.emDatStats.estimatedDamagesUsdBillion}B USD</div>
                       </div>
                     </div>
 
                     <div className="space-y-1.5 pt-2 border-t border-[#252A35] text-xs">
                       <div className="text-[#A3A9B8]">Deadliest Historical Disaster:</div>
-                      <div className="font-semibold text-[#F0EBDD] pl-2 border-l-2 border-[#E5484D]">
+                      <div className="font-medium text-[#F0EBDD] pl-2 border-l-2 border-[#E5484D]">
                         {selectedCountry.emDatStats.deadliestEvent}
                       </div>
                       <div className="text-[#A3A9B8] pt-1">Dominant Disaster Type:</div>
-                      <div className="font-semibold text-[#A6B7D4] pl-2 border-l-2 border-[#A6B7D4]">
+                      <div className="font-medium text-[#A6B7D4] pl-2 border-l-2 border-[#A6B7D4]">
                         {selectedCountry.emDatStats.mostFrequentHazard}
                       </div>
                     </div>
@@ -769,7 +769,7 @@ export default function GlobalDisasterWatch() {
                     <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
                       <div className="flex items-center gap-1.5 text-xs font-mono font-medium text-[#F0B44D]">
                         <Radar className="w-3.5 h-3.5 text-[#F0B44D] animate-spin" />
-                        <span>72-HOUR BLINDSPOT OBSERVATION STATUS</span>
+                        <span>72-Hour Blindspot observation status</span>
                       </div>
                       <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F0B44D]/15 text-[#F0B44D] border border-[#F0B44D]/40 font-medium">
                         {selectedCountry.blindspot.confidenceClassification}
@@ -778,15 +778,15 @@ export default function GlobalDisasterWatch() {
 
                     <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                       <div className="p-2 bg-[#0E1118] rounded border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Data Latency</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Data latency</div>
                         <div className="text-[#F0EBDD] font-medium">{selectedCountry.blindspot.latencyHours} Hours</div>
                       </div>
                       <div className="p-2 bg-[#0E1118] rounded border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8]">Data Completeness</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Data completeness</div>
                         <div className="text-[#4CC38A] font-medium">{selectedCountry.blindspot.completenessPercent}%</div>
                       </div>
                       <div className="p-2 bg-[#0E1118] rounded border border-[#252A35] col-span-2">
-                        <div className="text-[11px] text-[#A3A9B8]">Alert Protocol Decision</div>
+                        <div className="text-[11px] text-[#A3A9B8]">Alert protocol decision</div>
                         <div className="font-medium text-[#4CC38A] flex items-center justify-between">
                           <span>{selectedCountry.blindspot.alertProtocolDecision}</span>
                           <span className="text-[11px] text-[#7A8296] font-normal">No false alarms rule</span>
@@ -856,7 +856,7 @@ export default function GlobalDisasterWatch() {
                         <Sparkles className="w-3.5 h-3.5 text-[#A3A9B8]" />
                         <span>GEMINI 3.8 FLASH DISASTER CO-PILOT</span>
                       </div>
-                      <span className="text-[11px] font-mono text-[#A6B7D4]">Strictly Grounded</span>
+                      <span className="text-[11px] font-mono text-[#A6B7D4]">Strictly grounded</span>
                     </div>
 
                     <p className="text-xs text-[#F0EBDD]">
@@ -916,21 +916,21 @@ export default function GlobalDisasterWatch() {
                     <div className="p-3 bg-[#11141C] rounded-xl border border-[#252A35] space-y-3 font-sans text-xs">
                       <div>
                         <div className="text-[11px] font-mono text-[#A3A9B8] font-medium mb-1">
-                          Executive Answer
+                          Executive answer
                         </div>
                         <p className="text-[#F0EBDD] leading-relaxed">{aiResponse.summary}</p>
                       </div>
 
                       <div className="pt-2 border-t border-[#252A35] space-y-1">
                         <div className="text-[11px] font-mono text-[#A6B7D4] font-medium">
-                          Hazard & Trend Analysis
+                          Hazard & trend analysis
                         </div>
                         <p className="text-[#A3A9B8] leading-relaxed">{aiResponse.hazardAnalysis}</p>
                       </div>
 
                       <div className="pt-2 border-t border-[#252A35] space-y-1">
                         <div className="text-[11px] font-mono text-[#E5484D] font-medium">
-                          Active Warning Situation
+                          Active warning situation
                         </div>
                         <p className="text-[#A3A9B8] leading-relaxed">{aiResponse.activeSituation}</p>
                       </div>
@@ -944,7 +944,7 @@ export default function GlobalDisasterWatch() {
 
                       <div className="pt-2 border-t border-[#252A35] space-y-1">
                         <div className="text-[11px] font-mono text-[#4CC38A] font-medium">
-                          Next Observation Priority
+                          Next observation priority
                         </div>
                         <p className="text-[#A3A9B8] leading-relaxed font-mono text-[11px]">{aiResponse.nextObservationPriority}</p>
                       </div>
@@ -975,7 +975,7 @@ export default function GlobalDisasterWatch() {
               <div className="flex items-center justify-between border-b border-[#252A35] pb-4">
                 <div className="flex items-center gap-2">
                   <GitCompare className="w-5 h-5 text-[#A6B7D4]" />
-                  <h3 className="text-lg font-medium text-[#F0EBDD]">Multi-Country Disaster Risk Comparison</h3>
+                  <h3 className="text-lg font-medium text-[#F0EBDD]">Multi-country disaster risk comparison</h3>
                 </div>
                 <button 
                   onClick={() => setShowCompareModal(false)}
@@ -1032,19 +1032,19 @@ export default function GlobalDisasterWatch() {
                       <div className="text-[#A6B7D4] font-medium">{selectedCountry.flag} {selectedCountry.name}</div>
                       <div className="text-[#A3A9B8] font-medium">{compareCountry.flag} {compareCountry.name}</div>
 
-                      <div className="text-left text-[#A3A9B8]">Overall Risk Score</div>
+                      <div className="text-left text-[#A3A9B8]">Overall risk score</div>
                       <div className="font-medium text-[#F0EBDD]">{selectedCountry.informRisk.overallRisk} / 10 (#{selectedCountry.informRisk.rank})</div>
                       <div className="font-medium text-[#F0EBDD]">{compareCountry.informRisk.overallRisk} / 10 (#{compareCountry.informRisk.rank})</div>
 
-                      <div className="text-left text-[#A3A9B8]">Hazard Exposure</div>
+                      <div className="text-left text-[#A3A9B8]">Hazard exposure</div>
                       <div className="text-[#A6B7D4]">{selectedCountry.informRisk.hazardExposure} / 10</div>
                       <div className="text-[#A6B7D4]">{compareCountry.informRisk.hazardExposure} / 10</div>
 
-                      <div className="text-left text-[#A3A9B8]">Human Vulnerability</div>
+                      <div className="text-left text-[#A3A9B8]">Human vulnerability</div>
                       <div className="text-[#F0B44D]">{selectedCountry.informRisk.vulnerability} / 10</div>
                       <div className="text-[#F0B44D]">{compareCountry.informRisk.vulnerability} / 10</div>
 
-                      <div className="text-left text-[#A3A9B8]">Lack of Coping Capacity</div>
+                      <div className="text-left text-[#A3A9B8]">Lack of coping capacity</div>
                       <div className="text-[#E5484D]">{selectedCountry.informRisk.lackOfCopingCapacity} / 10</div>
                       <div className="text-[#E5484D]">{compareCountry.informRisk.lackOfCopingCapacity} / 10</div>
                     </div>
@@ -1060,19 +1060,19 @@ export default function GlobalDisasterWatch() {
                       <div className="text-[#A6B7D4] font-medium">{selectedCountry.name}</div>
                       <div className="text-[#A3A9B8] font-medium">{compareCountry.name}</div>
 
-                      <div className="text-left text-[#A3A9B8]">Total Disaster Events</div>
+                      <div className="text-left text-[#A3A9B8]">Total disaster events</div>
                       <div className="text-[#F0EBDD] font-medium">{selectedCountry.emDatStats.totalEvents}</div>
                       <div className="text-[#F0EBDD] font-medium">{compareCountry.emDatStats.totalEvents}</div>
 
-                      <div className="text-left text-[#A3A9B8]">Reported Fatalities</div>
+                      <div className="text-left text-[#A3A9B8]">Reported fatalities</div>
                       <div className="text-[#E5484D] font-medium">{selectedCountry.emDatStats.totalFatalities.toLocaleString()}</div>
                       <div className="text-[#E5484D] font-medium">{compareCountry.emDatStats.totalFatalities.toLocaleString()}</div>
 
-                      <div className="text-left text-[#A3A9B8]">Affected Population</div>
+                      <div className="text-left text-[#A3A9B8]">Affected population</div>
                       <div className="text-[#F0B44D] font-medium">{selectedCountry.emDatStats.totalAffectedMillions}M</div>
                       <div className="text-[#F0B44D] font-medium">{compareCountry.emDatStats.totalAffectedMillions}M</div>
 
-                      <div className="text-left text-[#A3A9B8]">Estimated Damages</div>
+                      <div className="text-left text-[#A3A9B8]">Estimated damages</div>
                       <div className="text-[#4CC38A] font-medium">${selectedCountry.emDatStats.estimatedDamagesUsdBillion}B</div>
                       <div className="text-[#4CC38A] font-medium">${compareCountry.emDatStats.estimatedDamagesUsdBillion}B</div>
                     </div>
@@ -1088,15 +1088,15 @@ export default function GlobalDisasterWatch() {
                       <div className="text-[#A6B7D4] font-medium">{selectedCountry.name}</div>
                       <div className="text-[#A3A9B8] font-medium">{compareCountry.name}</div>
 
-                      <div className="text-left text-[#A3A9B8]">Observation Latency</div>
+                      <div className="text-left text-[#A3A9B8]">Observation latency</div>
                       <div className="text-[#F0EBDD]">{selectedCountry.blindspot.latencyHours} Hours</div>
                       <div className="text-[#F0EBDD]">{compareCountry.blindspot.latencyHours} Hours</div>
 
-                      <div className="text-left text-[#A3A9B8]">Data Completeness</div>
+                      <div className="text-left text-[#A3A9B8]">Data completeness</div>
                       <div className="text-[#4CC38A]">{selectedCountry.blindspot.completenessPercent}%</div>
                       <div className="text-[#4CC38A]">{compareCountry.blindspot.completenessPercent}%</div>
 
-                      <div className="text-left text-[#A3A9B8]">Confidence Tier</div>
+                      <div className="text-left text-[#A3A9B8]">Confidence tier</div>
                       <div className="text-[#A6B7D4]">{selectedCountry.blindspot.confidenceClassification}</div>
                       <div className="text-[#A6B7D4]">{compareCountry.blindspot.confidenceClassification}</div>
                     </div>
@@ -1122,7 +1122,7 @@ export default function GlobalDisasterWatch() {
               <div className="flex items-center justify-between border-b border-[#252A35] pb-4">
                 <div className="flex items-center gap-2">
                   <Database className="w-5 h-5 text-[#A6B7D4]" />
-                  <h3 className="text-lg font-medium text-[#F0EBDD]">Genuine Scientific Disaster Data Sources</h3>
+                  <h3 className="text-lg font-medium text-[#F0EBDD]">Genuine scientific disaster data sources</h3>
                 </div>
                 <button 
                   onClick={() => setShowSourcesModal(false)}

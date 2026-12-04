@@ -485,7 +485,7 @@ export default function EarthObservatory3D({
     nadirFootprintGroup.add(footprintRing);
 
     // -------------------------------------------------------------
-    // HERO COMPOSITE SPACECRAFT: "EARTH TRACE SENTINEL-ALPHA"
+    // HERO COMPOSITE SPACECRAFT: "EarthTrace Sentinel-Alpha"
     // satelliteRoot.lookAt(0,0,0) aligns local +Z towards Earth nadir.
     // spacecraftBodyGroup is rotated so local -Y points along +Z (nadir).
     // -------------------------------------------------------------
@@ -1152,12 +1152,12 @@ export default function EarthObservatory3D({
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {[
-                  { id: 'chase', label: '🛰️ Satellite Chase' },
-                  { id: 'nadir', label: '🌍 Planetary Nadir' },
-                  { id: 'instrument', label: '🔬 LiDAR Optics' },
-                  { id: 'ground', label: '📡 Ground Station' },
-                  { id: 'cinematic', label: '🎬 Cinematic Flyby' },
-                  { id: 'free', label: '🕹️ Free Orbit' },
+                  { id: 'chase', label: 'Satellite chase' },
+                  { id: 'nadir', label: 'Planetary nadir' },
+                  { id: 'instrument', label: 'LiDAR optics' },
+                  { id: 'ground', label: 'Ground station' },
+                  { id: 'cinematic', label: 'Cinematic flyby' },
+                  { id: 'free', label: 'Free orbit' },
                 ].map((preset) => (
                   <button
                     key={preset.id}
@@ -1179,9 +1179,9 @@ export default function EarthObservatory3D({
           {activeTab === 'subsystems' && (
             <div className="space-y-1.5 text-xs font-mono">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-[#F0EBDD] font-semibold flex items-center gap-1.5">
+                <span className="text-[#F0EBDD] font-medium flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                  Spacecraft Exploded-View Kinematics
+                  Spacecraft exploded-view kinematics
                 </span>
                 <span className="text-[#A6B7D4] font-medium">{Math.round(explodedRatio * 100)}% Displaced</span>
               </div>
@@ -1212,7 +1212,7 @@ export default function EarthObservatory3D({
                     setExplodedRatio(next);
                     if (next > 0) setCameraPreset('instrument');
                   }}
-                  className="text-[#A6B7D4] hover:underline cursor-pointer font-semibold shrink-0"
+                  className="text-[#A6B7D4] hover:underline cursor-pointer font-medium shrink-0"
                 >
                   {explodedRatio > 0 ? 'Reset to Flight (0%)' : 'Expand Subassemblies (85%)'}
                 </button>

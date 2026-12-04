@@ -266,20 +266,11 @@ export default function TrendDetective() {
         {/* Top Control Bar with Mac Dots & Multi-Mode Navigation */}
         <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-[#0E1118] rounded-md border border-[#1B1F28]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F0B44D]"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A]"></span>
-            </div>
-            <div className="h-4 w-px bg-[#252A35]"></div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-medium text-[#F0EBDD]">EARTH SYSTEM TREND DETECTIVE</span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0E1118] text-[#A6B7D4] border border-[#252A35] font-semibold">
-                NASA POWER DAILY KERNEL
-              </span>
+              <span className="text-sm text-[#F0EBDD]">Mode</span>
               {isCached && (
-                <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#1A1E28] text-[#A3A9B8] border border-[#252A35] font-semibold flex items-center gap-1">
-                  <span>⚡</span> [CACHED OBSERVATION]
+                <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#1A1E28] text-[#A3A9B8] border border-[#252A35] font-medium flex items-center gap-1">
+                  Cached observation
                 </span>
               )}
             </div>
@@ -334,7 +325,7 @@ export default function TrendDetective() {
             <div className="space-y-2 max-w-4xl">
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#11141C] border border-[#252A35] rounded text-[11px] font-mono text-[#A6B7D4]">
                 <Award className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                <span>NASA SPACE APPS CHALLENGE · BE AN EARTH SYSTEM TREND DETECTIVE</span>
+                <span>NASA Space Apps Challenge · Be an Earth System Trend Detective</span>
               </div>
               
               <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD] tracking-tight">
@@ -367,7 +358,7 @@ export default function TrendDetective() {
                 className="px-5 py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-medium text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4 text-[#0B0D14]" />
-                <span>INVESTIGATE NAGPUR BENCHMARK</span>
+                <span>Investigate Nagpur benchmark</span>
               </button>
 
               <Link
@@ -387,7 +378,7 @@ export default function TrendDetective() {
             {/* 1. Rate per Decade */}
             <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
               <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
-                <span>Slope Rate</span>
+                <span>Slope rate</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A6B7D4]"></span>
               </div>
               <div className="my-2">
@@ -414,7 +405,7 @@ export default function TrendDetective() {
                 <div className="text-xl font-mono font-medium text-[#F0EBDD]">
                   {analysis.mannKendall.z > 0 ? '+' : ''}{analysis.mannKendall.z.toFixed(3)}
                 </div>
-                <div className="text-[11px] font-mono text-[#A3A9B8]">Standardized Normal</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Standardized normal</div>
               </div>
               <div className="text-[11px] font-mono text-[#A3A9B8]">
                 S = {analysis.mannKendall.s} · Var: {analysis.mannKendall.varS.toFixed(0)}
@@ -433,8 +424,8 @@ export default function TrendDetective() {
                 </div>
                 <div className="text-[11px] font-mono text-[#A3A9B8]">Threshold α = 0.05</div>
               </div>
-              <div className="text-[11px] font-mono text-[#4CC38A] font-semibold">
-                {analysis.mannKendall.pValue < 0.05 ? '★ STATISTICALLY SIGNIFICANT' : 'NO SIGNIFICANT TREND'}
+              <div className="text-[11px] font-mono text-[#4CC38A] font-medium">
+                {analysis.mannKendall.pValue < 0.05 ? 'Statistically significant' : 'No significant trend'}
               </div>
             </div>
 
@@ -465,7 +456,7 @@ export default function TrendDetective() {
                 <div className="text-xl font-mono font-medium text-[#A6B7D4]">
                   {(analysis.regression.r2 * 100).toFixed(1)}%
                 </div>
-                <div className="text-[11px] font-mono text-[#A3A9B8]">Variance Explained</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Variance explained</div>
               </div>
               <div className="text-[11px] font-mono text-[#A3A9B8]">
                 r = {Math.sqrt(Math.max(0, analysis.regression.r2)).toFixed(3)}
@@ -482,7 +473,7 @@ export default function TrendDetective() {
                 <div className="text-xl font-mono font-medium text-[#F0EBDD]">
                   {investigationData?.totalDailyObservations.toLocaleString() || '9,131'}
                 </div>
-                <div className="text-[11px] font-mono text-[#A3A9B8]">Daily Observations</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Daily observations</div>
               </div>
               <div className="text-[11px] font-mono text-[#4CC38A]">
                 100% NASA Quality Valid
@@ -494,9 +485,9 @@ export default function TrendDetective() {
         {/* Parameters & Coordinate Console */}
         <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#F0EBDD]">
+            <div className="flex items-center gap-2 text-xs font-mono font-medium text-[#F0EBDD]">
               <Compass className="w-4 h-4 text-[#A6B7D4]" />
-              <span>Target Coordinates & Historical Bounds</span>
+              <span>Target coordinates & historical bounds</span>
             </div>
             
             <button
@@ -511,7 +502,7 @@ export default function TrendDetective() {
             {/* Location Selector */}
             <div className="space-y-1.5">
               <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic Station
+                <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic station
               </label>
               {!isCustom ? (
                 <select
@@ -521,7 +512,7 @@ export default function TrendDetective() {
                 >
                   {PRESET_LOCATIONS.map((loc, idx) => (
                     <option key={loc.name} value={idx}>
-                      {loc.name} ({loc.region}) {idx === 0 ? '★ Hackathon Case Study' : ''}
+                      {loc.name} ({loc.region}) {idx === 0 ? '· Hackathon case study' : ''}
                     </option>
                   ))}
                 </select>
@@ -555,7 +546,7 @@ export default function TrendDetective() {
             {/* Variable Indicator */}
             <div className="space-y-1.5">
               <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
-                <Thermometer className="w-3.5 h-3.5 text-[#F0B44D]" /> Environmental Variable
+                <Thermometer className="w-3.5 h-3.5 text-[#F0B44D]" /> Environmental variable
               </label>
               <div className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] flex items-center justify-between">
                 <span className="font-medium text-[#A6B7D4]">T2M (Air Temperature)</span>
@@ -570,7 +561,7 @@ export default function TrendDetective() {
             <div className="space-y-1.5">
               <label className="text-xs font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation Range
+                  <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation range
                 </span>
                 <span className="text-[11px] font-mono text-[#A6B7D4]">{endYear - startYear + 1} Years</span>
               </label>
@@ -620,8 +611,7 @@ export default function TrendDetective() {
             <div className="lg:col-span-3 bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#A6B7D4]"></div>
-                  <h3 className="text-xs font-mono font-medium text-[#F0EBDD]">
+                  <h3 className="text-xs font-medium text-[#F0EBDD]">
                     Annual Mean Temperature Time-Series & Statistical Fits
                   </h3>
                 </div>
@@ -632,7 +622,7 @@ export default function TrendDetective() {
                     onClick={() => setShowOLS(!showOLS)}
                     className={`px-2.5 py-1 rounded border text-[11px] transition cursor-pointer ${
                       showOLS 
-                        ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/60 font-semibold' 
+                        ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/60 font-medium' 
                         : 'bg-[#0E1118] text-[#7A8296] border-[#1B1F28]'
                     }`}
                   >
@@ -642,7 +632,7 @@ export default function TrendDetective() {
                     onClick={() => setShowSen(!showSen)}
                     className={`px-2.5 py-1 rounded border text-[11px] transition cursor-pointer ${
                       showSen 
-                        ? 'bg-[#1A1E28] text-[#A3A9B8] border-[#252A35] font-semibold' 
+                        ? 'bg-[#1A1E28] text-[#A3A9B8] border-[#252A35] font-medium' 
                         : 'bg-[#0E1118] text-[#7A8296] border-[#1B1F28]'
                     }`}
                   >
@@ -651,7 +641,7 @@ export default function TrendDetective() {
                   <button
                     onClick={handleExportToDocs}
                     disabled={savingDoc}
-                    className="flex items-center gap-1.5 px-3 py-1 bg-[#11141C] hover:bg-[#1A1E28] text-[#A6B7D4] rounded border border-[#252A35] font-semibold text-[11px] transition cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-1 bg-[#11141C] hover:bg-[#1A1E28] text-[#A6B7D4] rounded border border-[#252A35] font-medium text-[11px] transition cursor-pointer disabled:opacity-50"
                   >
                     {savingDoc ? 'Saving...' : <><FileText className="w-3 h-3"/> Save to Docs</>}
                   </button>
@@ -738,7 +728,7 @@ export default function TrendDetective() {
                   <Info className="w-4 h-4 text-[#A6B7D4] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <div className="text-[#F0EBDD] font-medium">
-                      EMPIRICAL RESULT: {analysis.mannKendall.trend.toUpperCase()} TREND ({analysis.mannKendall.pValue < 0.05 ? 'STATISTICALLY SIGNIFICANT' : 'NOT STATISTICALLY SIGNIFICANT'})
+                      EMPIRICAL RESULT: {analysis.mannKendall.trend.toUpperCase()} TREND ({analysis.mannKendall.pValue < 0.05 ? 'Statistically significant' : 'Not statistically significant'})
                     </div>
                     <div className="text-[#A3A9B8] leading-relaxed">
                       Over the {analysis.stats.count}-year period ({startYear}–{endYear}), annual mean air temperature changed at an estimated rate of{' '}
@@ -758,14 +748,14 @@ export default function TrendDetective() {
                 <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
                   <span className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                    Diagnostics & Hypotheses
+                    Diagnostics & hypotheses
                   </span>
                   <span className="text-[11px] font-mono text-[#A6B7D4]">α = 0.05</span>
                 </div>
 
                 <div className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between py-1 border-b border-[#252A35]/60">
-                    <span className="text-[#A3A9B8]">Observed Mean</span>
+                    <span className="text-[#A3A9B8]">Observed mean</span>
                     <span className="text-[#F0EBDD] font-medium">{analysis?.stats.mean.toFixed(2)} °C</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#252A35]/60">
@@ -773,11 +763,11 @@ export default function TrendDetective() {
                     <span className="text-[#F0EBDD] font-medium">{analysis?.stats.median.toFixed(2)} °C</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#252A35]/60">
-                    <span className="text-[#A3A9B8]">Historical Min</span>
+                    <span className="text-[#A3A9B8]">Historical min</span>
                     <span className="text-[#A6B7D4] font-medium">{analysis?.stats.min.toFixed(2)} °C</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#252A35]/60">
-                    <span className="text-[#A3A9B8]">Historical Max</span>
+                    <span className="text-[#A3A9B8]">Historical max</span>
                     <span className="text-[#F0B44D] font-medium">{analysis?.stats.max.toFixed(2)} °C</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#252A35]/60">
@@ -798,9 +788,9 @@ export default function TrendDetective() {
 
                 {/* Autocorrelation caveat warning */}
                 <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] text-[11px] font-mono text-[#A3A9B8] space-y-1">
-                  <div className="text-[#F0EBDD] font-semibold flex items-center gap-1">
+                  <div className="text-[#F0EBDD] font-medium flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3 text-[#F0B44D]" />
-                    <span>Serial Correlation Caveat</span>
+                    <span>Serial correlation caveat</span>
                   </div>
                   <p>
                     Positive lag-1 autocorrelation (r₁ &gt; 0.2) can inflate Type-I error rates in standard Mann-Kendall tests. For robust verification, Sen's median slope is reported alongside.
@@ -831,7 +821,7 @@ export default function TrendDetective() {
             <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
                 <div>
-                  <h3 className="text-sm font-mono font-medium text-[#F0EBDD]">
+                  <h3 className="text-sm font-medium text-[#F0EBDD]">
                     25-Year Decadal Temperature Anomaly Barometer (2001–2025)
                   </h3>
                   <p className="text-xs font-mono text-[#A3A9B8] mt-0.5">
@@ -887,7 +877,7 @@ export default function TrendDetective() {
             {/* Annual Observations Ledger Table */}
             <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4">
               <div className="flex items-center justify-between border-b border-[#252A35] pb-3 mb-3">
-                <h3 className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-2">
+                <h3 className="text-xs font-medium text-[#F0EBDD] flex items-center gap-2">
                   <History className="w-4 h-4 text-[#A6B7D4]" />
                   Annual Observations Ledger (Verified Daily Ingestion)
                 </h3>
@@ -904,9 +894,9 @@ export default function TrendDetective() {
                       <th className="py-2 px-3">Annual Mean T2M</th>
                       <th className="py-2 px-3">Daily Min T2M</th>
                       <th className="py-2 px-3">Daily Max T2M</th>
-                      <th className="py-2 px-3">Valid Days</th>
-                      <th className="py-2 px-3">Baseline Anomaly</th>
-                      <th className="py-2 px-3">Data Status</th>
+                      <th className="py-2 px-3">Valid days</th>
+                      <th className="py-2 px-3">Baseline anomaly</th>
+                      <th className="py-2 px-3">Data status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#252A35]/60 text-[#A3A9B8]">
@@ -917,7 +907,7 @@ export default function TrendDetective() {
                         <td className="py-2 px-3 text-[#A3A9B8]">{row.minDaily.toFixed(1)} °C</td>
                         <td className="py-2 px-3 text-[#F0B44D]">{row.maxDaily.toFixed(1)} °C</td>
                         <td className="py-2 px-3 text-[#4CC38A]">{row.validDays} / 365</td>
-                        <td className={`py-2 px-3 font-semibold ${row.anomaly >= 0 ? 'text-[#F0B44D]' : 'text-[#A6B7D4]'}`}>
+                        <td className={`py-2 px-3 font-medium ${row.anomaly >= 0 ? 'text-[#F0B44D]' : 'text-[#A6B7D4]'}`}>
                           {row.anomaly >= 0 ? '+' : ''}{row.anomaly.toFixed(2)} °C
                         </td>
                         <td className="py-2 px-3">
@@ -939,7 +929,7 @@ export default function TrendDetective() {
           <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
             <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
               <div>
-                <h3 className="text-sm font-mono font-medium text-[#F0EBDD]">
+                <h3 className="text-sm font-medium text-[#F0EBDD]">
                   Atmospheric Boundary Layer (PBL) 3D Trapping Simulation
                 </h3>
                 <p className="text-xs font-mono text-[#A3A9B8]">

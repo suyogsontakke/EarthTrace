@@ -104,7 +104,7 @@ export default function AtmosphericAlertToast({
                     <span>{breach.severity} Breach</span>
                   </span>
 
-                  <span className="text-[11px] font-mono text-[#A3A9B8] font-semibold truncate max-w-[150px]">
+                  <span className="text-[11px] font-mono text-[#A3A9B8] font-medium truncate max-w-[150px]">
                     {breach.locationName}
                   </span>
                 </div>
@@ -132,7 +132,7 @@ export default function AtmosphericAlertToast({
 
               {/* Title & Breach Metric Display */}
               <div className="space-y-1 mb-2.5">
-                <h4 className="text-sm font-medium text-[#F0EBDD] tracking-tight flex items-center justify-between gap-2">
+                <h4 className="text-sm font-medium text-[#F0EBDD] flex items-center justify-between gap-2">
                   <span>{breach.title}</span>
                   <span className="font-mono text-xs px-1.5 py-0.5 bg-[#0E1118] rounded border border-[#252A35] text-[#A6B7D4]">
                     {breach.variableKey}
@@ -164,7 +164,7 @@ export default function AtmosphericAlertToast({
                     className="px-2.5 py-1 bg-[#151922] hover:bg-[#252A35] text-[#F0EBDD] border border-[#252A35] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Compass className="w-3 h-3 text-[#A6B7D4]" />
-                    <span>View Layer</span>
+                    <span>View layer</span>
                   </button>
                   <button
                     onClick={() => onOpenTrend(breach.variableKey)}

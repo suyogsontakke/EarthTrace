@@ -307,23 +307,16 @@ export default function BlindspotSimulator() {
           className="bg-[#11141C] border border-[#252A35] rounded-xl p-4 sm:p-5 relative overflow-hidden"
         >
           {/* Subtle radar background ring */}
-          <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full border border-[#A6B7D4]/10 pointer-events-none"></div>
-          <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full border border-[#A6B7D4]/5 pointer-events-none"></div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
             <div>
               {/* Status Dots & Module Badge */}
               <div className="flex items-center gap-2 mb-1.5">
-                <div className="flex items-center gap-1.5 mr-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D] inline-block shadow-sm"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F0B44D] inline-block shadow-sm"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A] inline-block shadow-sm"></span>
-                </div>
                 <span className="px-2 py-0.5 bg-[#A6B7D4]/15 text-[#A6B7D4] text-[11px] font-mono font-medium rounded border border-[#A6B7D4]/50 flex items-center gap-1">
                   <Radar className="w-3 h-3 text-[#A6B7D4] animate-spin" />
                   OBSERVATION LATENCY PROTOCOL · THE 72-HOUR BLINDSPOT
                 </span>
-                <span className="px-2 py-0.5 bg-[#F0B44D]/15 text-[#F0B44D] text-[11px] font-mono rounded border border-[#F0B44D]/50 font-semibold">
+                <span className="px-2 py-0.5 bg-[#F0B44D]/15 text-[#F0B44D] text-[11px] font-mono rounded border border-[#F0B44D]/50 font-medium">
                   SIMULATED DATA DEMONSTRATION
                 </span>
               </div>
@@ -369,12 +362,12 @@ export default function BlindspotSimulator() {
           <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-[#A6B7D4]" />
-              <h2 className="text-sm font-medium text-[#F0EBDD] font-mono">
-                Interactive Blindspot Simulator Controls
+              <h2 className="text-sm font-medium text-[#F0EBDD]">
+                Interactive Blindspot simulator controls
               </h2>
             </div>
             <span className="text-[11px] font-mono text-[#A6B7D4]">
-              Interactive Stress-Testing Deck
+              Interactive stress-testing deck
             </span>
           </div>
 
@@ -469,7 +462,7 @@ export default function BlindspotSimulator() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-[#A6B7D4]" />
-              <h3 className="text-xs font-mono text-[#F0EBDD] font-medium">
+              <h3 className="text-xs text-[#F0EBDD] font-medium">
                 Temporal Horizon & Uncertainty Cone (T-72h to Present)
               </h3>
             </div>
@@ -481,7 +474,7 @@ export default function BlindspotSimulator() {
                 <span className="w-3 h-2 border border-dashed border-[#F0B44D] bg-[#F0B44D]/20"></span> Blindspot Gap ({delayHours}h)
               </span>
               <span className="flex items-center gap-1.5 text-[#A3A9B8]">
-                <span className="w-3 h-0.5 border-t border-dashed border-[#252A35]"></span> Uncertainty Envelope
+                <span className="w-3 h-0.5 border-t border-dashed border-[#252A35]"></span> Uncertainty envelope
               </span>
             </div>
           </div>
@@ -564,7 +557,7 @@ export default function BlindspotSimulator() {
             <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
               <span className="text-[#A6B7D4] font-medium flex items-center gap-1.5">
                 <Database className="w-3.5 h-3.5" />
-                <span>Data Reliability</span>
+                <span>Data reliability</span>
               </span>
               <span className="text-[11px] text-[#7A8296]">NASA POWER L3</span>
             </div>
@@ -596,7 +589,7 @@ export default function BlindspotSimulator() {
 
               <div>
                 <div className="text-[11px] text-[#7A8296]">Missing Interval:</div>
-                <div className="text-[#F0B44D] text-[11px] font-semibold">{missingInterval}</div>
+                <div className="text-[#F0B44D] text-[11px] font-medium">{missingInterval}</div>
               </div>
 
               <div className="pt-2 border-t border-[#252A35] text-[11px] text-[#A3A9B8] space-y-0.5">
@@ -611,9 +604,9 @@ export default function BlindspotSimulator() {
             <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
               <span className="text-[#A3A9B8] font-medium flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Confidence Assessment</span>
+                <span>Confidence assessment</span>
               </span>
-              <span className="text-[11px] text-[#7A8296]">Deterministic Rubric</span>
+              <span className="text-[11px] text-[#7A8296]">Deterministic rubric</span>
             </div>
 
             <div className="space-y-2 pt-1">
@@ -658,9 +651,9 @@ export default function BlindspotSimulator() {
             <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
               <span className="text-[#F0B44D] font-medium flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Alert Decision Engine</span>
+                <span>Alert decision engine</span>
               </span>
-              <span className="text-[11px] text-[#7A8296]">Discipline Protocol</span>
+              <span className="text-[11px] text-[#7A8296]">Discipline protocol</span>
             </div>
 
             <div className="space-y-2 pt-1">
@@ -701,7 +694,7 @@ export default function BlindspotSimulator() {
           <div className="bg-[#151922] border border-[#4CC38A]/40 rounded-xl p-4 space-y-3">
             <div className="flex items-center gap-2 border-b border-[#252A35] pb-2">
               <CheckCircle2 className="w-4 h-4 text-[#4CC38A]" />
-              <h3 className="text-xs font-medium font-mono text-[#4CC38A]">
+              <h3 className="text-xs font-medium text-[#4CC38A]">
                 What We Know (Empirical Evidence)
               </h3>
             </div>
@@ -722,7 +715,7 @@ export default function BlindspotSimulator() {
           <div className="bg-[#151922] border border-[#F0B44D]/40 rounded-xl p-4 space-y-3">
             <div className="flex items-center gap-2 border-b border-[#252A35] pb-2">
               <HelpCircle className="w-4 h-4 text-[#F0B44D]" />
-              <h3 className="text-xs font-medium font-mono text-[#F0B44D]">
+              <h3 className="text-xs font-medium text-[#F0B44D]">
                 What We Don't Know (Blindspot Gaps)
               </h3>
             </div>
@@ -743,7 +736,7 @@ export default function BlindspotSimulator() {
           <div className="bg-[#151922] border border-[#A6B7D4]/40 rounded-xl p-4 space-y-3">
             <div className="flex items-center gap-2 border-b border-[#252A35] pb-2">
               <Compass className="w-4 h-4 text-[#A6B7D4]" />
-              <h3 className="text-xs font-medium font-mono text-[#A6B7D4]">
+              <h3 className="text-xs font-medium text-[#A6B7D4]">
                 What We Need (Targeted Actions)
               </h3>
             </div>
@@ -768,12 +761,12 @@ export default function BlindspotSimulator() {
             <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#A3A9B8]" />
-                <h3 className="text-sm font-medium font-mono text-[#A3A9B8]">
+                <h3 className="text-sm font-medium text-[#A3A9B8]">
                   Gemini AI Blindspot Intelligence Synthesis
                 </h3>
               </div>
               <span className="text-[11px] font-mono text-[#A3A9B8] bg-[#11141C] px-2 py-0.5 rounded border border-[#252A35]">
-                Ground-Truth Constrained
+                Ground-truth constrained
               </span>
             </div>
 
@@ -784,7 +777,7 @@ export default function BlindspotSimulator() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
               <div className="bg-[#11141C] p-3.5 rounded-lg border border-[#252A35] space-y-2">
                 <div className="font-mono text-[#4CC38A] font-medium text-[11px]">
-                  ✓ Verified & Reliable Conclusions:
+                  Verified and reliable conclusions
                 </div>
                 <ul className="space-y-1.5 text-[#A3A9B8]">
                   {aiResult.reliableConclusions.map((c, i) => (
@@ -798,7 +791,7 @@ export default function BlindspotSimulator() {
 
               <div className="bg-[#11141C] p-3.5 rounded-lg border border-[#252A35] space-y-2">
                 <div className="font-mono text-[#F0B44D] font-medium text-[11px]">
-                  ⚠ Untrusted / Unverified Until Data Resumes:
+                  Unverified until data resumes
                 </div>
                 <ul className="space-y-1.5 text-[#A3A9B8]">
                   {aiResult.untrustedConclusions.map((c, i) => (
@@ -834,12 +827,12 @@ export default function BlindspotSimulator() {
           <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
             <div className="flex items-center gap-2">
               <Compass className="w-4 h-4 text-[#A6B7D4]" />
-              <h3 className="text-xs font-medium font-mono text-[#F0EBDD]">
-                Regional Observation Recovery Priority Matrix
+              <h3 className="text-xs font-medium text-[#F0EBDD]">
+                Regional observation recovery priority matrix
               </h3>
             </div>
             <span className="text-[11px] font-mono text-[#A3A9B8]">
-              Targeting Data Gaps & Atmospheric Exposure Risk
+              Targeting data gaps & atmospheric exposure risk
             </span>
           </div>
 
@@ -848,10 +841,10 @@ export default function BlindspotSimulator() {
               <thead>
                 <tr className="border-b border-[#252A35] text-[#7A8296] text-[11px]">
                   <th className="pb-2">Region / Basin</th>
-                  <th className="pb-2">Priority Level</th>
-                  <th className="pb-2">Latency Gap</th>
-                  <th className="pb-2">Primary Vulnerability Vector</th>
-                  <th className="pb-2">Intervention & Auxiliary Sensor Deployment</th>
+                  <th className="pb-2">Priority level</th>
+                  <th className="pb-2">Latency gap</th>
+                  <th className="pb-2">Primary vulnerability vector</th>
+                  <th className="pb-2">Intervention & auxiliary sensor deployment</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#252A35]/60 text-[#A3A9B8]">
@@ -863,7 +856,7 @@ export default function BlindspotSimulator() {
                         {row.priority}
                       </span>
                     </td>
-                    <td className="py-2.5 text-[#F0B44D] font-semibold">{row.gap}</td>
+                    <td className="py-2.5 text-[#F0B44D] font-medium">{row.gap}</td>
                     <td className="py-2.5 font-sans text-[#A3A9B8]">{row.riskFactor}</td>
                     <td className="py-2.5 font-sans text-[#A6B7D4]">{row.action}</td>
                   </tr>

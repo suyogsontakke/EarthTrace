@@ -845,15 +845,9 @@ ${aiInsight.limitationsAndUncertainty}
       {/* Top Window Control Bar */}
       <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-          <div className="flex items-center gap-1.5 px-2 py-1 bg-[#0E1118] rounded-md border border-[#1B1F28] shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F0B44D]"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A]"></span>
-          </div>
-          <div className="h-4 w-px bg-[#252A35] hidden sm:block"></div>
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="text-[11px] sm:text-xs font-mono font-medium text-[#F0EBDD]">EARTH TRACE CLIMATE AI INTELLIGENCE</span>
-            <span className="px-2 py-0.5 rounded text-[11px] sm:text-[11px] font-mono bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-semibold flex items-center gap-1">
+            <span className="text-[11px] sm:text-xs font-mono font-medium text-[#F0EBDD]">EarthTrace climate AI</span>
+            <span className="px-2 py-0.5 rounded text-[11px] sm:text-[11px] font-mono bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-medium flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-[#A3A9B8] shrink-0" />
               <span className="truncate">GEMINI 4 HYDROGEN & 3.1 FLASH-LITE</span>
             </span>
@@ -864,14 +858,14 @@ ${aiInsight.limitationsAndUncertainty}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-mono">
           {dataSynthesisNotice?.active && (
             <>
-              <span className="px-2 py-0.5 rounded bg-[#1A1E28] border border-[#252A35] text-[#A3A9B8] font-semibold flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 shrink-0" /> Data Synthesis Mode
+              <span className="px-2 py-0.5 rounded bg-[#1A1E28] border border-[#252A35] text-[#A3A9B8] font-medium flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 shrink-0" /> Data synthesis mode
               </span>
               <span className="text-[#252A35]">·</span>
             </>
           )}
           <span className="flex items-center gap-1.5 text-[#4CC38A]">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Zero Hallucination Guard
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Zero hallucination guard
           </span>
           <span className="text-[#252A35]">·</span>
           <span className="flex items-center gap-1.5 text-[#A6B7D4]">
@@ -894,9 +888,9 @@ ${aiInsight.limitationsAndUncertainty}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-medium">
-                  Data Synthesis Active
+                  Data synthesis active
                 </span>
-                <span className="text-xs font-mono font-semibold text-[#F0EBDD]">
+                <span className="text-xs font-mono font-medium text-[#F0EBDD]">
                   {dataSynthesisNotice.module}
                 </span>
                 <span className="text-[11px] font-mono text-[#7A8296]">
@@ -923,7 +917,7 @@ ${aiInsight.limitationsAndUncertainty}
         {/* Target Location */}
         <div className="space-y-1">
           <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic Target
+            <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic target
           </label>
           <select
             value={selectedPresetIndex}
@@ -942,7 +936,7 @@ ${aiInsight.limitationsAndUncertainty}
         {/* Target Variable */}
         <div className="space-y-1">
           <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#F0B44D]" /> Target Parameter
+            <Layers className="w-3.5 h-3.5 text-[#F0B44D]" /> Target parameter
           </label>
           <select
             value={paramKey}
@@ -961,7 +955,7 @@ ${aiInsight.limitationsAndUncertainty}
         {/* Time Horizon */}
         <div className="space-y-1">
           <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation Range
+            <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation range
           </label>
           <div className="grid grid-cols-2 gap-2">
             <select
@@ -1009,10 +1003,10 @@ ${aiInsight.limitationsAndUncertainty}
                 <BrainCircuit className="w-4 h-4 text-[#A6B7D4]" />
               </div>
               <div>
-                <h3 className="text-xs font-mono font-medium text-[#F0EBDD]">
-                  Earth Intelligence Co-Pilot
+                <h3 className="text-xs font-medium text-[#F0EBDD]">
+                  Earth intelligence co-pilot
                 </h3>
-                <div className="text-[11px] font-mono text-[#A6B7D4]">Multi-Turn Scientific Chat</div>
+                <div className="text-[11px] font-mono text-[#A6B7D4]">Multi-turn scientific chat</div>
               </div>
             </div>
 
@@ -1046,7 +1040,7 @@ ${aiInsight.limitationsAndUncertainty}
               <span className="flex items-center gap-1">
                 <UserCheck className="w-3 h-3 text-[#A6B7D4]" /> Expert Persona:
               </span>
-              <span className="text-[#A6B7D4] font-semibold">
+              <span className="text-[#A6B7D4] font-medium">
                 {PERSONAS.find(p => p.id === chatPersona)?.expert}
               </span>
             </div>
@@ -1083,7 +1077,7 @@ ${aiInsight.limitationsAndUncertainty}
                 onClick={() => setChatGrounding('none')}
                 className={`px-2 py-0.5 rounded text-[11px] transition cursor-pointer ${
                   chatGrounding === 'none'
-                    ? 'bg-[#151922] text-[#F0EBDD] font-semibold'
+                    ? 'bg-[#151922] text-[#F0EBDD] font-medium'
                     : 'text-[#7A8296] hover:text-[#F0EBDD]'
                 }`}
               >
@@ -1093,7 +1087,7 @@ ${aiInsight.limitationsAndUncertainty}
                 onClick={() => setChatGrounding('search')}
                 className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition cursor-pointer ${
                   chatGrounding === 'search'
-                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-semibold'
+                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium'
                     : 'text-[#7A8296] hover:text-[#A6B7D4]'
                 }`}
               >
@@ -1104,7 +1098,7 @@ ${aiInsight.limitationsAndUncertainty}
                 onClick={() => setChatGrounding('maps')}
                 className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition cursor-pointer ${
                   chatGrounding === 'maps'
-                    ? 'bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50 font-semibold'
+                    ? 'bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50 font-medium'
                     : 'text-[#7A8296] hover:text-[#4CC38A]'
                 }`}
               >
@@ -1177,25 +1171,25 @@ ${aiInsight.limitationsAndUncertainty}
                 <div className="flex items-center justify-between text-[11px] text-[#7A8296] mb-1.5 pb-1 border-b border-[#1B1F28]">
                   <div className="flex items-center gap-1.5">
                     {msg.role === 'user' ? (
-                      <span className="font-medium text-[#A6B7D4]">INVESTIGATOR</span>
+                      <span className="font-medium text-[#A6B7D4]">Investigator</span>
                     ) : (
                       <>
                         <span className="font-medium text-[#A3A9B8]">
-                          {PERSONAS.find(p => p.id === msg.persona)?.expert || 'EARTH TRACE CO-PILOT'}
+                          {PERSONAS.find(p => p.id === msg.persona)?.expert || 'EarthTrace co-pilot'}
                         </span>
                         {msg.model && (
-                          <span className="px-1 py-0.5 bg-[#11141C] border border-[#252A35] rounded text-[8px] text-[#A3A9B8]">
+                          <span className="px-1 py-0.5 bg-[#11141C] border border-[#252A35] rounded text-[11px] text-[#A3A9B8]">
                             {msg.model}
                           </span>
                         )}
                         {msg.grounding === 'search' && (
-                          <span className="px-1 py-0.5 bg-[#11141C] text-[#A6B7D4] border border-[#252A35] rounded text-[8px] flex items-center gap-0.5">
-                            <Search className="w-2 h-2" /> Search Grounded
+                          <span className="px-1 py-0.5 bg-[#11141C] text-[#A6B7D4] border border-[#252A35] rounded text-[11px] flex items-center gap-0.5">
+                            <Search className="w-2 h-2" /> Search grounded
                           </span>
                         )}
                         {msg.grounding === 'maps' && (
-                          <span className="px-1 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/40 rounded text-[8px] flex items-center gap-0.5">
-                            <MapPin className="w-2 h-2" /> Maps Grounded
+                          <span className="px-1 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/40 rounded text-[11px] flex items-center gap-0.5">
+                            <MapPin className="w-2 h-2" /> Maps grounded
                           </span>
                         )}
                       </>
@@ -1264,7 +1258,7 @@ ${aiInsight.limitationsAndUncertainty}
 
                 {/* Search Queries Triggered */}
                 {msg.searchQueries && msg.searchQueries.length > 0 && (
-                  <div className="mt-1.5 text-[8px] text-[#7A8296] flex flex-wrap items-center gap-1">
+                  <div className="mt-1.5 text-[11px] text-[#7A8296] flex flex-wrap items-center gap-1">
                     <span>Queries:</span>
                     {msg.searchQueries.map((q, qIdx) => (
                       <span key={qIdx} className="bg-[#11141C] px-1 py-0.5 rounded border border-[#1B1F28]">
@@ -1329,7 +1323,7 @@ ${aiInsight.limitationsAndUncertainty}
                   }`}
                 >
                   <Award className="w-3.5 h-3.5 shrink-0" />
-                  <span>Scientific Dossier</span>
+                  <span>Scientific dossier</span>
                 </button>
                 <button
                   onClick={() => {
@@ -1410,13 +1404,13 @@ ${aiInsight.limitationsAndUncertainty}
                     {/* Key Metrics Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8] font-semibold mb-1">What Changed & Magnitude</div>
+                        <div className="text-[11px] text-[#A3A9B8] font-medium mb-1">What changed & magnitude</div>
                         <div className="text-[#F0EBDD] leading-relaxed">{aiInsight.whatChanged}</div>
                         <div className="text-[#A6B7D4] font-medium mt-2">{aiInsight.howMuchChanged}</div>
                       </div>
 
                       <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35]">
-                        <div className="text-[11px] text-[#A3A9B8] font-semibold mb-1">Statistical Significance</div>
+                        <div className="text-[11px] text-[#A3A9B8] font-medium mb-1">Statistical significance</div>
                         <div className="text-[#4CC38A] font-medium mb-1">
                           {analysis && analysis.mannKendall.pValue < 0.05 ? 'Significant at α = 0.05' : 'Null Hypothesis Not Rejected'}
                         </div>
@@ -1483,10 +1477,10 @@ ${aiInsight.limitationsAndUncertainty}
                       Filter Topic:
                     </span>
                     {[
-                      { id: 'all', label: '🌟 All Discoveries' },
-                      { id: 'nasa-publications', label: '🚀 NASA Publications & Missions' },
-                      { id: 'regional', label: `📍 Regional (${currentLocation.name})` },
-                      { id: 'atmospheric-physics', label: '🌪️ Atmospheric Physics & Inversions' }
+                      { id: 'all', label: 'All discoveries' },
+                      { id: 'nasa-publications', label: 'NASA publications and missions' },
+                      { id: 'regional', label: `Regional (${currentLocation.name})` },
+                      { id: 'atmospheric-physics', label: 'Atmospheric physics and inversions' }
                     ].map((t) => {
                       const isActive = newsTopic === t.id;
                       return (
@@ -1533,7 +1527,7 @@ ${aiInsight.limitationsAndUncertainty}
                         className="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-[#D28B71] hover:bg-[#dd9b83] text-[#0B0D14] font-mono font-medium text-xs rounded-lg transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                       >
                         <Search className="w-3.5 h-3.5" />
-                        <span>Search Live Web</span>
+                        <span>Search live web</span>
                       </button>
                       {submittedQuery && (
                         <button
@@ -1558,7 +1552,7 @@ ${aiInsight.limitationsAndUncertainty}
                   <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#A3A9B8] font-mono text-xs">
                     <RotateCw className="w-8 h-8 text-[#A3A9B8] animate-spin" />
                     <div className="text-center space-y-1">
-                      <div className="text-[#F0EBDD] font-semibold">
+                      <div className="text-[#F0EBDD] font-medium">
                         Querying Google Search Grounding via Gemini 4 Hydrogen...
                       </div>
                       <div className="text-[#7A8296] text-[11px]">
@@ -1570,14 +1564,14 @@ ${aiInsight.limitationsAndUncertainty}
                   <div className="p-4 bg-[#E5484D]/15 border border-[#E5484D]/50 rounded-lg text-xs font-mono text-[#E5484D] space-y-2">
                     <div className="flex items-center gap-2 font-medium">
                       <AlertTriangle className="w-4 h-4 text-[#E5484D]" />
-                      Failed to Retrieve Live News
+                      Failed to retrieve live news
                     </div>
                     <p>{newsError}</p>
                     <button
                       onClick={() => fetchAtmosphericNews(newsTopic, newsSearchQuery)}
                       className="px-3 py-1.5 bg-[#E5484D] text-[#0B0D14] rounded font-medium cursor-pointer transition-colors"
                     >
-                      Retry Google Search Grounding
+                      Retry Google Search grounding
                     </button>
                   </div>
                 ) : atmosphericNews ? (
@@ -1588,7 +1582,7 @@ ${aiInsight.limitationsAndUncertainty}
                       <div className="flex items-center gap-2 text-[11px] font-medium text-[#A3A9B8] mb-1.5">
                         <span className="w-2 h-2 rounded-full bg-[#4CC38A]"></span>
                         <Newspaper className="w-3.5 h-3.5 text-[#A3A9B8]" />
-                        <span>Breaking Atmospheric Intelligence Briefing</span>
+                        <span>Breaking atmospheric intelligence briefing</span>
                       </div>
                       <p className="text-[#F0EBDD] font-sans text-sm leading-relaxed">
                         {atmosphericNews.breakingUpdate}
@@ -1621,7 +1615,7 @@ ${aiInsight.limitationsAndUncertainty}
                           Verified Articles & Scientific Publications ({atmosphericNews.articles.length})
                         </span>
                         <span className="text-[11px] text-[#7A8296] font-normal">
-                          Live Grounded
+                          Live grounded
                         </span>
                       </div>
 
@@ -1634,10 +1628,10 @@ ${aiInsight.limitationsAndUncertainty}
                             {/* Meta Header */}
                             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                               <div className="flex items-center gap-2">
-                                <span className="px-2 py-0.5 rounded bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-semibold">
+                                <span className="px-2 py-0.5 rounded bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-medium">
                                   {art.category || 'NASA Research'}
                                 </span>
-                                <span className="text-[#A3A9B8] font-semibold flex items-center gap-1">
+                                <span className="text-[#A3A9B8] font-medium flex items-center gap-1">
                                   <Globe className="w-2.5 h-2.5 text-[#A6B7D4]" />
                                   {art.source}
                                 </span>
@@ -1707,7 +1701,7 @@ ${aiInsight.limitationsAndUncertainty}
                   <div className="py-24 flex flex-col items-center justify-center text-center p-6 text-[#7A8296] font-mono text-xs space-y-3">
                     <Newspaper className="w-12 h-12 text-[#252A35]" />
                     <div className="max-w-md">
-                      Click <strong className="text-[#A3A9B8]">Search Live Web</strong> or select a topic to retrieve real-time atmospheric news and recent NASA publications grounded via Google Search.
+                      Click <strong className="text-[#A3A9B8]">Search live web</strong> or select a topic to retrieve real-time atmospheric news and recent NASA publications grounded via Google Search.
                     </div>
                   </div>
                 )}

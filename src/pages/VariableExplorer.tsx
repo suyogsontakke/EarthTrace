@@ -469,13 +469,7 @@ export default function VariableExplorer() {
             {/* Left: Window Dots & Header */}
             <div className="flex items-center gap-3">
               {/* Mac Traffic Lights */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="w-3 h-3 rounded-full bg-[#E5484D] inline-block shadow-sm"></span>
-                <span className="w-3 h-3 rounded-full bg-[#F0B44D] inline-block shadow-sm"></span>
-                <span className="w-3 h-3 rounded-full bg-[#4CC38A] inline-block shadow-sm"></span>
-              </div>
 
-              <div className="h-5 w-px bg-[#252A35] hidden sm:block"></div>
 
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -483,7 +477,7 @@ export default function VariableExplorer() {
                     <Radio className="w-3 h-3 text-[#A6B7D4]" />
                     NASA Earth Observing System (EOS)
                   </span>
-                  <span className="px-1.5 py-0.5 bg-[#0E1118] text-[#A6B7D4] text-[11px] font-mono rounded border border-[#252A35] font-semibold">
+                  <span className="px-1.5 py-0.5 bg-[#0E1118] text-[#A6B7D4] text-[11px] font-mono rounded border border-[#252A35] font-medium">
                     ACTIVE LAYERS: {activeCount} / {layers.length}
                   </span>
                   {/* Live Stream Ticker Indicator */}
@@ -493,11 +487,11 @@ export default function VariableExplorer() {
                       : 'bg-[#0E1118] border-[#252A35] text-[#7A8296]'
                   }`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${isStreaming ? 'bg-[#4CC38A] animate-pulse' : 'bg-[#7A8296]'}`}></span>
-                    <span>{isStreaming ? `LIVE STREAM (2.5s · #${streamTick})` : 'STREAM PAUSED'}</span>
+                    <span>{isStreaming ? `LIVE STREAM (2.5s · #${streamTick})` : 'Stream paused'}</span>
                   </span>
                 </div>
                 <h1 className="text-lg sm:text-xl font-medium text-[#F0EBDD] tracking-tight flex items-center gap-2 mt-0.5">
-                  <span>Environmental & Atmospheric Layers Deck</span>
+                  <span>Environmental & atmospheric layers deck</span>
                   <span className="text-xs font-mono font-normal text-[#A3A9B8] hidden sm:inline">
                     · Real-Time Threshold Detection Engine
                   </span>
@@ -545,8 +539,8 @@ export default function VariableExplorer() {
                 className="px-2.5 py-1.5 bg-[#0E1118] hover:bg-[#151922] text-[#E5484D] border border-[#E5484D]/40 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <Flame className="w-3.5 h-3.5 text-[#E5484D]" />
-                <span className="hidden sm:inline">Test Inversion Alert</span>
-                <span className="sm:hidden">Test Alert</span>
+                <span className="hidden sm:inline">Test inversion alert</span>
+                <span className="sm:hidden">Test alert</span>
               </button>
 
               {/* Sound Toggle */}
@@ -566,20 +560,20 @@ export default function VariableExplorer() {
                 onClick={activateAllLayers}
                 className="px-2.5 py-1.5 bg-[#0E1118] hover:bg-[#151922] text-[#A6B7D4] border border-[#252A35] rounded-lg transition-colors cursor-pointer"
               >
-                Enable All
+                Enable all
               </button>
               <button
                 onClick={clearAllLayers}
                 className="px-2.5 py-1.5 bg-[#0E1118] hover:bg-[#151922] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35] rounded-lg transition-colors cursor-pointer"
               >
-                Clear All
+                Clear all
               </button>
               <Link
                 to="/earth-explorer"
                 className="px-3.5 py-1.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-medium rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer"
               >
                 <Compass className="w-3.5 h-3.5 text-[#0B0D14]" />
-                <span>Geospatial Map</span>
+                <span>Geospatial map</span>
               </Link>
             </div>
           </div>
@@ -643,7 +637,7 @@ export default function VariableExplorer() {
             <div className="flex items-center justify-between text-xs font-mono text-[#A3A9B8] px-1">
               <span className="font-medium text-[#A6B7D4] flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                <span>Selectable Layer Deck</span>
+                <span>Selectable layer deck</span>
               </span>
               <span>{filteredLayers.length} Available</span>
             </div>
@@ -665,7 +659,7 @@ export default function VariableExplorer() {
                   >
                     {/* Active Layer Side Accent Strip */}
                     {layer.isActive && (
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#A6B7D4]"></div>
+                      <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#A6B7D4]"></div>
                     )}
 
                     <div className="flex items-start justify-between gap-3">
@@ -682,18 +676,18 @@ export default function VariableExplorer() {
                           {layerBreach && (
                             <span className="px-1.5 py-0.5 bg-[#E5484D]/15 text-[#E5484D] border border-[#E5484D] rounded font-mono text-[11px] font-medium flex items-center gap-1">
                               <AlertTriangle className="w-2.5 h-2.5 text-[#E5484D]" />
-                              <span>BREACH DETECTED</span>
+                              <span>Breach detected</span>
                             </span>
                           )}
                         </div>
 
-                        <h3 className="text-sm font-semibold text-[#F0EBDD] tracking-tight mt-1 truncate">
+                        <h3 className="text-sm font-medium text-[#F0EBDD] mt-1 truncate">
                           {layer.name}
                         </h3>
                         <div className="flex items-center gap-3 text-[11px] font-mono text-[#A3A9B8] mt-1">
                           <span>Unit: <strong className="text-[#F0EBDD]">{layer.units}</strong></span>
                           <span>·</span>
-                          <span className="text-[#4CC38A] font-semibold">{layer.platform.split(' ')[0]} L3</span>
+                          <span className="text-[#4CC38A] font-medium">{layer.platform.split(' ')[0]} L3</span>
                         </div>
                       </div>
 
@@ -789,7 +783,7 @@ export default function VariableExplorer() {
                     className="px-4 py-2 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-medium text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Activity className="w-3.5 h-3.5 text-[#0B0D14]" />
-                    <span>Investigate Trend</span>
+                    <span>Investigate trend</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#0B0D14]" />
                   </button>
 
@@ -806,27 +800,27 @@ export default function VariableExplorer() {
               {/* TECHNICAL SPECIFICATIONS MATRIX */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
                 <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                  <div className="text-[11px] text-[#7A8296]">Physical Unit</div>
+                  <div className="text-[11px] text-[#7A8296]">Physical unit</div>
                   <div className="text-sm font-medium text-[#F0EBDD] mt-0.5">{activeLayer.units}</div>
                 </div>
                 <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                  <div className="text-[11px] text-[#7A8296]">Nominal Range</div>
+                  <div className="text-[11px] text-[#7A8296]">Nominal range</div>
                   <div className="text-sm font-medium text-[#F0B44D] mt-0.5">{activeLayer.nominalRange}</div>
                 </div>
                 <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                  <div className="text-[11px] text-[#7A8296]">Native Resolution</div>
+                  <div className="text-[11px] text-[#7A8296]">Native resolution</div>
                   <div className="text-xs font-medium text-[#A6B7D4] mt-1 truncate">{activeLayer.resolution}</div>
                 </div>
                 <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                  <div className="text-[11px] text-[#7A8296]">Observing Sensors</div>
+                  <div className="text-[11px] text-[#7A8296]">Observing sensors</div>
                   <div className="text-xs text-[#A3A9B8] mt-0.5 font-sans truncate">{activeLayer.sensor}</div>
                 </div>
                 <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                  <div className="text-[11px] text-[#7A8296]">Assimilation Engine</div>
+                  <div className="text-[11px] text-[#7A8296]">Assimilation engine</div>
                   <div className="text-xs text-[#A3A9B8] mt-0.5 font-sans truncate">{activeLayer.platform}</div>
                 </div>
                 <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                  <div className="text-[11px] text-[#7A8296]">Temporal Period</div>
+                  <div className="text-[11px] text-[#7A8296]">Temporal period</div>
                   <div className="text-xs text-[#4CC38A] mt-0.5">{activeLayer.temporalCoverage}</div>
                 </div>
               </div>
@@ -839,8 +833,8 @@ export default function VariableExplorer() {
                       <Radio className="w-4 h-4 text-[#A6B7D4]" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-1.5">
-                        <span>Real-Time Atmospheric Threshold Monitor</span>
+                      <h4 className="text-xs font-medium text-[#F0EBDD] flex items-center gap-1.5">
+                        <span>Real-time atmospheric threshold monitor</span>
                         <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]"></span>
                       </h4>
                       <p className="text-[11px] font-mono text-[#A3A9B8]">
@@ -861,14 +855,14 @@ export default function VariableExplorer() {
                       className="px-2.5 py-1 bg-[#E5484D]/15 hover:bg-[#E5484D]/25 border border-[#E5484D]/50 text-[#E5484D] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <Flame className="w-3 h-3 text-[#E5484D]" />
-                      <span>Test Breach</span>
+                      <span>Test breach</span>
                     </button>
                     <button
                       onClick={() => setIsAlertCenterOpen(true)}
                       className="px-2.5 py-1 bg-[#0E1118] hover:bg-[#151922] border border-[#252A35] text-[#A6B7D4] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <Sliders className="w-3 h-3" />
-                      <span>Manage Rules</span>
+                      <span>Manage rules</span>
                     </button>
                   </div>
                 </div>
@@ -893,7 +887,7 @@ export default function VariableExplorer() {
 
                   {/* Middle / Right: Active Thresholds Status */}
                   <div className="sm:col-span-7 space-y-1.5 border-t sm:border-t-0 sm:border-l border-[#252A35] pt-2 sm:pt-0 sm:pl-3">
-                    <span className="text-[11px] font-mono text-[#A3A9B8] font-semibold block">
+                    <span className="text-[11px] font-mono text-[#A3A9B8] font-medium block">
                       Active Breach Rules for {activeLayer.variableKey}:
                     </span>
 
@@ -934,7 +928,7 @@ export default function VariableExplorer() {
                                   <span className="truncate">{rule.title}</span>
                                 </div>
                                 <span className="font-medium shrink-0 ml-2">
-                                  {isBreached ? '⚠️ BREACHED' : `Limit: ${rule.condition} ${rule.thresholdValue} ${rule.units}`}
+                                  {isBreached ? 'Breached' : `Limit: ${rule.condition} ${rule.thresholdValue} ${rule.units}`}
                                 </span>
                               </div>
                             );
@@ -963,7 +957,7 @@ export default function VariableExplorer() {
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="font-medium text-[#F0EBDD] flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#A6B7D4]"></span>
-                    <span>Spectral Measurement Color Ramp</span>
+                    <span>Spectral measurement color ramp</span>
                   </span>
                   <span className="text-[#A3A9B8]">Scale: {activeLayer.units}</span>
                 </div>
@@ -973,7 +967,7 @@ export default function VariableExplorer() {
                     className="h-3.5 rounded-lg w-full"
                     style={{ background: activeLayer.gradient }}
                   ></div>
-                  <div className="flex justify-between text-[11px] font-mono text-[#A3A9B8] font-semibold px-0.5">
+                  <div className="flex justify-between text-[11px] font-mono text-[#A3A9B8] font-medium px-0.5">
                     {activeLayer.legendTicks.map((tick, i) => (
                       <span key={i}>{tick}</span>
                     ))}
@@ -999,9 +993,9 @@ export default function VariableExplorer() {
 
               {/* Atmospheric Boundary Layer Dynamics Callout */}
               <div className="space-y-2">
-                <h4 className="text-xs font-mono text-[#A6B7D4] font-semibold flex items-center gap-1.5">
+                <h4 className="text-xs text-[#A6B7D4] font-medium flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                  <span>Boundary Layer Dynamics & Atmospheric Physics</span>
+                  <span>Boundary layer dynamics & atmospheric physics</span>
                 </h4>
                 <div className="bg-[#11141C] p-4 rounded-lg border border-[#252A35] text-xs text-[#A3A9B8] leading-relaxed font-sans">
                   {activeLayer.boundaryPhysics}
@@ -1013,7 +1007,7 @@ export default function VariableExplorer() {
                 <ShieldCheck className="w-5 h-5 text-[#4CC38A] shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <div className="text-xs font-medium text-[#4CC38A] font-mono">
-                    Scientific & Public Health Benchmark
+                    Scientific & public health benchmark
                   </div>
                   <p className="text-xs text-[#A3A9B8] leading-relaxed">
                     {activeLayer.healthImpact}
@@ -1028,7 +1022,7 @@ export default function VariableExplorer() {
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-[#F0EBDD] font-medium flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                  <span>Probe Layer at Reference Atmospheric Stations</span>
+                  <span>Probe layer at reference atmospheric stations</span>
                 </span>
                 <span className="text-[#7A8296] text-[11px]">NASA POWER In-Situ Grid</span>
               </div>

@@ -205,8 +205,8 @@ export default function LocationComparison() {
       >
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-medium text-[#F0EBDD]">DUAL STATION SATELLITE COMPARISON</span>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#151922] text-[#A6B7D4] border border-[#252A35] font-semibold">
+            <span className="text-xs font-mono font-medium text-[#F0EBDD]">Two-station comparison</span>
+            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#151922] text-[#A6B7D4] border border-[#252A35] font-medium">
               NASA MERRA-2 ASSIMILATION
             </span>
           </div>
@@ -223,7 +223,7 @@ export default function LocationComparison() {
             }`}
           >
             <GitCompare className="w-3.5 h-3.5" />
-            <span>Combined Overlay</span>
+            <span>Combined overlay</span>
           </button>
           <button
             onClick={() => setViewMode('split')}
@@ -234,7 +234,7 @@ export default function LocationComparison() {
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>Side-by-Side Split</span>
+            <span>Side-by-side split</span>
           </button>
           <button
             onClick={() => setViewMode('delta')}
@@ -271,7 +271,7 @@ export default function LocationComparison() {
           </div>
           <div className="text-[11px] font-mono text-[#A6B7D4] flex items-center justify-between">
             <span>Trend: {statsA ? `${(statsA.regression.slope * 12).toFixed(2)} / yr` : '--'}</span>
-            {isCachedA && <span className="text-[8px] bg-[#11141C] text-[#A6B7D4] border border-[#252A35] px-1 py-0.5 rounded font-mono">⚡ CACHED</span>}
+            {isCachedA && <span className="text-[11px] text-[#7A8296] font-mono">cached</span>}
           </div>
         </div>
 
@@ -289,7 +289,7 @@ export default function LocationComparison() {
           </div>
           <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
             <span>Trend: {statsB ? `${(statsB.regression.slope * 12).toFixed(2)} / yr` : '--'}</span>
-            {isCachedB && <span className="text-[8px] bg-[#11141C] text-[#A3A9B8] border border-[#252A35] px-1 py-0.5 rounded font-mono">⚡ CACHED</span>}
+            {isCachedB && <span className="text-[11px] text-[#7A8296] font-mono">cached</span>}
           </div>
         </div>
 
@@ -322,7 +322,7 @@ export default function LocationComparison() {
             <div className="text-xl font-mono font-medium text-[#F0EBDD]">
               {seriesCorrelation !== null ? seriesCorrelation : '--'}
             </div>
-            <div className="text-[11px] font-mono text-[#A3A9B8]">Synchronous Covariance</div>
+            <div className="text-[11px] font-mono text-[#A3A9B8]">Synchronous covariance</div>
           </div>
           <div className="text-[11px] font-mono text-[#A3A9B8]">
             {seriesCorrelation !== null && Math.abs(seriesCorrelation) > 0.6 ? 'High Temporal Sync' : 'Regional Variance'}
@@ -332,7 +332,7 @@ export default function LocationComparison() {
         {/* Trend Divergence */}
         <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
           <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
-            <span>Trend Trajectory</span>
+            <span>Trend trajectory</span>
             <span className="w-2 h-2 rounded-full bg-[#4CC38A]"></span>
           </div>
           <div className="my-2">
@@ -343,8 +343,8 @@ export default function LocationComparison() {
               Δ Slope: {comparison ? `${comparison.deltaSlopePerYear > 0 ? '+' : ''}${comparison.deltaSlopePerYear.toFixed(3)}/yr` : '--'}
             </div>
           </div>
-          <div className="text-[11px] font-mono text-[#4CC38A] font-semibold">
-            {comparison && Math.abs(comparison.deltaSlopePerYear) > 0.05 ? 'DIVERGENCE DISCERNIBLE' : 'PARALLEL TRAJECTORY'}
+          <div className="text-[11px] font-mono text-[#4CC38A] font-medium">
+            {comparison && Math.abs(comparison.deltaSlopePerYear) > 0.05 ? 'Divergence discernible' : 'Parallel trajectory'}
           </div>
         </div>
       </motion.div>
@@ -357,7 +357,7 @@ export default function LocationComparison() {
           <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
             <span className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" />
-              Comparative Stations
+              Comparative stations
             </span>
             <button
               onClick={() => setIsCustomMode(!isCustomMode)}
@@ -453,7 +453,7 @@ export default function LocationComparison() {
           <div className="space-y-2">
             <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-[#A6B7D4]" />
-              Environmental Parameter
+              Environmental parameter
             </label>
             <div className="grid grid-cols-1 gap-1.5">
               {['PM25', 'AOD_550', 'T2M', 'PRECTOTCORR', 'WS10M'].map((key) => {
@@ -484,7 +484,7 @@ export default function LocationComparison() {
           <div className="space-y-2 pt-2 border-t border-[#252A35]">
             <label className="text-xs font-mono text-[#A3A9B8] flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Time Horizon
+                <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Time horizon
               </span>
               <span className="text-[11px] font-mono text-[#A6B7D4]">{endYear - startYear + 1} Yrs</span>
             </label>
@@ -520,7 +520,7 @@ export default function LocationComparison() {
           <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
               <div>
-                <h3 className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-2">
+                <h3 className="text-xs font-medium text-[#F0EBDD] flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#A6B7D4]"></span>
                   {activeParam?.name} Dual Satellite Telemetry ({startYear}–{endYear})
                 </h3>
@@ -653,9 +653,9 @@ export default function LocationComparison() {
               <div className="flex items-center justify-between border-b border-[#252A35] pb-3 mb-3">
                 <span className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                  Comparative Statistical Decomposition
+                  Comparative statistical decomposition
                 </span>
-                <span className="text-[11px] font-mono text-[#A6B7D4]">Non-Parametric Contrast</span>
+                <span className="text-[11px] font-mono text-[#A6B7D4]">Non-parametric contrast</span>
               </div>
 
               <div className="overflow-x-auto">
@@ -666,12 +666,12 @@ export default function LocationComparison() {
                       <th className="py-2 px-3 text-[#A6B7D4]">{nameA}</th>
                       <th className="py-2 px-3 text-[#A3A9B8]">{nameB}</th>
                       <th className="py-2 px-3 text-[#F0B44D]">Differential (Δ)</th>
-                      <th className="py-2 px-3">Statistical Inference</th>
+                      <th className="py-2 px-3">Statistical inference</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#252A35] text-[#F0EBDD]">
                     <tr className="hover:bg-[#1A1E28]">
-                      <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Mean Value</td>
+                      <td className="py-2 px-3 font-medium text-[#F0EBDD]">Mean value</td>
                       <td className="py-2 px-3 text-[#A6B7D4] font-medium">{statsA.stats.mean.toFixed(2)}</td>
                       <td className="py-2 px-3 text-[#A3A9B8] font-medium">{statsB.stats.mean.toFixed(2)}</td>
                       <td className="py-2 px-3 text-[#F0B44D] font-medium">{comparison.deltaMean > 0 ? '+' : ''}{comparison.deltaMean.toFixed(2)}</td>
@@ -680,23 +680,23 @@ export default function LocationComparison() {
                       </td>
                     </tr>
                     <tr className="hover:bg-[#1A1E28]">
-                      <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Standard Deviation (σ)</td>
+                      <td className="py-2 px-3 font-medium text-[#F0EBDD]">Standard Deviation (σ)</td>
                       <td className="py-2 px-3">{statsA.stats.stdDev.toFixed(2)}</td>
                       <td className="py-2 px-3">{statsB.stats.stdDev.toFixed(2)}</td>
                       <td className="py-2 px-3 text-[#A3A9B8]">{(statsA.stats.stdDev - statsB.stats.stdDev).toFixed(2)}</td>
-                      <td className="py-2 px-3 text-[#A3A9B8]">Volatility Index</td>
+                      <td className="py-2 px-3 text-[#A3A9B8]">Volatility index</td>
                     </tr>
                     <tr className="hover:bg-[#1A1E28]">
-                      <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Annual Trend Rate</td>
+                      <td className="py-2 px-3 font-medium text-[#F0EBDD]">Annual trend rate</td>
                       <td className="py-2 px-3 text-[#A6B7D4] font-medium">{(statsA.regression.slope * 12).toFixed(3)} / yr</td>
                       <td className="py-2 px-3 text-[#A3A9B8] font-medium">{(statsB.regression.slope * 12).toFixed(3)} / yr</td>
                       <td className="py-2 px-3 text-[#F0B44D] font-medium">{((statsA.regression.slope - statsB.regression.slope) * 12).toFixed(3)} / yr</td>
-                      <td className="py-2 px-3 text-[#4CC38A] font-semibold">
+                      <td className="py-2 px-3 text-[#4CC38A] font-medium">
                         {comparison.fasterWarmingLocation === 'A' ? `${nameA} Rising Faster` : comparison.fasterWarmingLocation === 'B' ? `${nameB} Rising Faster` : 'Parallel'}
                       </td>
                     </tr>
                     <tr className="hover:bg-[#1A1E28]">
-                      <td className="py-2 px-3 font-semibold text-[#F0EBDD]">Mann-Kendall p-value</td>
+                      <td className="py-2 px-3 font-medium text-[#F0EBDD]">Mann-Kendall p-value</td>
                       <td className="py-2 px-3">{statsA.mannKendall.pValue.toFixed(4)}</td>
                       <td className="py-2 px-3">{statsB.mannKendall.pValue.toFixed(4)}</td>
                       <td className="py-2 px-3 text-[#A3A9B8]">--</td>

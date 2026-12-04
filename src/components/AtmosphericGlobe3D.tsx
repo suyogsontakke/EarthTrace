@@ -420,7 +420,7 @@ export default function AtmosphericGlobe3D({
     return (
       <div className={`relative w-full h-full min-h-[380px] flex flex-col items-center justify-center p-6 bg-[#0B0D14] border border-[#252A35] rounded-2xl text-center select-none ${className}`}>
         <AlertCircle className="w-10 h-10 text-[#F0B44D] mb-2" />
-        <h3 className="text-sm font-medium text-[#F0EBDD] font-mono mb-1">WebGL 3D Rendering Notice</h3>
+        <h3 className="text-sm font-medium text-[#F0EBDD] mb-1">WebGL 3D Rendering Notice</h3>
         <p className="text-xs text-[#A3A9B8] max-w-md font-mono mb-4">{webGlError}</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {PRESET_LOCATIONS.slice(0, 5).map((loc) => (

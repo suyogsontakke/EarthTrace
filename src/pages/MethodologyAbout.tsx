@@ -45,8 +45,8 @@ export default function MethodologyAbout() {
         <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono font-medium text-[#F0EBDD]">EARTH TRACE CONTROL & METHODOLOGY</span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#151922] text-[#A6B7D4] border border-[#252A35] font-semibold">
+              <span className="text-xs font-mono font-medium text-[#F0EBDD]">EarthTrace settings and methodology</span>
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#151922] text-[#A6B7D4] border border-[#252A35] font-medium">
                 NASA SPACE APPS 2026
               </span>
               <img 
@@ -68,7 +68,7 @@ export default function MethodologyAbout() {
               }`}
             >
               <Settings className="w-3.5 h-3.5" />
-              <span>Platform Settings & Telemetry</span>
+              <span>Platform settings & telemetry</span>
             </button>
             <button
               onClick={() => setActiveTab('methodology')}
@@ -79,7 +79,7 @@ export default function MethodologyAbout() {
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Scientific Whitepaper & Equations</span>
+              <span>Scientific whitepaper & equations</span>
             </button>
           </div>
         </div>
@@ -92,9 +92,9 @@ export default function MethodologyAbout() {
               <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
                 <span className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-1.5">
                   <TrendingUp className="w-4 h-4 text-[#A6B7D4]" />
-                  Statistical Engine Parameters
+                  Statistical engine parameters
                 </span>
-                <span className="text-[11px] font-mono text-[#A6B7D4]">KERNEL CONFIG</span>
+                <span className="text-[11px] font-mono text-[#A6B7D4]">Kernel config</span>
               </div>
 
               {/* Alpha Significance Level */}
@@ -130,7 +130,7 @@ export default function MethodologyAbout() {
               {/* High-Density Mode Toggle */}
               <div className="space-y-2 pt-2 border-t border-[#252A35]">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-mono text-[#F0EBDD]">High-Density Scientific Mode</label>
+                  <label className="text-xs font-mono text-[#F0EBDD]">High-density scientific mode</label>
                   <input
                     type="checkbox"
                     checked={highDensityMode}
@@ -151,12 +151,12 @@ export default function MethodologyAbout() {
                   <Database className="w-4 h-4 text-[#A6B7D4]" />
                   NASA Data Pipeline & Cache
                 </span>
-                <span className="text-[11px] font-mono text-[#4CC38A]">ONLINE</span>
+                <span className="text-[11px] font-mono text-[#4CC38A]">Online</span>
               </div>
 
               <div className="space-y-3 font-mono text-xs">
                 <div className="p-3 bg-[#0E1118] rounded-lg border border-[#252A35] space-y-1">
-                  <div className="text-[#A3A9B8] text-[11px]">Primary Endpoint</div>
+                  <div className="text-[#A3A9B8] text-[11px]">Primary endpoint</div>
                   <div className="text-[#A6B7D4] font-medium break-all">
                     https://power.larc.nasa.gov/api/temporal/
                   </div>
@@ -164,14 +164,14 @@ export default function MethodologyAbout() {
                 </div>
 
                 <div className="flex items-center justify-between py-2 border-b border-[#252A35]">
-                  <span className="text-[#F0EBDD]">In-Memory Observation Cache</span>
+                  <span className="text-[#F0EBDD]">In-memory observation cache</span>
                   <button
                     onClick={() => setCacheEnabled(!cacheEnabled)}
                     className={`px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer ${
                       cacheEnabled ? 'bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50' : 'bg-[#0E1118] text-[#A3A9B8]'
                     }`}
                   >
-                    {cacheEnabled ? 'ENABLED (1h TTL)' : 'DISABLED'}
+                    {cacheEnabled ? 'Enabled, 1h TTL' : 'Disabled'}
                   </button>
                 </div>
 
@@ -194,14 +194,14 @@ export default function MethodologyAbout() {
                   <Cpu className="w-4 h-4 text-[#A3A9B8]" />
                   Gemini AI Grounding Policy
                 </span>
-                <span className="text-[11px] font-mono text-[#A3A9B8]">STRICT</span>
+                <span className="text-[11px] font-mono text-[#A3A9B8]">Strict</span>
               </div>
 
               <div className="space-y-3 text-xs font-mono text-[#F0EBDD]">
                 <div className="p-3 bg-[#0E1118] rounded-lg border border-[#252A35] space-y-1.5">
                   <div className="font-medium text-[#A3A9B8] flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#4CC38A]" />
-                    Zero Hallucination Protocol
+                    Zero hallucination protocol
                   </div>
                   <p className="text-[11px] text-[#A3A9B8] leading-relaxed font-sans">
                     The Gemini AI kernel is mathematically bound to empirical OLS and Mann-Kendall statistics. It is prohibited from generating simulated trends or claiming causal conclusions without physical mechanisms.
@@ -225,7 +225,7 @@ export default function MethodologyAbout() {
             <section className="space-y-3">
               <div className="flex items-center gap-2 text-sm font-medium text-[#F0EBDD] font-mono">
                 <div className="w-6 h-6 rounded bg-[#11141C] border border-[#252A35] text-[#A6B7D4] flex items-center justify-center text-xs">01</div>
-                <h3>Atmospheric Data Ingestion Pipeline & Calibration</h3>
+                <h3>Atmospheric data ingestion pipeline & calibration</h3>
               </div>
               <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 text-xs text-[#F0EBDD] space-y-3 leading-relaxed">
                 <p>
@@ -249,7 +249,7 @@ export default function MethodologyAbout() {
               </div>
               <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 text-xs text-[#F0EBDD] space-y-4 leading-relaxed">
                 <div>
-                  <h4 className="font-semibold text-[#F0EBDD] mb-1">A. Nocturnal Radiation Inversions & Vertical Trapping</h4>
+                  <h4 className="font-medium text-[#F0EBDD] mb-1">A. Nocturnal Radiation Inversions & Vertical Trapping</h4>
                   <p className="text-[#A3A9B8]">
                     Fine particulate matter (PM2.5) concentrations are fundamentally dictated by planetary boundary layer (PBL) dynamics. 
                     During winter and calm nights, rapid radiative cooling of the ground surface induces thermal inversions (where temperature increases with altitude, ∂T/∂z &gt; 0). 
@@ -258,7 +258,7 @@ export default function MethodologyAbout() {
                 </div>
 
                 <div className="border-t border-[#252A35] pt-3">
-                  <h4 className="font-semibold text-[#F0EBDD] mb-1">B. Ventilation Coefficient & Dispersion Dynamics</h4>
+                  <h4 className="font-medium text-[#F0EBDD] mb-1">B. Ventilation Coefficient & Dispersion Dynamics</h4>
                   <p className="text-[#A3A9B8] font-mono text-[11px]">
                     Dispersive capacity is quantified by the ventilation coefficient (Vc = PBL Height × Wind Speed 10m in m²/s). 
                     When Vc falls below 2,000 m²/s, stagnant air masses accumulate hazardous aerosol loads.
@@ -271,18 +271,18 @@ export default function MethodologyAbout() {
             <section className="space-y-3">
               <div className="flex items-center gap-2 text-sm font-medium text-[#F0EBDD] font-mono">
                 <div className="w-6 h-6 rounded bg-[#11141C] border border-[#252A35] text-[#A6B7D4] flex items-center justify-center text-xs">03</div>
-                <h3>Parametric & Non-Parametric Trend Detection Formulations</h3>
+                <h3>Parametric & non-parametric trend detection formulations</h3>
               </div>
               <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 text-xs text-[#F0EBDD] space-y-4 leading-relaxed font-mono text-[11px]">
                 <div>
-                  <h4 className="font-semibold text-[#F0EBDD] mb-1">A. Ordinary Least Squares (OLS) Linear Regression</h4>
+                  <h4 className="font-medium text-[#F0EBDD] mb-1">A. Ordinary Least Squares (OLS) Linear Regression</h4>
                   <div className="bg-[#0E1118] p-3 rounded-lg border border-[#252A35] text-[#A6B7D4] my-2">
                     Slope β₁ = [N∑(t·y) - ∑t∑y] / [N∑t² - (∑t)²] · Decadal Rate = β₁ × 10 (annual) or β₁ × 120 (monthly)
                   </div>
                 </div>
 
                 <div className="border-t border-[#252A35] pt-3">
-                  <h4 className="font-semibold text-[#F0EBDD] mb-1">B. Non-Parametric Mann-Kendall Rank Test</h4>
+                  <h4 className="font-medium text-[#F0EBDD] mb-1">B. Non-Parametric Mann-Kendall Rank Test</h4>
                   <div className="bg-[#0E1118] p-3 rounded-lg border border-[#252A35] text-[#A6B7D4] my-2">
                     S = ∑(k=1 to N-1) ∑(j=k+1 to N) sgn(x_j - x_k)<br/>
                     Var(S) = [N(N-1)(2N+5) - ∑ t_i(t_i-1)(2t_i+5)] / 18 (with tied value group correction)
@@ -290,7 +290,7 @@ export default function MethodologyAbout() {
                 </div>
 
                 <div className="border-t border-[#252A35] pt-3">
-                  <h4 className="font-semibold text-[#F0EBDD] mb-1">C. Sen's Robust Non-Parametric Slope Estimator</h4>
+                  <h4 className="font-medium text-[#F0EBDD] mb-1">C. Sen's Robust Non-Parametric Slope Estimator</h4>
                   <div className="bg-[#0E1118] p-3 rounded-lg border border-[#252A35] text-[#A3A9B8] my-2">
                     Q = median [ (x_j - x_k) / (j - k) ] for all 1 ≤ k &lt; j ≤ N
                   </div>

@@ -111,16 +111,16 @@ export default function ArcGauge({
       {/* Center Numeric Value */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-0.5">
         <div className="flex items-baseline">
-          <span className="text-lg font-medium font-mono tracking-tight text-[#F0EBDD] tabular-nums">
+          <span className="text-base font-medium text-[#F0EBDD] tabular-nums">
             {typeof value === 'number' && Number.isFinite(value) ? (value % 1 === 0 ? value : value.toFixed(1)) : '--'}
           </span>
-          {unit && <span className="text-[11px] font-mono text-[#A3A9B8] ml-0.5">{unit}</span>}
+          {unit && <span className="text-[11px] text-[#7A8296] ml-0.5">{unit}</span>}
         </div>
-        <span className="text-[11px] font-mono text-[#A3A9B8]">
+        <span className="text-[11px] text-[#A3A9B8]">
           {label}
         </span>
         {sublabel && (
-          <span className="text-[8px] text-[#7A8296] truncate max-w-[85px] text-center">
+          <span className="text-[11px] text-[#7A8296] truncate max-w-[85px] text-center">
             {sublabel}
           </span>
         )}
