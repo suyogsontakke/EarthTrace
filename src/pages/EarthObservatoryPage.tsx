@@ -14,7 +14,7 @@ export default function EarthObservatoryPage() {
   });
 
   return (
-    <div className="relative w-full h-[calc(100dvh-6.5rem)] min-h-[520px] bg-[#171B2B] text-[#F0EBDD] overflow-hidden rounded-xl sm:rounded-2xl border border-[#48516A] shadow-2xl">
+    <div className="relative w-full h-[calc(100dvh-6.5rem)] min-h-[520px] bg-[#0B0D14] text-[#F0EBDD] overflow-hidden rounded-xl sm:rounded-2xl border border-[#252A35]">
       {/* 3D Scene Viewport (Full Bleed) */}
       <EarthObservatory3D
         initialLocationName={currentLocation.name}
@@ -25,7 +25,7 @@ export default function EarthObservatoryPage() {
 
       {/* Floating Header Bar */}
       <div className="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex items-center gap-2 w-[94%] sm:w-auto justify-center">
-        <div className="bg-[#232A3D] border border-[#48516A] rounded-full px-3 sm:px-4 py-1.5 flex items-center justify-between sm:justify-center gap-2 sm:gap-3 shadow-2xl pointer-events-auto max-w-full">
+        <div className="bg-[#11141C] border border-[#252A35] rounded-full px-3 sm:px-4 py-1.5 flex items-center justify-between sm:justify-center gap-2 sm:gap-3 pointer-events-auto max-w-full">
           <button
             type="button"
             onClick={() => navigate('/earth-explorer')}
@@ -34,13 +34,13 @@ export default function EarthObservatoryPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to 2D</span>
           </button>
-          <span className="text-[#48516A]">|</span>
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-bold text-[#F0EBDD] tracking-wide truncate">
+          <span className="text-[#252A35]">|</span>
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-medium text-[#F0EBDD] truncate">
             <Orbit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A6B7D4] shrink-0" />
             <span className="truncate">3D SATELLITE OBSERVATORY</span>
           </div>
-          <span className="text-[#48516A] hidden md:inline">|</span>
-          <span className="hidden md:inline-block text-[10px] font-mono text-[#35C98B] bg-[#35C98B]/15 px-2 py-0.5 rounded border border-[#35C98B]/40 shrink-0">
+          <span className="text-[#252A35] hidden md:inline">|</span>
+          <span className="hidden md:inline-block text-[11px] font-mono text-[#4CC38A] bg-[#4CC38A]/15 px-2 py-0.5 rounded border border-[#4CC38A]/40 shrink-0">
             60 FPS PROCEDURAL PBR
           </span>
         </div>

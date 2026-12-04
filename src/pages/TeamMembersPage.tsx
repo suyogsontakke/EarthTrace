@@ -4,10 +4,10 @@ import { Users, Globe, ShieldCheck } from 'lucide-react';
 
 export default function TeamMembersPage() {
   return (
-    <PageContainer title="Team 404 Err · Project Members">
+    <PageContainer title="Team 404 Err">
       <div className="space-y-8 max-w-[1700px] mx-auto pb-16 font-sans">
         {/* Top Attribution Banner */}
-        <div className="bg-[#232A3D] border border-[#48516A] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
+        <div className="bg-[#11141C] border border-[#252A35] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4">
             <img
               src="/assets/aistudio/image_0bb54710.png"
@@ -20,24 +20,24 @@ export default function TeamMembersPage() {
                 <span aria-hidden="true">·</span>
                 <span>Nagpur Benchmark Observatory</span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold text-[#F0EBDD] font-space">
+              <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD] font-space">
                 EARTH TRACE · Team 404 Err Roster
               </h1>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#B5BDCC]">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#A3A9B8]">
             <span className="flex items-center gap-1.5">
               <Users className="w-4 h-4 text-[#A6B7D4]" />
               <span>Core Research & Engineering Unit</span>
             </span>
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-[#D28B71]" />
+              <Globe className="w-4 h-4 text-[#A3A9B8]" />
               <span>Earth System Trend Detective</span>
             </span>
             <span aria-hidden="true">·</span>
-            <span className="flex items-center gap-1.5 text-[#35C98B]">
+            <span className="flex items-center gap-1.5 text-[#4CC38A]">
               <ShieldCheck className="w-4 h-4" />
               <span>Open Science Attribution</span>
             </span>
@@ -45,7 +45,7 @@ export default function TeamMembersPage() {
         </div>
 
         {/* Interactive Members Roster Grid */}
-        <div className="bg-[#232A3D] border border-[#48516A] rounded-2xl p-5 sm:p-8 shadow-xl">
+        <div className="bg-[#11141C] border border-[#252A35] rounded-2xl p-5 sm:p-8">
           <TeamMembersSection />
         </div>
       </div>

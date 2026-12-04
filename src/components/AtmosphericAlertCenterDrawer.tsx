@@ -208,16 +208,16 @@ export default function AtmosphericAlertCenterDrawer({
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 220 }}
-        className="w-full max-w-2xl bg-[#171B2B] border-l border-[#48516A] h-full flex flex-col shadow-2xl relative text-[#F0EBDD]"
+        className="w-full max-w-2xl bg-[#0B0D14] border-l border-[#252A35] h-full flex flex-col shadow-2xl relative text-[#F0EBDD]"
       >
         
         {/* TOP HUD BAR */}
-        <div className="p-4 bg-[#232A3D] border-b border-[#48516A] flex items-center justify-between gap-3 shrink-0">
+        <div className="p-4 bg-[#11141C] border-b border-[#252A35] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#353D55] border border-[#64718A] text-[#A6B7D4] relative">
+            <div className="p-2 rounded-xl bg-[#151922] border border-[#343A47] text-[#A6B7D4] relative">
               <Bell className="w-5 h-5" />
               {unacknowledgedCount > 0 && (
-                <span className="absolute -top-1 -right-1 px-1.5 py-0.2 bg-[#F16C72] text-[#171B2B] font-mono text-[9px] font-bold rounded-full animate-pulse border border-[#F16C72]">
+                <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-[#E5484D] text-[#0B0D14] font-mono text-[11px] font-medium rounded-full animate-pulse border border-[#E5484D]">
                   {unacknowledgedCount}
                 </span>
               )}
@@ -225,13 +225,13 @@ export default function AtmosphericAlertCenterDrawer({
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-[#A6B7D4] font-bold uppercase tracking-widest flex items-center gap-1">
-                  <Radio className={`w-3 h-3 ${isStreaming ? 'text-[#35C98B] animate-pulse' : 'text-[#838FA3]'}`} />
+                <span className="text-[11px] font-mono text-[#A6B7D4] font-medium flex items-center gap-1">
+                  <Radio className={`w-3 h-3 ${isStreaming ? 'text-[#4CC38A] animate-pulse' : 'text-[#7A8296]'}`} />
                   {isStreaming ? 'LIVE TELEMETRY STREAM' : 'STREAM PAUSED'}
                 </span>
-                <span className="text-[#838FA3] font-mono text-[10px]">· MERRA-2 L3</span>
+                <span className="text-[#7A8296] font-mono text-[11px]">· MERRA-2 L3</span>
               </div>
-              <h2 className="text-base font-bold text-[#F0EBDD] tracking-tight flex items-center gap-2">
+              <h2 className="text-base font-medium text-[#F0EBDD] tracking-tight flex items-center gap-2">
                 <span>Atmospheric Breach Notification Center</span>
               </h2>
             </div>
@@ -244,8 +244,8 @@ export default function AtmosphericAlertCenterDrawer({
               title={isStreaming ? "Pause Live Telemetry Stream" : "Resume Live Stream"}
               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 isStreaming 
-                  ? 'bg-[#35C98B]/20 border-[#35C98B]/50 text-[#35C98B]' 
-                  : 'bg-[#1D2436] border-[#48516A] text-[#B5BDCC]'
+                  ? 'bg-[#4CC38A]/20 border-[#4CC38A]/50 text-[#4CC38A]' 
+                  : 'bg-[#0E1118] border-[#252A35] text-[#A3A9B8]'
               }`}
             >
               <Zap className="w-4 h-4" />
@@ -256,8 +256,8 @@ export default function AtmosphericAlertCenterDrawer({
               title={isMuted ? "Unmute Alert Chime" : "Mute Alert Chime"}
               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 !isMuted 
-                  ? 'bg-[#353D55] border-[#64718A] text-[#A6B7D4]' 
-                  : 'bg-[#1D2436] border-[#48516A] text-[#838FA3]'
+                  ? 'bg-[#151922] border-[#343A47] text-[#A6B7D4]' 
+                  : 'bg-[#0E1118] border-[#252A35] text-[#7A8296]'
               }`}
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -265,7 +265,7 @@ export default function AtmosphericAlertCenterDrawer({
 
             <button
               onClick={onClose}
-              className="p-1.5 bg-[#1D2436] hover:bg-[#353D55] border border-[#48516A] text-[#B5BDCC] hover:text-[#F0EBDD] rounded-lg transition-colors cursor-pointer ml-1"
+              className="p-1.5 bg-[#0E1118] hover:bg-[#151922] border border-[#252A35] text-[#A3A9B8] hover:text-[#F0EBDD] rounded-lg transition-colors cursor-pointer ml-1"
             >
               <X className="w-5 h-5" />
             </button>
@@ -273,22 +273,22 @@ export default function AtmosphericAlertCenterDrawer({
         </div>
 
         {/* TAB NAVIGATION & SIMULATION TRIGGER STRIP */}
-        <div className="bg-[#232A3D] border-b border-[#2D354A] px-4 pt-3 pb-2 shrink-0 space-y-3">
+        <div className="bg-[#11141C] border-b border-[#1B1F28] px-4 pt-3 pb-2 shrink-0 space-y-3">
           <div className="flex items-center justify-between gap-2 overflow-x-auto">
-            <div className="flex items-center gap-1 bg-[#1D2436] p-1 rounded-xl border border-[#48516A]">
+            <div className="flex items-center gap-1 bg-[#0E1118] p-1 rounded-xl border border-[#252A35]">
               <button
                 onClick={() => setActiveTab('breaches')}
-                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'breaches'
-                    ? 'bg-[#A6B7D4] text-[#171B2B] font-bold shadow-sm'
-                    : 'text-[#B5BDCC] hover:text-[#F0EBDD]'
+                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                    : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
                 <Bell className="w-3.5 h-3.5" />
                 <span>Breach Feed</span>
                 {unacknowledgedCount > 0 && (
-                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                    activeTab === 'breaches' ? 'bg-[#171B2B] text-[#F0EBDD]' : 'bg-[#F16C72]/30 text-[#F16C72]'
+                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
+                    activeTab === 'breaches' ? 'bg-[#0B0D14] text-[#F0EBDD]' : 'bg-[#E5484D]/30 text-[#E5484D]'
                   }`}>
                     {unacknowledgedCount}
                   </span>
@@ -297,16 +297,16 @@ export default function AtmosphericAlertCenterDrawer({
 
               <button
                 onClick={() => setActiveTab('rules')}
-                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'rules'
-                    ? 'bg-[#A6B7D4] text-[#171B2B] font-bold shadow-sm'
-                    : 'text-[#B5BDCC] hover:text-[#F0EBDD]'
+                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                    : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
                 <Sliders className="w-3.5 h-3.5" />
                 <span>Threshold Rules</span>
-                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                  activeTab === 'rules' ? 'bg-[#171B2B] text-[#F0EBDD]' : 'bg-[#353D55] text-[#B5BDCC]'
+                <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
+                  activeTab === 'rules' ? 'bg-[#0B0D14] text-[#F0EBDD]' : 'bg-[#151922] text-[#A3A9B8]'
                 }`}>
                   {rules.filter(r => r.enabled).length}/{rules.length}
                 </span>
@@ -314,35 +314,35 @@ export default function AtmosphericAlertCenterDrawer({
 
               <button
                 onClick={() => setActiveTab('probes')}
-                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'probes'
-                    ? 'bg-[#A6B7D4] text-[#171B2B] font-bold shadow-sm'
-                    : 'text-[#B5BDCC] hover:text-[#F0EBDD]'
+                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                    : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" />
                 <span>Live Probes</span>
-                <span className="w-2 h-2 rounded-full bg-[#35C98B] animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-[#4CC38A] animate-pulse"></span>
               </button>
             </div>
 
             {/* Test Simulation Quick Triggers */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-mono text-[#B5BDCC] uppercase hidden sm:inline">
+              <span className="text-[11px] font-mono text-[#A3A9B8] hidden sm:inline">
                 Simulate:
               </span>
               <button
                 onClick={() => onTriggerSimulation('pm25_inversion')}
                 title="Inject Inversion PM2.5 Spike (>85 µg/m³)"
-                className="px-2 py-1 bg-[#F16C72]/15 hover:bg-[#F16C72]/25 border border-[#F16C72]/50 text-[#F16C72] font-mono text-[10px] rounded transition-colors flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1 bg-[#E5484D]/15 hover:bg-[#E5484D]/25 border border-[#E5484D]/50 text-[#E5484D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
               >
-                <Flame className="w-3 h-3 text-[#F16C72]" />
+                <Flame className="w-3 h-3 text-[#E5484D]" />
                 <span>PM2.5 Spike</span>
               </button>
               <button
                 onClick={() => onTriggerSimulation('stagnation_calm')}
                 title="Inject Calm Stagnation (<1.5 m/s)"
-                className="px-2 py-1 bg-[#F0B44D]/15 hover:bg-[#F0B44D]/25 border border-[#F0B44D]/50 text-[#F0B44D] font-mono text-[10px] rounded transition-colors flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1 bg-[#F0B44D]/15 hover:bg-[#F0B44D]/25 border border-[#F0B44D]/50 text-[#F0B44D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <AlertTriangle className="w-3 h-3 text-[#F0B44D]" />
                 <span>Wind Stagnation</span>
@@ -356,17 +356,17 @@ export default function AtmosphericAlertCenterDrawer({
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             
             {/* Filter & Action Toolbar */}
-            <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-3 space-y-2.5">
+            <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 {/* Search */}
                 <div className="relative flex-1">
-                  <Search className="w-3.5 h-3.5 text-[#838FA3] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#7A8296] absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search breaches by station, variable, or physics..."
                     value={filter.search}
                     onChange={(e) => setFilter(prev => ({ ...prev, search: e.target.value }))}
-                    className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg pl-8 pr-3 py-1 text-xs font-mono text-[#F0EBDD] placeholder-[#838FA3] focus:outline-none focus:border-[#A6B7D4]"
+                    className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg pl-8 pr-3 py-1 text-xs font-mono text-[#F0EBDD] placeholder-[#7A8296] focus:outline-none focus:border-[#A6B7D4]"
                   />
                 </div>
 
@@ -375,7 +375,7 @@ export default function AtmosphericAlertCenterDrawer({
                   {unacknowledgedCount > 0 && (
                     <button
                       onClick={onAcknowledgeAll}
-                      className="px-2.5 py-1 bg-[#35C98B]/20 hover:bg-[#35C98B]/30 border border-[#35C98B]/50 text-[#35C98B] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 bg-[#4CC38A]/20 hover:bg-[#4CC38A]/30 border border-[#4CC38A]/50 text-[#4CC38A] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <CheckCheck className="w-3.5 h-3.5" />
                       <span>Acknowledge All</span>
@@ -384,7 +384,7 @@ export default function AtmosphericAlertCenterDrawer({
                   <button
                     onClick={handleExportCSV}
                     disabled={breaches.length === 0}
-                    className="px-2.5 py-1 bg-[#353D55] hover:bg-[#48516A] border border-[#48516A] text-[#F0EBDD] rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                    className="px-2.5 py-1 bg-[#151922] hover:bg-[#252A35] border border-[#252A35] text-[#F0EBDD] rounded-lg transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-40"
                     title="Export Breaches CSV"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -393,7 +393,7 @@ export default function AtmosphericAlertCenterDrawer({
                   {breaches.length > 0 && (
                     <button
                       onClick={onClearBreaches}
-                      className="p-1 hover:text-[#F16C72] text-[#838FA3] transition-colors"
+                      className="p-1 hover:text-[#E5484D] text-[#7A8296] transition-colors"
                       title="Clear Breach History"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -403,31 +403,31 @@ export default function AtmosphericAlertCenterDrawer({
               </div>
 
               {/* Pills Filters */}
-              <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#2D354A] text-[11px] font-mono">
-                <span className="text-[#838FA3]">Severity:</span>
+              <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#1B1F28] text-[11px] font-mono">
+                <span className="text-[#7A8296]">Severity:</span>
                 {(['ALL', 'critical', 'warning', 'advisory'] as const).map(sev => (
                   <button
                     key={sev}
                     onClick={() => setFilter(prev => ({ ...prev, severity: sev }))}
                     className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
                       filter.severity === sev 
-                        ? 'bg-[#A6B7D4] text-[#171B2B] font-bold' 
-                        : 'bg-[#1D2436] text-[#B5BDCC] hover:text-[#F0EBDD] border border-[#2D354A]'
+                        ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium' 
+                        : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#1B1F28]'
                     }`}
                   >
                     {sev.toUpperCase()}
                   </button>
                 ))}
 
-                <span className="text-[#838FA3] ml-2">Status:</span>
+                <span className="text-[#7A8296] ml-2">Status:</span>
                 {(['ALL', 'active', 'acknowledged'] as const).map(st => (
                   <button
                     key={st}
                     onClick={() => setFilter(prev => ({ ...prev, status: st }))}
                     className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
                       filter.status === st 
-                        ? 'bg-[#A6B7D4] text-[#171B2B] font-bold' 
-                        : 'bg-[#1D2436] text-[#B5BDCC] hover:text-[#F0EBDD] border border-[#2D354A]'
+                        ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium' 
+                        : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#1B1F28]'
                     }`}
                   >
                     {st.toUpperCase()}
@@ -438,10 +438,10 @@ export default function AtmosphericAlertCenterDrawer({
 
             {/* Breaches List */}
             {filteredBreaches.length === 0 ? (
-              <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-8 text-center space-y-3">
-                <ShieldCheck className="w-10 h-10 text-[#35C98B] mx-auto opacity-70" />
-                <h4 className="text-sm font-bold text-[#F0EBDD]">No Atmospheric Breaches Recorded</h4>
-                <p className="text-xs text-[#B5BDCC] max-w-md mx-auto">
+              <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-8 text-center space-y-3">
+                <ShieldCheck className="w-10 h-10 text-[#4CC38A] mx-auto opacity-70" />
+                <h4 className="text-sm font-medium text-[#F0EBDD]">No Atmospheric Breaches Recorded</h4>
+                <p className="text-xs text-[#A3A9B8] max-w-md mx-auto">
                   All active satellite telemetry readings are currently within nominal thresholds. You can trigger a simulated breach using the quick actions above to test alert firing.
                 </p>
               </div>
@@ -454,27 +454,27 @@ export default function AtmosphericAlertCenterDrawer({
                   return (
                     <div
                       key={breach.id}
-                      className={`bg-[#232A3D] border rounded-xl p-4 transition-all relative overflow-hidden ${
+                      className={`bg-[#11141C] border rounded-xl p-4 transition relative overflow-hidden ${
                         !breach.acknowledged
                           ? isCritical
-                            ? 'border-[#F16C72]/70 shadow-lg ring-1 ring-[#F16C72]/20'
+                            ? 'border-[#E5484D]/70 shadow-lg ring-1 ring-[#E5484D]/20'
                             : isWarning
                               ? 'border-[#F0B44D]/70 shadow-lg ring-1 ring-[#F0B44D]/20'
                               : 'border-[#A6B7D4]/70 shadow-lg ring-1 ring-[#A6B7D4]/20'
-                          : 'border-[#2D354A] opacity-80'
+                          : 'border-[#1B1F28] opacity-80'
                       }`}
                     >
                       {/* Left Accent Bar */}
                       <div className={`absolute left-0 top-0 bottom-0 w-1 ${
-                        isCritical ? 'bg-[#F16C72]' : isWarning ? 'bg-[#F0B44D]' : 'bg-[#A6B7D4]'
+                        isCritical ? 'bg-[#E5484D]' : isWarning ? 'bg-[#F0B44D]' : 'bg-[#A6B7D4]'
                       }`} />
 
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1 flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase border ${
+                            <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-medium  border ${
                               isCritical 
-                                ? 'bg-[#F16C72]/20 text-[#F16C72] border-[#F16C72]/40' 
+                                ? 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/40' 
                                 : isWarning 
                                   ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/40' 
                                   : 'bg-[#A6B7D4]/20 text-[#A6B7D4] border-[#A6B7D4]/40'
@@ -482,40 +482,40 @@ export default function AtmosphericAlertCenterDrawer({
                               {breach.severity}
                             </span>
 
-                            <span className="font-mono text-xs font-bold text-[#A6B7D4] bg-[#1D2436] px-1.5 py-0.5 rounded border border-[#48516A]">
+                            <span className="font-mono text-xs font-medium text-[#A6B7D4] bg-[#0E1118] px-1.5 py-0.5 rounded border border-[#252A35]">
                               {breach.variableKey}
                             </span>
 
                             <span className="text-xs font-semibold text-[#F0EBDD] flex items-center gap-1">
-                              <MapPin className="w-3 h-3 text-[#B5BDCC]" />
+                              <MapPin className="w-3 h-3 text-[#A3A9B8]" />
                               <span>{breach.locationName}</span>
                             </span>
 
-                            <span className="text-[10px] font-mono text-[#838FA3] flex items-center gap-1">
+                            <span className="text-[11px] font-mono text-[#7A8296] flex items-center gap-1">
                               <Clock className="w-3 h-3" />
                               <span>{breach.formattedTime}</span>
                             </span>
                           </div>
 
-                          <h4 className="text-sm font-bold text-[#F0EBDD] pt-1">
+                          <h4 className="text-sm font-medium text-[#F0EBDD] pt-1">
                             {breach.title}
                           </h4>
 
                           {/* Measured Metric vs Threshold */}
                           <div className="flex items-baseline gap-2 font-mono text-xs">
-                            <span className="text-[#B5BDCC]">Observed Value:</span>
-                            <span className={`font-extrabold text-sm ${
-                              isCritical ? 'text-[#F16C72]' : isWarning ? 'text-[#F0B44D]' : 'text-[#A6B7D4]'
+                            <span className="text-[#A3A9B8]">Observed Value:</span>
+                            <span className={`font-medium text-sm ${
+                              isCritical ? 'text-[#E5484D]' : isWarning ? 'text-[#F0B44D]' : 'text-[#A6B7D4]'
                             }`}>
                               {breach.currentValue} {breach.units}
                             </span>
-                            <span className="text-[#838FA3]">
+                            <span className="text-[#7A8296]">
                               (Limit: {breach.condition} {breach.thresholdValue} {breach.units})
                             </span>
                           </div>
 
                           {/* Physics Commentary */}
-                          <p className="text-xs text-[#B5BDCC] leading-relaxed font-sans bg-[#1D2436] p-2.5 rounded-lg border border-[#2D354A] mt-2">
+                          <p className="text-xs text-[#A3A9B8] leading-relaxed font-sans bg-[#0E1118] p-2.5 rounded-lg border border-[#1B1F28] mt-2">
                             {breach.boundaryPhysicsExplanation}
                           </p>
                         </div>
@@ -525,14 +525,14 @@ export default function AtmosphericAlertCenterDrawer({
                           {!breach.acknowledged ? (
                             <button
                               onClick={() => onAcknowledgeBreach(breach.id)}
-                              className="px-2.5 py-1 bg-[#35C98B]/20 hover:bg-[#35C98B]/30 border border-[#35C98B]/60 text-[#35C98B] rounded-lg text-xs font-mono font-bold transition-colors flex items-center gap-1 cursor-pointer shadow"
+                              className="px-2.5 py-1 bg-[#4CC38A]/20 hover:bg-[#4CC38A]/30 border border-[#4CC38A]/60 text-[#4CC38A] rounded-lg text-xs font-mono font-medium transition-colors flex items-center gap-1 cursor-pointer shadow"
                             >
                               <Check className="w-3.5 h-3.5" />
                               <span>Acknowledge</span>
                             </button>
                           ) : (
-                            <span className="text-[10px] font-mono text-[#838FA3] bg-[#1D2436] px-2 py-0.5 rounded border border-[#2D354A] flex items-center gap-1">
-                              <Check className="w-3 h-3 text-[#35C98B]" />
+                            <span className="text-[11px] font-mono text-[#7A8296] bg-[#0E1118] px-2 py-0.5 rounded border border-[#1B1F28] flex items-center gap-1">
+                              <Check className="w-3 h-3 text-[#4CC38A]" />
                               <span>Acknowledged</span>
                             </span>
                           )}
@@ -548,13 +548,13 @@ export default function AtmosphericAlertCenterDrawer({
                               <span>Layer</span>
                               <ExternalLink className="w-2.5 h-2.5" />
                             </button>
-                            <span className="text-[#838FA3]">·</span>
+                            <span className="text-[#7A8296]">·</span>
                             <button
                               onClick={() => {
                                 onOpenTrend(breach.variableKey);
                                 onClose();
                               }}
-                              className="text-[#D28B71] hover:text-[#F0EBDD] underline underline-offset-2 flex items-center gap-1 cursor-pointer"
+                              className="text-[#A3A9B8] hover:text-[#F0EBDD] underline underline-offset-2 flex items-center gap-1 cursor-pointer"
                             >
                               <span>Trend</span>
                               <ExternalLink className="w-2.5 h-2.5" />
@@ -576,12 +576,12 @@ export default function AtmosphericAlertCenterDrawer({
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             
             {/* Header with New Rule & Reset Actions */}
-            <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="text-xs font-bold text-[#F0EBDD] font-mono uppercase tracking-wider">
+                <h4 className="text-xs font-medium text-[#F0EBDD] font-mono">
                   Configured Atmospheric Threshold Rules
                 </h4>
-                <p className="text-[11px] text-[#B5BDCC]">
+                <p className="text-[11px] text-[#A3A9B8]">
                   Rules actively evaluated against real-time MERRA-2 sensor streams.
                 </p>
               </div>
@@ -589,14 +589,14 @@ export default function AtmosphericAlertCenterDrawer({
               <div className="flex items-center gap-2 text-xs font-mono">
                 <button
                   onClick={() => setShowAddRuleModal(true)}
-                  className="px-3 py-1.5 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#171B2B] font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-3 py-1.5 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] font-medium rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Custom Rule</span>
                 </button>
                 <button
                   onClick={onResetRules}
-                  className="px-2.5 py-1.5 bg-[#1D2436] hover:bg-[#353D55] border border-[#48516A] text-[#B5BDCC] hover:text-[#F0EBDD] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1.5 bg-[#0E1118] hover:bg-[#151922] border border-[#252A35] text-[#A3A9B8] hover:text-[#F0EBDD] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                   title="Restore NASA & WHO Default Rules"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -606,7 +606,7 @@ export default function AtmosphericAlertCenterDrawer({
             </div>
 
             {/* Desktop Notification Banner */}
-            <div className="bg-[#353D55] border border-[#64718A] rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
+            <div className="bg-[#151922] border border-[#343A47] rounded-xl p-3 flex items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
                 <Bell className="w-4 h-4 text-[#A6B7D4] shrink-0" />
                 <span className="text-[#F0EBDD]">
@@ -615,7 +615,7 @@ export default function AtmosphericAlertCenterDrawer({
               </div>
               <button
                 onClick={onRequestDesktopPermission}
-                className="px-2.5 py-1 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#171B2B] font-bold font-mono rounded-lg transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] font-medium font-mono rounded-lg transition-colors shrink-0 cursor-pointer"
               >
                 Request Permission
               </button>
@@ -630,10 +630,10 @@ export default function AtmosphericAlertCenterDrawer({
                 return (
                   <div
                     key={rule.id}
-                    className={`border rounded-xl p-4 transition-all ${
+                    className={`border rounded-xl p-4 transition ${
                       rule.enabled 
-                        ? 'border-[#48516A] bg-[#232A3D]' 
-                        : 'border-[#2D354A] opacity-60 bg-[#1D2436]'
+                        ? 'border-[#252A35] bg-[#11141C]' 
+                        : 'border-[#1B1F28] opacity-60 bg-[#0E1118]'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -647,12 +647,12 @@ export default function AtmosphericAlertCenterDrawer({
                               onChange={() => onToggleRule(rule.id)}
                               className="sr-only peer"
                             />
-                            <div className="w-8 h-4 bg-[#1D2436] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-[#F0EBDD] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#F0EBDD] after:border-[#B5BDCC] after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#A6B7D4]"></div>
+                            <div className="w-8 h-4 bg-[#0E1118] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-[#F0EBDD] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#F0EBDD] after:border-[#A3A9B8] after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#A6B7D4]"></div>
                           </label>
 
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase border ${
+                          <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-medium  border ${
                             isCritical 
-                              ? 'bg-[#F16C72]/20 text-[#F16C72] border-[#F16C72]/40' 
+                              ? 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/40' 
                               : isWarning 
                                 ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/40' 
                                 : 'bg-[#A6B7D4]/20 text-[#A6B7D4] border-[#A6B7D4]/40'
@@ -660,23 +660,23 @@ export default function AtmosphericAlertCenterDrawer({
                             {rule.severity}
                           </span>
 
-                          <span className="font-mono text-xs font-bold text-[#A6B7D4] bg-[#1D2436] px-1.5 py-0.5 rounded border border-[#48516A]">
+                          <span className="font-mono text-xs font-medium text-[#A6B7D4] bg-[#0E1118] px-1.5 py-0.5 rounded border border-[#252A35]">
                             {rule.variableKey}
                           </span>
 
-                          <span className="text-[11px] font-mono text-[#B5BDCC]">
+                          <span className="text-[11px] font-mono text-[#A3A9B8]">
                             Station: <strong className="text-[#F0EBDD]">{rule.targetStation}</strong>
                           </span>
                         </div>
 
-                        <h4 className="text-sm font-bold text-[#F0EBDD] pt-1">
+                        <h4 className="text-sm font-medium text-[#F0EBDD] pt-1">
                           {rule.title}
                         </h4>
 
                         {/* Interactive Threshold Number Adjuster */}
                         <div className="flex items-center gap-2 font-mono text-xs pt-1">
-                          <span className="text-[#B5BDCC]">Trigger Threshold:</span>
-                          <span className="font-bold text-[#F0EBDD]">{rule.condition}</span>
+                          <span className="text-[#A3A9B8]">Trigger Threshold:</span>
+                          <span className="font-medium text-[#F0EBDD]">{rule.condition}</span>
                           <input
                             type="number"
                             step={rule.variableKey === 'AOD550' || rule.variableKey === 'ALLSKY_KT' ? '0.05' : '1'}
@@ -685,12 +685,12 @@ export default function AtmosphericAlertCenterDrawer({
                               ...rule,
                               thresholdValue: parseFloat(e.target.value) || 0
                             })}
-                            className="w-20 bg-[#1D2436] border border-[#48516A] rounded px-2 py-0.5 text-[#A6B7D4] font-bold focus:outline-none focus:border-[#A6B7D4] text-center"
+                            className="w-20 bg-[#0E1118] border border-[#252A35] rounded px-2 py-0.5 text-[#A6B7D4] font-medium focus:outline-none focus:border-[#A6B7D4] text-center"
                           />
-                          <span className="text-[#B5BDCC]">{rule.units}</span>
+                          <span className="text-[#A3A9B8]">{rule.units}</span>
                         </div>
 
-                        <p className="text-xs text-[#B5BDCC] leading-relaxed font-sans pt-1">
+                        <p className="text-xs text-[#A3A9B8] leading-relaxed font-sans pt-1">
                           {rule.rationale}
                         </p>
                       </div>
@@ -702,8 +702,8 @@ export default function AtmosphericAlertCenterDrawer({
                           title={rule.soundEnabled ? "Mute alert chime for this rule" : "Enable chime for this rule"}
                           className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                             rule.soundEnabled 
-                              ? 'bg-[#353D55] border-[#64718A] text-[#A6B7D4]' 
-                              : 'bg-[#1D2436] border-[#2D354A] text-[#838FA3]'
+                              ? 'bg-[#151922] border-[#343A47] text-[#A6B7D4]' 
+                              : 'bg-[#0E1118] border-[#1B1F28] text-[#7A8296]'
                           }`}
                         >
                           {rule.soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -714,8 +714,8 @@ export default function AtmosphericAlertCenterDrawer({
                           title={rule.desktopNotification ? "Disable desktop popups" : "Enable desktop popups"}
                           className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                             rule.desktopNotification 
-                              ? 'bg-[#D28B71]/20 border-[#D28B71]/50 text-[#D28B71]' 
-                              : 'bg-[#1D2436] border-[#2D354A] text-[#838FA3]'
+                              ? 'bg-[#1A1E28] border-[#252A35] text-[#A3A9B8]' 
+                              : 'bg-[#0E1118] border-[#1B1F28] text-[#7A8296]'
                           }`}
                         >
                           <Bell className="w-3.5 h-3.5" />
@@ -724,7 +724,7 @@ export default function AtmosphericAlertCenterDrawer({
                         {rule.id.startsWith('rule-') && !DEFAULT_ATMOSPHERIC_RULES.some(d => d.id === rule.id) && (
                           <button
                             onClick={() => onDeleteRule(rule.id)}
-                            className="p-1.5 bg-[#F16C72]/15 hover:bg-[#F16C72]/25 border border-[#F16C72]/40 text-[#F16C72] rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 bg-[#E5484D]/15 hover:bg-[#E5484D]/25 border border-[#E5484D]/40 text-[#E5484D] rounded-lg transition-colors cursor-pointer"
                             title="Delete Custom Rule"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -744,18 +744,18 @@ export default function AtmosphericAlertCenterDrawer({
         {activeTab === 'probes' && (
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             
-            <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-mono">
+            <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-mono">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#35C98B] animate-pulse"></span>
-                <span className="font-bold text-[#F0EBDD]">Live Multi-Sensor Atmospheric Grid</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A] animate-pulse"></span>
+                <span className="font-medium text-[#F0EBDD]">Live Multi-Sensor Atmospheric Grid</span>
               </div>
-              <span className="text-[#B5BDCC] text-[11px]">Continuous MERRA-2 Fluctuation Tick</span>
+              <span className="text-[#A3A9B8] text-[11px]">Continuous MERRA-2 Fluctuation Tick</span>
             </div>
 
-            <div className="bg-[#232A3D] border border-[#48516A] rounded-xl overflow-hidden shadow-xl">
+            <div className="bg-[#11141C] border border-[#252A35] rounded-xl overflow-hidden shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left font-mono text-xs">
-                  <thead className="bg-[#1D2436] border-b border-[#48516A] text-[#B5BDCC] text-[10px] uppercase">
+                  <thead className="bg-[#0E1118] border-b border-[#252A35] text-[#A3A9B8] text-[11px]">
                     <tr>
                       <th className="p-3">Reference Station</th>
                       <th className="p-3 text-right">PM2.5 (µg/m³)</th>
@@ -767,7 +767,7 @@ export default function AtmosphericAlertCenterDrawer({
                       <th className="p-3 text-center">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#2D354A]">
+                  <tbody className="divide-y divide-[#1B1F28]">
                     {liveReadings.map((reading) => {
                       const m = reading.metrics;
                       const hasPMSpike = m.PM25 > 75;
@@ -778,39 +778,39 @@ export default function AtmosphericAlertCenterDrawer({
                       return (
                         <tr 
                           key={reading.locationName}
-                          className={`hover:bg-[#2B3349] transition-colors ${
-                            isBreached ? 'bg-[#F16C72]/10' : ''
+                          className={`hover:bg-[#1A1E28] transition-colors ${
+                            isBreached ? 'bg-[#E5484D]/10' : ''
                           }`}
                         >
                           <td className="p-3">
-                            <div className="font-bold text-[#F0EBDD]">{reading.locationName}</div>
-                            <div className="text-[10px] text-[#838FA3]">{reading.region}</div>
+                            <div className="font-medium text-[#F0EBDD]">{reading.locationName}</div>
+                            <div className="text-[11px] text-[#7A8296]">{reading.region}</div>
                           </td>
 
                           {/* PM2.5 */}
-                          <td className={`p-3 text-right font-bold ${
-                            m.PM25 > 75 ? 'text-[#F16C72] animate-pulse' : m.PM25 > 35 ? 'text-[#F0B44D]' : 'text-[#35C98B]'
+                          <td className={`p-3 text-right font-medium ${
+                            m.PM25 > 75 ? 'text-[#E5484D]' : m.PM25 > 35 ? 'text-[#F0B44D]' : 'text-[#4CC38A]'
                           }`}>
                             {m.PM25.toFixed(1)}
                           </td>
 
                           {/* AOD */}
-                          <td className={`p-3 text-right ${m.AOD550 > 0.7 ? 'text-[#F0B44D] font-bold' : 'text-[#F0EBDD]'}`}>
+                          <td className={`p-3 text-right ${m.AOD550 > 0.7 ? 'text-[#F0B44D] font-medium' : 'text-[#F0EBDD]'}`}>
                             {m.AOD550.toFixed(2)}
                           </td>
 
                           {/* Temp */}
-                          <td className={`p-3 text-right ${m.T2M > 40 ? 'text-[#F16C72] font-bold' : 'text-[#F0EBDD]'}`}>
+                          <td className={`p-3 text-right ${m.T2M > 40 ? 'text-[#E5484D] font-medium' : 'text-[#F0EBDD]'}`}>
                             {m.T2M.toFixed(1)}°
                           </td>
 
                           {/* Wind */}
-                          <td className={`p-3 text-right ${m.WS10M < 2.0 ? 'text-[#F16C72] font-bold' : 'text-[#A6B7D4]'}`}>
+                          <td className={`p-3 text-right ${m.WS10M < 2.0 ? 'text-[#E5484D] font-medium' : 'text-[#A6B7D4]'}`}>
                             {m.WS10M.toFixed(1)}
                           </td>
 
                           {/* RH */}
-                          <td className={`p-3 text-right ${m.RH2M > 88 ? 'text-[#D28B71] font-bold' : 'text-[#F0EBDD]'}`}>
+                          <td className={`p-3 text-right ${m.RH2M > 88 ? 'text-[#A3A9B8] font-medium' : 'text-[#F0EBDD]'}`}>
                             {m.RH2M}%
                           </td>
 
@@ -822,11 +822,11 @@ export default function AtmosphericAlertCenterDrawer({
                           {/* Status */}
                           <td className="p-3 text-center">
                             {isBreached ? (
-                              <span className="px-1.5 py-0.5 bg-[#F16C72]/20 text-[#F16C72] border border-[#F16C72]/50 rounded text-[9px] font-bold">
+                              <span className="px-1.5 py-0.5 bg-[#E5484D]/20 text-[#E5484D] border border-[#E5484D]/50 rounded text-[11px] font-medium">
                                 BREACH
                               </span>
                             ) : (
-                              <span className="px-1.5 py-0.5 bg-[#35C98B]/20 text-[#35C98B] border border-[#35C98B]/50 rounded text-[9px] font-bold">
+                              <span className="px-1.5 py-0.5 bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50 rounded text-[11px] font-medium">
                                 NOMINAL
                               </span>
                             )}
@@ -848,16 +848,16 @@ export default function AtmosphericAlertCenterDrawer({
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-[#232A3D] border border-[#64718A] rounded-xl max-w-lg w-full p-5 shadow-2xl space-y-4"
+              className="bg-[#11141C] border border-[#343A47] rounded-xl max-w-lg w-full p-5 shadow-2xl space-y-4"
             >
-              <div className="flex items-center justify-between border-b border-[#48516A] pb-3">
-                <h3 className="text-sm font-bold text-[#F0EBDD] flex items-center gap-2">
+              <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
+                <h3 className="text-sm font-medium text-[#F0EBDD] flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-[#A6B7D4]" />
                   <span>Create Custom Atmospheric Rule</span>
                 </h3>
                 <button 
                   onClick={() => setShowAddRuleModal(false)}
-                  className="text-[#B5BDCC] hover:text-[#F0EBDD]"
+                  className="text-[#A3A9B8] hover:text-[#F0EBDD]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -866,11 +866,11 @@ export default function AtmosphericAlertCenterDrawer({
               <form onSubmit={handleCreateRule} className="space-y-3.5 text-xs font-mono">
                 {/* Variable Selector */}
                 <div>
-                  <label className="text-[#B5BDCC] block mb-1">Target Atmospheric Variable</label>
+                  <label className="text-[#A3A9B8] block mb-1">Target Atmospheric Variable</label>
                   <select
                     value={newRuleVar}
                     onChange={(e) => setNewRuleVar(e.target.value)}
-                    className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
+                    className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
                   >
                     <option value="PM25">PM2.5 Surface Particulate Matter (µg/m³)</option>
                     <option value="AOD550">Aerosol Optical Depth AOD (Index)</option>
@@ -886,11 +886,11 @@ export default function AtmosphericAlertCenterDrawer({
                 {/* Condition & Numerical Threshold */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[#B5BDCC] block mb-1">Condition</label>
+                    <label className="text-[#A3A9B8] block mb-1">Condition</label>
                     <select
                       value={newRuleCondition}
                       onChange={(e) => setNewRuleCondition(e.target.value as AlertCondition)}
-                      className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
+                      className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
                     >
                       <option value=">">Exceeds (&gt;)</option>
                       <option value="<">Falls Below (&lt;)</option>
@@ -900,14 +900,14 @@ export default function AtmosphericAlertCenterDrawer({
                   </div>
 
                   <div>
-                    <label className="text-[#B5BDCC] block mb-1">Threshold Value</label>
+                    <label className="text-[#A3A9B8] block mb-1">Threshold Value</label>
                     <input
                       type="number"
                       step="any"
                       required
                       value={newRuleThreshold}
                       onChange={(e) => setNewRuleThreshold(parseFloat(e.target.value))}
-                      className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
+                      className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
                     />
                   </div>
                 </div>
@@ -915,11 +915,11 @@ export default function AtmosphericAlertCenterDrawer({
                 {/* Severity & Target Station */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[#B5BDCC] block mb-1">Alert Severity</label>
+                    <label className="text-[#A3A9B8] block mb-1">Alert Severity</label>
                     <select
                       value={newRuleSeverity}
                       onChange={(e) => setNewRuleSeverity(e.target.value as AlertSeverity)}
-                      className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
+                      className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
                     >
                       <option value="critical">Critical Hazard (Red)</option>
                       <option value="warning">Warning / Elevated (Amber)</option>
@@ -928,11 +928,11 @@ export default function AtmosphericAlertCenterDrawer({
                   </div>
 
                   <div>
-                    <label className="text-[#B5BDCC] block mb-1">Target Station</label>
+                    <label className="text-[#A3A9B8] block mb-1">Target Station</label>
                     <select
                       value={newRuleStation}
                       onChange={(e) => setNewRuleStation(e.target.value)}
-                      className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
+                      className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4]"
                     >
                       <option value="ALL">All Stations (Global)</option>
                       {PRESET_LOCATIONS.map(l => (
@@ -944,40 +944,40 @@ export default function AtmosphericAlertCenterDrawer({
 
                 {/* Title */}
                 <div>
-                  <label className="text-[#B5BDCC] block mb-1">Alert Headline</label>
+                  <label className="text-[#A3A9B8] block mb-1">Alert Headline</label>
                   <input
                     type="text"
                     placeholder="e.g. Urban Basin High PM2.5 Accumulation"
                     value={newRuleTitle}
                     onChange={(e) => setNewRuleTitle(e.target.value)}
-                    className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] placeholder-[#838FA3] focus:outline-none focus:border-[#A6B7D4]"
+                    className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] placeholder-[#7A8296] focus:outline-none focus:border-[#A6B7D4]"
                   />
                 </div>
 
                 {/* Rationale */}
                 <div>
-                  <label className="text-[#B5BDCC] block mb-1">Atmospheric Physics Rationale</label>
+                  <label className="text-[#A3A9B8] block mb-1">Atmospheric Physics Rationale</label>
                   <textarea
                     rows={2}
                     placeholder="Scientific explanation of the boundary layer or meteorological mechanism..."
                     value={newRuleRationale}
                     onChange={(e) => setNewRuleRationale(e.target.value)}
-                    className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg p-2 text-[#F0EBDD] placeholder-[#838FA3] focus:outline-none focus:border-[#A6B7D4] font-sans"
+                    className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg p-2 text-[#F0EBDD] placeholder-[#7A8296] focus:outline-none focus:border-[#A6B7D4] font-sans"
                   />
                 </div>
 
                 {/* Submit Buttons */}
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#48516A]">
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#252A35]">
                   <button
                     type="button"
                     onClick={() => setShowAddRuleModal(false)}
-                    className="px-3 py-1.5 bg-[#1D2436] hover:bg-[#353D55] text-[#B5BDCC] rounded-lg transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-[#0E1118] hover:bg-[#151922] text-[#A3A9B8] rounded-lg transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#171B2B] font-bold rounded-lg transition-colors cursor-pointer shadow-sm"
+                    className="px-4 py-1.5 bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] font-medium rounded-lg transition-colors cursor-pointer shadow-sm"
                   >
                     Save Rule
                   </button>

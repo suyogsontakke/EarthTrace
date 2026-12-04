@@ -14,12 +14,12 @@ interface PageContainerProps {
 
 export default function PageContainer({ title, subtitle, children, actions }: PageContainerProps) {
   return (
-    <div className="w-full max-w-[1720px] min-w-0 mx-auto space-y-4 font-sans text-[#F0EBDD] overflow-x-hidden">
+    <div className="w-full min-w-0 mx-auto space-y-6 text-[#F0EBDD] overflow-x-hidden">
       {title && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#48516A] min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 min-w-0">
           <div className="min-w-0">
-            <h1 className="text-lg md:text-xl font-bold text-[#F0EBDD] tracking-tight font-space truncate">{title}</h1>
-            {subtitle && <p className="text-xs text-[#B5BDCC] mt-0.5 break-words">{subtitle}</p>}
+            <h1 className="text-2xl md:text-[28px] leading-tight font-medium text-[#F0EBDD] truncate">{title}</h1>
+            {subtitle && <p className="text-sm text-[#A3A9B8] mt-1 max-w-3xl break-words">{subtitle}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
         </div>

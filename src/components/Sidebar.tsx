@@ -16,15 +16,12 @@ import {
   Settings, 
   ChevronLeft, 
   ChevronRight,
-  DatabaseCheck,
-  Flame,
-  Radio,
-  FileSpreadsheet,
   Orbit,
   Users,
   X
 } from 'lucide-react';
 import { clsx } from 'clsx';
+import Brand from './BrandMark';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -36,140 +33,148 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, setIsOpen, isMobileOpen, onCloseMobile }: SidebarProps) {
   const expanded = isOpen || Boolean(isMobileOpen);
 
-  const links = [
-    { name: 'Overview', path: '/dashboard', icon: LayoutDashboard },
-    { name: '3D Observatory', path: '/observatory', icon: Orbit, badge: '3D' },
-    { name: 'Earth Explorer', path: '/earth-explorer', icon: Globe },
-    { name: 'Environmental Layers', path: '/variable-explorer', icon: Layers },
-    { name: 'Trend Detective', path: '/trend-detective', icon: Search, badge: 'NASA' },
-    { name: 'Global Disaster Watch', path: '/disaster-watch', icon: ShieldAlert, badge: 'LIVE' },
-    { name: '72-Hour Blindspot', path: '/blindspot', icon: Radar, badge: '72H' },
-    { name: 'AI Intelligence', path: '/ai-insights', icon: BrainCircuit, badge: 'AI' },
-    { name: 'Reports', path: '/reports', icon: FileText },
-    { name: 'Members', path: '/members', icon: Users, badge: 'TEAM' },
-    { name: 'Settings', path: '/about', icon: Settings },
+  const groups = [
+    {
+      label: 'Monitor',
+      links: [
+        { name: 'Overview', path: '/dashboard', icon: LayoutDashboard },
+        { name: '3D Observatory', path: '/observatory', icon: Orbit },
+        { name: 'Earth Explorer', path: '/earth-explorer', icon: Globe },
+        { name: 'Environmental layers', path: '/variable-explorer', icon: Layers },
+        { name: 'Global Disaster Watch', path: '/disaster-watch', icon: ShieldAlert },
+      ],
+    },
+    {
+      label: 'Analyse',
+      links: [
+        { name: 'Trend Detective', path: '/trend-detective', icon: Search },
+        { name: '72-Hour Blindspot', path: '/blindspot', icon: Radar },
+        { name: 'AI Intelligence', path: '/ai-insights', icon: BrainCircuit },
+        { name: 'Reports', path: '/reports', icon: FileText },
+      ],
+    },
+    {
+      label: 'Project',
+      links: [
+        { name: 'Members', path: '/members', icon: Users },
+        { name: 'Settings', path: '/about', icon: Settings },
+      ],
+    },
   ];
 
-  // Verified Data Source Statuses
-  const dataSources = [
-    { name: 'NASA POWER', status: 'Connected', icon: DatabaseCheck, color: 'text-[#A6B7D4]' },
-    { name: 'NASA FIRMS', status: 'Active', icon: Flame, color: 'text-[#F0B44D]' },
-    { name: 'GDACS Alerts', status: 'Operational', icon: Radio, color: 'text-[#35C98B]' },
-    { name: 'EM-DAT Archive', status: 'Verified', icon: FileSpreadsheet, color: 'text-[#D28B71]' },
-  ];
+  const dataSources = ['NASA POWER', 'NASA FIRMS', 'GDACS', 'EM-DAT'];
 
   return (
-    <aside 
+    <aside
       className={clsx(
-        "h-full bg-[#171B2B] text-[#B5BDCC] flex flex-col transition-all duration-300 border-r border-[#48516A] shrink-0 select-none z-30 relative",
-        expanded ? "w-64" : "w-16"
+        "h-full bg-[#0B0D14] text-[#A3A9B8] flex flex-col border-r border-[#1B1F28] shrink-0 select-none z-30 relative",
+        expanded ? "w-60" : "w-16"
       )}
     >
-      {/* Brand Header */}
-      <div className="flex items-center justify-between p-3.5 border-b border-[#48516A]">
-        <NavLink to="/" onClick={() => onCloseMobile?.()} className="flex items-center gap-3 overflow-hidden group">
-          <img 
-            src="/assets/aistudio/image_eed5d808.png" 
-            alt="EARTH TRACE Logo" 
-            className="w-8 h-8 object-contain shrink-0" 
-          />
-          {expanded && (
-            <div className="flex flex-col min-w-0">
-              <span className="font-extrabold text-sm tracking-wide text-[#F0EBDD] truncate font-space">EARTH TRACE</span>
-              <span className="text-[10px] font-mono text-[#838FA3] tracking-wider truncate uppercase">Observation Platform</span>
-            </div>
-          )}
+      {/* Brand */}
+      <div className={clsx("flex items-center h-14 border-b border-[#1B1F28] shrink-0", expanded ? "justify-between px-4" : "justify-center px-2")}>
+        <NavLink to="/" onClick={() => onCloseMobile?.()} className="flex items-center min-w-0 rounded-md" aria-label="EarthTrace home">
+          <Brand compact={!expanded} />
         </NavLink>
-        <div className="flex items-center gap-1">
-          {isMobileOpen && onCloseMobile && (
+        {expanded && (
+          <div className="flex items-center">
+            {isMobileOpen && onCloseMobile && (
+              <button
+                onClick={onCloseMobile}
+                className="lg:hidden w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#7A8296] hover:text-[#F0EBDD] hover:bg-[#11141C] transition-colors cursor-pointer"
+                aria-label="Close navigation"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            )}
             <button
-              onClick={onCloseMobile}
-              className="lg:hidden text-[#B5BDCC] hover:text-[#F0EBDD] p-1.5 rounded-lg hover:bg-[#232A3D] border border-transparent hover:border-[#48516A] transition-colors cursor-pointer"
-              aria-label="Close mobile menu"
+              onClick={() => setIsOpen(!isOpen)}
+              className="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded-lg text-[#7A8296] hover:text-[#F0EBDD] hover:bg-[#11141C] transition-colors cursor-pointer"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
             >
-              <X className="w-4 h-4 text-[#B5BDCC]" />
+              <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
             </button>
-          )}
-          <button 
-            onClick={() => setIsOpen(!isOpen)} 
-            className="hidden lg:inline-flex text-[#B5BDCC] hover:text-[#F0EBDD] p-1.5 rounded-lg hover:bg-[#232A3D] border border-transparent hover:border-[#48516A] transition-colors cursor-pointer"
-            title={isOpen ? "Collapse Sidebar" : "Expand Sidebar"}
-            aria-label={isOpen ? "Collapse Sidebar" : "Expand Sidebar"}
-          >
-            {isOpen ? <ChevronLeft className="w-4 h-4 text-[#B5BDCC]" /> : <ChevronRight className="w-4 h-4 text-[#B5BDCC]" />}
-          </button>
-        </div>
+          </div>
+        )}
       </div>
 
-      {/* Navigation Links */}
-      <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
-        {links.map((link) => (
-          <NavLink
-            key={link.name}
-            to={link.path}
-            onClick={() => onCloseMobile?.()}
-            title={!expanded ? link.name : undefined}
-            className={({ isActive }) =>
-              clsx(
-                "flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-xs font-medium group relative",
-                isActive 
-                  ? "bg-[#353D55] text-[#F0EBDD] border-l-2 border-[#A6B7D4] font-semibold" 
-                  : "text-[#B5BDCC] hover:bg-[#232A3D] hover:text-[#F0EBDD]"
-              )
-            }
-          >
-            <link.icon className="w-4 h-4 shrink-0 transition-colors text-[#B5BDCC] group-hover:text-[#A6B7D4]" />
-            {expanded && (
-              <span className="truncate flex-1">{link.name}</span>
+      {!expanded && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="hidden lg:inline-flex mx-auto mt-2 w-8 h-8 items-center justify-center rounded-lg text-[#7A8296] hover:text-[#F0EBDD] hover:bg-[#11141C] transition-colors cursor-pointer"
+          aria-label="Expand sidebar"
+          title="Expand sidebar"
+        >
+          <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+        </button>
+      )}
+
+      {/* Navigation */}
+      <nav className="flex-1 px-3 pt-2 pb-4 overflow-y-auto">
+        {groups.map((group) => (
+          <div key={group.label} className="pt-4 first:pt-2">
+            {expanded ? (
+              <div className="px-2 pb-2 text-xs text-[#7A8296]">{group.label}</div>
+            ) : (
+              <div className="mx-auto mb-2 h-px w-6 bg-[#1B1F28]" />
             )}
-            {expanded && link.badge && (
-              <span className="text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded bg-[#232A3D] text-[#A6B7D4] border border-[#48516A]">
-                {link.badge}
-              </span>
-            )}
-            {!expanded && (
-              <div className="absolute left-full ml-2 px-2.5 py-1 bg-[#232A3D] text-[#F0EBDD] text-xs font-sans rounded-md border border-[#48516A] shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50">
-                {link.name}
-              </div>
-            )}
-          </NavLink>
+            <div className="flex flex-col gap-0.5">
+              {group.links.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => onCloseMobile?.()}
+                  title={!expanded ? link.name : undefined}
+                  className={({ isActive }) =>
+                    clsx(
+                      "flex items-center gap-2.5 h-9 rounded-lg text-sm transition-colors group relative",
+                      expanded ? "px-2" : "justify-center",
+                      isActive
+                        ? "bg-[#151922] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]"
+                        : "text-[#A3A9B8] hover:bg-[#11141C] hover:text-[#F0EBDD]"
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <link.icon
+                        className={clsx("w-4 h-4 shrink-0", isActive ? "text-[#A6B7D4]" : "text-[#7A8296] group-hover:text-[#A3A9B8]")}
+                        strokeWidth={1.5}
+                      />
+                      {expanded && <span className="truncate">{link.name}</span>}
+                      {!expanded && (
+                        <span className="absolute left-full ml-2 px-2 py-1 bg-[#151922] text-[#F0EBDD] text-xs rounded-md border border-[#252A35] whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50">
+                          {link.name}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </div>
+          </div>
         ))}
       </nav>
 
-      {/* Verified NASA & Global Data Source Status */}
-      <div className="p-3 border-t border-[#48516A] text-[11px] space-y-2 bg-[#171B2B]">
+      {/* Data sources */}
+      <div className="border-t border-[#1B1F28] px-5 py-4 shrink-0">
         {expanded ? (
-          <div className="space-y-1.5">
-            <div className="text-[10px] text-[#838FA3] uppercase font-semibold tracking-wider flex items-center justify-between">
-              <span>Data Telemetry</span>
-              <span className="text-[#35C98B] font-mono text-[9px]">Operational</span>
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              {dataSources.map((ds) => (
-                <div key={ds.name} className="p-1.5 rounded-md bg-[#232A3D] border border-[#48516A] flex flex-col justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <ds.icon className={`w-3 h-3 ${ds.color}`} />
-                    <span className="text-[10px] text-[#F0EBDD] font-medium truncate">{ds.name}</span>
-                  </div>
-                  <span className="text-[9px] text-[#B5BDCC] flex items-center gap-1 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#35C98B]"></span>
-                    {ds.status}
-                  </span>
-                </div>
+          <>
+            <div className="text-xs text-[#7A8296] pb-2">Data sources</div>
+            <ul className="flex flex-col gap-1.5">
+              {dataSources.map((name) => (
+                <li key={name} className="flex items-center gap-2 text-xs text-[#A3A9B8]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A] shrink-0" aria-hidden="true" />
+                  <span className="truncate">{name}</span>
+                </li>
               ))}
-            </div>
-            <div className="pt-2 border-t border-[#48516A] flex items-center justify-between">
-              <img 
-                src="/assets/aistudio/image_0bb54710.png" 
-                alt="NASA Space Apps Challenge" 
-                className="h-4.5 w-auto object-contain opacity-75" 
-              />
-              <span className="text-[9px] text-[#838FA3] font-mono">SPACE APPS 2026</span>
-            </div>
-          </div>
+            </ul>
+            <div className="pt-4 text-[11px] font-mono text-[#7A8296]">NASA Space Apps 2026 · Team 404 Err</div>
+          </>
         ) : (
-          <div className="flex flex-col items-center gap-2" title="NASA Data Telemetry Operational">
-            <span className="w-2 h-2 rounded-full bg-[#35C98B]"></span>
+          <div className="flex justify-center" title="Data sources connected">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]" />
           </div>
         )}
       </div>

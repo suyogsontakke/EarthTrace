@@ -81,40 +81,31 @@ interface TeamMembersSectionProps {
 }
 
 export default function TeamMembersSection({
+  compact = false,
   showDedicatedPageLink = false
 }: TeamMembersSectionProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* Section Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#48516A] pb-4">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#A6B7D4]">
-            <span>Team 404 Err</span>
-            <span aria-hidden="true">·</span>
-            <span>5 Core Members</span>
-            <span aria-hidden="true">·</span>
-            <span>NASA Space Apps Challenge 2026</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#F0EBDD] tracking-tight font-space">
-            Team 404 Err — Members
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 className={compact ? "text-xl font-medium text-[#F0EBDD]" : "text-[32px] sm:text-[40px] leading-[1.1] font-medium text-[#F0EBDD] tracking-[-0.02em]"}>
+            Team 404 Err
           </h2>
-          <p className="text-xs sm:text-sm text-[#B5BDCC] max-w-2xl leading-relaxed">
-            The five engineers and researchers behind EARTH TRACE for the NASA International Space Apps Challenge 2026.
+          <p className="mt-2 text-base text-[#A3A9B8] max-w-xl leading-relaxed">
+            The five people who built EarthTrace for the NASA Space Apps Challenge 2026.
           </p>
         </div>
 
         {showDedicatedPageLink && (
-          <div className="flex items-center gap-2.5 shrink-0 font-mono text-xs">
-            <Link
-              to="/members"
-              className="px-3.5 py-2 rounded-lg bg-[#232A3D] hover:bg-[#353D55] text-[#A6B7D4] border border-[#48516A] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Open Full Members Page</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+          <Link
+            to="/members"
+            className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg text-sm text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C] transition-colors whitespace-nowrap shrink-0"
+          >
+            All members
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
         )}
       </div>
 
@@ -127,11 +118,11 @@ export default function TeamMembersSection({
           return (
             <article
               key={member.id}
-              className="bg-[#353D55] border border-[#48516A] hover:border-[#A6B7D4] rounded-2xl overflow-hidden flex flex-col justify-between transition-colors group"
+              className="bg-[#11141C] border border-[#1B1F28] hover:border-[#343A47] rounded-2xl overflow-hidden flex flex-col justify-between transition-colors group"
             >
               <div>
                 {/* 1:1 Portrait Container */}
-                <div className="relative aspect-square w-full bg-[#1D2436] overflow-hidden border-b border-[#48516A]">
+                <div className="relative aspect-square w-full bg-[#0E1118] overflow-hidden border-b border-[#252A35]">
                   {!imgFailed && member.photoUrl ? (
                     <img
                       src={member.photoUrl}
@@ -140,27 +131,27 @@ export default function TeamMembersSection({
                       onError={() =>
                         setFailedImages(prev => ({ ...prev, [member.id]: true }))
                       }
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                      className="w-full h-full object-cover object-center"
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-[#1D2436] text-[#A6B7D4] p-6 text-center">
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-[#0E1118] text-[#A6B7D4] p-6 text-center">
                       <Users className="w-12 h-12 mb-2 opacity-75" />
-                      <span className="text-base font-bold text-[#F0EBDD] font-space">
+                      <span className="text-base font-medium text-[#F0EBDD] font-space">
                         {member.name}
                       </span>
                     </div>
                   )}
 
                   {/* Measured Contrast Scrim at Bottom of Portrait */}
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#171B2B]/95 via-[#171B2B]/40 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0D14]/95 via-[#0B0D14]/40 to-transparent pointer-events-none" />
 
                   {/* Bottom-Left Editorial Index & Name Overlay */}
                   <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 pointer-events-none">
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono text-[#A6B7D4] tracking-wide">
+                      <div className="text-xs font-mono text-[#A3A9B8]">
                         0{index + 1}
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold text-[#F0EBDD] leading-tight font-space truncate">
+                      <h3 className="text-base sm:text-lg font-medium text-[#F0EBDD] leading-tight truncate">
                         {member.name}
                       </h3>
                     </div>
@@ -169,16 +160,16 @@ export default function TeamMembersSection({
               </div>
 
               {/* Footer: Clickable Instagram Handle */}
-              <div className="px-4 py-3 bg-[#232A3D] border-t border-[#48516A] flex items-center justify-between gap-2">
+              <div className="px-4 py-3 border-t border-[#1B1F28] flex items-center justify-between gap-2">
                 <a
                   href={instaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#F0EBDD] hover:text-[#D28B71] transition-colors min-w-0 group/insta"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-[#A3A9B8] hover:text-[#F0EBDD] transition-colors min-w-0 group/insta"
                 >
-                  <Instagram className="w-4 h-4 text-[#D28B71] shrink-0" />
+                  <Instagram className="w-4 h-4 text-[#A3A9B8] shrink-0" />
                   <span className="truncate">{member.instaHandle}</span>
-                  <ExternalLink className="w-3 h-3 text-[#838FA3] group-hover/insta:text-[#D28B71] shrink-0 transition-colors" />
+                  <ExternalLink className="w-3 h-3 text-[#7A8296] group-hover/insta:text-[#A3A9B8] shrink-0 transition-colors" />
                 </a>
               </div>
             </article>

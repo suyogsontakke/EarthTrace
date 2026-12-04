@@ -192,7 +192,7 @@ const PERSONAS = [
     badge: 'Boundary Layer & Inversions',
     accentBorder: 'border-[#A6B7D4]',
     accentText: 'text-[#A6B7D4]',
-    accentBg: 'bg-[#353D55]',
+    accentBg: 'bg-[#151922]',
     description: 'Planetary boundary layer (PBL) dynamics, nocturnal radiation inversions, aerosol reanalysis, WHO guidelines.',
     questions: [
       (loc: string, _param: string) => `Explain boundary layer inversion in ${loc}`,
@@ -208,7 +208,7 @@ const PERSONAS = [
     badge: 'INFORM Risk & EM-DAT',
     accentBorder: 'border-[#F0B44D]',
     accentText: 'text-[#F0B44D]',
-    accentBg: 'bg-[#353D55]',
+    accentBg: 'bg-[#151922]',
     description: 'INFORM multi-hazard index, CRED EM-DAT history, GDACS alerts, 72h latency protocols.',
     questions: [
       (_loc: string, _param: string) => `What is the multi-hazard risk profile of this region?`,
@@ -222,9 +222,9 @@ const PERSONAS = [
     name: 'Data Statistician',
     expert: 'Dr. Priya Patel',
     badge: 'Mann-Kendall & OLS',
-    accentBorder: 'border-[#D28B71]',
-    accentText: 'text-[#D28B71]',
-    accentBg: 'bg-[#353D55]',
+    accentBorder: 'border-[#252A35]',
+    accentText: 'text-[#A3A9B8]',
+    accentBg: 'bg-[#151922]',
     description: 'Mann-Kendall p-value scrutiny, OLS regression slope, autocorrelation, avoiding causal leaps.',
     questions: [
       (_loc: string, _param: string) => `Evaluate statistical significance and Mann-Kendall p-value`,
@@ -238,9 +238,9 @@ const PERSONAS = [
     name: 'Citizen Educator',
     expert: 'Maya Lin',
     badge: 'Plain-English Analogies',
-    accentBorder: 'border-[#35C98B]',
-    accentText: 'text-[#35C98B]',
-    accentBg: 'bg-[#353D55]',
+    accentBorder: 'border-[#4CC38A]',
+    accentText: 'text-[#4CC38A]',
+    accentBg: 'bg-[#151922]',
     description: 'Accessible translations, plain-English analogies, health advice, community action.',
     questions: [
       (_loc: string, _param: string) => `Explain temperature inversion in simple terms`,
@@ -843,18 +843,18 @@ ${aiInsight.limitationsAndUncertainty}
     <div className="space-y-4 sm:space-y-5 max-w-[1700px] mx-auto pb-12 font-sans">
       
       {/* Top Window Control Bar */}
-      <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-          <div className="flex items-center gap-1.5 px-2 py-1 bg-[#1D2436] rounded-md border border-[#2D354A] shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F16C72]"></span>
+          <div className="flex items-center gap-1.5 px-2 py-1 bg-[#0E1118] rounded-md border border-[#1B1F28] shrink-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
             <span className="w-2.5 h-2.5 rounded-full bg-[#F0B44D]"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#35C98B]"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#4CC38A]"></span>
           </div>
-          <div className="h-4 w-px bg-[#48516A] hidden sm:block"></div>
+          <div className="h-4 w-px bg-[#252A35] hidden sm:block"></div>
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider text-[#F0EBDD]">EARTH TRACE CLIMATE AI INTELLIGENCE</span>
-            <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono bg-[#1D2436] text-[#D28B71] border border-[#D28B71]/40 font-semibold flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-[#D28B71] shrink-0" />
+            <span className="text-[11px] sm:text-xs font-mono font-medium text-[#F0EBDD]">EARTH TRACE CLIMATE AI INTELLIGENCE</span>
+            <span className="px-2 py-0.5 rounded text-[11px] sm:text-[11px] font-mono bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-semibold flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-[#A3A9B8] shrink-0" />
               <span className="truncate">GEMINI 4 HYDROGEN & 3.1 FLASH-LITE</span>
             </span>
           </div>
@@ -864,16 +864,16 @@ ${aiInsight.limitationsAndUncertainty}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-mono">
           {dataSynthesisNotice?.active && (
             <>
-              <span className="px-2 py-0.5 rounded bg-[#D28B71]/15 border border-[#D28B71]/40 text-[#D28B71] font-semibold flex items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded bg-[#1A1E28] border border-[#252A35] text-[#A3A9B8] font-semibold flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 shrink-0" /> Data Synthesis Mode
               </span>
-              <span className="text-[#48516A]">·</span>
+              <span className="text-[#252A35]">·</span>
             </>
           )}
-          <span className="flex items-center gap-1.5 text-[#35C98B]">
+          <span className="flex items-center gap-1.5 text-[#4CC38A]">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Zero Hallucination Guard
           </span>
-          <span className="text-[#48516A]">·</span>
+          <span className="text-[#252A35]">·</span>
           <span className="flex items-center gap-1.5 text-[#A6B7D4]">
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> NASA Grounded
           </span>
@@ -885,25 +885,25 @@ ${aiInsight.limitationsAndUncertainty}
         <div
           role="status"
           aria-live="polite"
-          className="bg-[#232A3D] border border-[#D28B71]/50 rounded-xl px-4 py-3 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="bg-[#11141C] border border-[#252A35] rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-[#1D2436] border border-[#D28B71]/40 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-              <Info className="w-4 h-4 text-[#D28B71]" />
+            <div className="w-8 h-8 rounded-lg bg-[#0E1118] border border-[#252A35] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <Info className="w-4 h-4 text-[#A3A9B8]" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#1D2436] text-[#D28B71] border border-[#D28B71]/40 font-bold">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-medium">
                   Data Synthesis Active
                 </span>
                 <span className="text-xs font-mono font-semibold text-[#F0EBDD]">
                   {dataSynthesisNotice.module}
                 </span>
-                <span className="text-[10px] font-mono text-[#838FA3]">
+                <span className="text-[11px] font-mono text-[#7A8296]">
                   · {dataSynthesisNotice.timestamp}
                 </span>
               </div>
-              <p className="text-xs text-[#B5BDCC] mt-1 leading-relaxed">
+              <p className="text-xs text-[#A3A9B8] mt-1 leading-relaxed">
                 {dataSynthesisNotice.detail} All statistical parameters (Mann-Kendall Z, p-value, and OLS decadal slope) remain 100% grounded in verified NASA POWER / MERRA-2 observations.
               </p>
             </div>
@@ -911,7 +911,7 @@ ${aiInsight.limitationsAndUncertainty}
           <button
             type="button"
             onClick={() => setDataSynthesisNotice(null)}
-            className="self-end sm:self-center px-2.5 py-1 rounded bg-[#1D2436] hover:bg-[#353D55] text-[#B5BDCC] hover:text-[#F0EBDD] border border-[#48516A] text-[10px] font-mono uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+            className="self-end sm:self-center px-2.5 py-1 rounded bg-[#0E1118] hover:bg-[#151922] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35] text-[11px] font-mono transition-colors shrink-0 cursor-pointer"
           >
             Dismiss
           </button>
@@ -919,67 +919,67 @@ ${aiInsight.limitationsAndUncertainty}
       )}
 
       {/* Target Parameters Bar */}
-      <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Target Location */}
         <div className="space-y-1">
-          <label className="text-xs font-mono text-[#B5BDCC] flex items-center gap-1.5">
+          <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic Target
           </label>
           <select
             value={selectedPresetIndex}
             onChange={(e) => setSelectedPresetIndex(Number(e.target.value))}
-            className="w-full bg-[#1D2436] border border-[#48516A] rounded px-3 py-2 text-xs font-mono text-[#F0EBDD]"
+            className="w-full bg-[#0E1118] border border-[#252A35] rounded px-3 py-2 text-xs font-mono text-[#F0EBDD]"
           >
             {PRESET_LOCATIONS.map((loc, idx) => (
               <option key={loc.name} value={idx}>{loc.name} ({loc.region})</option>
             ))}
           </select>
-          <div className="text-[10px] font-mono text-[#838FA3]">
+          <div className="text-[11px] font-mono text-[#7A8296]">
             {currentLocation.lat.toFixed(4)}°N, {currentLocation.lon.toFixed(4)}°E
           </div>
         </div>
 
         {/* Target Variable */}
         <div className="space-y-1">
-          <label className="text-xs font-mono text-[#B5BDCC] flex items-center gap-1.5">
+          <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-[#F0B44D]" /> Target Parameter
           </label>
           <select
             value={paramKey}
             onChange={(e) => setParamKey(e.target.value)}
-            className="w-full bg-[#1D2436] border border-[#48516A] rounded px-3 py-2 text-xs font-mono text-[#F0EBDD]"
+            className="w-full bg-[#0E1118] border border-[#252A35] rounded px-3 py-2 text-xs font-mono text-[#F0EBDD]"
           >
             {Object.entries(NASA_PARAMETERS).map(([k, p]) => (
               <option key={k} value={k}>{p.name} ({p.units})</option>
             ))}
           </select>
-          <div className="text-[10px] font-mono text-[#838FA3]">
+          <div className="text-[11px] font-mono text-[#7A8296]">
             {nasaData?.source || 'NASA MERRA-2'}
           </div>
         </div>
 
         {/* Time Horizon */}
         <div className="space-y-1">
-          <label className="text-xs font-mono text-[#B5BDCC] flex items-center gap-1.5">
+          <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation Range
           </label>
           <div className="grid grid-cols-2 gap-2">
             <select
               value={startYear}
               onChange={(e) => setStartYear(Number(e.target.value))}
-              className="bg-[#1D2436] border border-[#48516A] rounded px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
+              className="bg-[#0E1118] border border-[#252A35] rounded px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
             >
               {[2015, 2018, 2020].map(yr => <option key={yr} value={yr}>From {yr}</option>)}
             </select>
             <select
               value={endYear}
               onChange={(e) => setEndYear(Number(e.target.value))}
-              className="bg-[#1D2436] border border-[#48516A] rounded px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
+              className="bg-[#0E1118] border border-[#252A35] rounded px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
             >
               {[2022, 2023, 2024, 2025].map(yr => <option key={yr} value={yr}>To {yr}</option>)}
             </select>
           </div>
-          <div className="text-[10px] font-mono text-[#A6B7D4]">
+          <div className="text-[11px] font-mono text-[#A6B7D4]">
             {endYear - startYear + 1} Years Ingested
           </div>
         </div>
@@ -989,9 +989,9 @@ ${aiInsight.limitationsAndUncertainty}
           <button
             onClick={handleGenerateAiExplanation}
             disabled={loadingData || generatingAi || !analysis}
-            className="w-full py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#171B2B] font-mono font-bold text-xs rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-mono font-medium text-xs rounded-lg shadow-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
           >
-            <Sparkles className="w-4 h-4 text-[#171B2B]" />
+            <Sparkles className="w-4 h-4 text-[#0B0D14]" />
             <span>{generatingAi ? 'Synthesizing Dossier...' : 'Generate AI Synthesis'}</span>
           </button>
         </div>
@@ -1001,39 +1001,39 @@ ${aiInsight.limitationsAndUncertainty}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         
         {/* Left Side: Advanced Multi-Turn AI Co-Pilot Console (5 Columns) */}
-        <div className="lg:col-span-5 bg-[#353D55] border border-[#48516A] rounded-xl p-3 sm:p-4 shadow-xl flex flex-col h-[620px] sm:h-[700px] lg:h-[750px]">
+        <div className="lg:col-span-5 bg-[#151922] border border-[#252A35] rounded-xl p-3 sm:p-4 flex flex-col h-[620px] sm:h-[700px] lg:h-[750px]">
           {/* Header & Controls */}
-          <div className="flex flex-wrap items-center justify-between border-b border-[#48516A] pb-3 mb-3 gap-2">
+          <div className="flex flex-wrap items-center justify-between border-b border-[#252A35] pb-3 mb-3 gap-2">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#232A3D] border border-[#48516A] flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[#11141C] border border-[#252A35] flex items-center justify-center">
                 <BrainCircuit className="w-4 h-4 text-[#A6B7D4]" />
               </div>
               <div>
-                <h3 className="text-xs font-mono font-bold text-[#F0EBDD] uppercase tracking-wider">
+                <h3 className="text-xs font-mono font-medium text-[#F0EBDD]">
                   Earth Intelligence Co-Pilot
                 </h3>
-                <div className="text-[10px] font-mono text-[#A6B7D4]">Multi-Turn Scientific Chat</div>
+                <div className="text-[11px] font-mono text-[#A6B7D4]">Multi-Turn Scientific Chat</div>
               </div>
             </div>
 
             {/* Model & Clear Actions */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-[#1D2436] border border-[#48516A] rounded px-2 py-1 text-[10px] font-mono">
+              <div className="flex items-center gap-1 bg-[#0E1118] border border-[#252A35] rounded px-2 py-1 text-[11px] font-mono">
                 <Cpu className="w-3 h-3 text-[#A6B7D4]" />
                 <select
                   value={chatModel}
                   onChange={(e) => setChatModel(e.target.value)}
                   className="bg-transparent text-[#F0EBDD] outline-none cursor-pointer"
                 >
-                  <option value="gemini-4-hydrogen" className="bg-[#1D2436] text-[#F0EBDD]">Gemini 4 Hydrogen (Grounded)</option>
-                  <option value="gemini-3.1-flash-lite" className="bg-[#1D2436] text-[#F0EBDD]">Gemini 3.1 Flash-Lite (Fast)</option>
+                  <option value="gemini-4-hydrogen" className="bg-[#0E1118] text-[#F0EBDD]">Gemini 4 Hydrogen (Grounded)</option>
+                  <option value="gemini-3.1-flash-lite" className="bg-[#0E1118] text-[#F0EBDD]">Gemini 3.1 Flash-Lite (Fast)</option>
                 </select>
               </div>
 
               <button
                 onClick={handleClearChat}
                 title="Reset conversation"
-                className="p-1.5 bg-[#1D2436] hover:bg-[#F16C72]/15 border border-[#48516A] hover:border-[#F16C72]/50 text-[#B5BDCC] hover:text-[#F16C72] rounded transition-colors cursor-pointer"
+                className="p-1.5 bg-[#0E1118] hover:bg-[#E5484D]/15 border border-[#252A35] hover:border-[#E5484D]/50 text-[#A3A9B8] hover:text-[#E5484D] rounded transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -1041,9 +1041,9 @@ ${aiInsight.limitationsAndUncertainty}
           </div>
 
           {/* Persona Selector Tabs */}
-          <div className="space-y-1.5 pb-2.5 border-b border-[#48516A]">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#B5BDCC]">
-              <span className="uppercase tracking-wider flex items-center gap-1">
+          <div className="space-y-1.5 pb-2.5 border-b border-[#252A35]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#A3A9B8]">
+              <span className="flex items-center gap-1">
                 <UserCheck className="w-3 h-3 text-[#A6B7D4]" /> Expert Persona:
               </span>
               <span className="text-[#A6B7D4] font-semibold">
@@ -1057,10 +1057,10 @@ ${aiInsight.limitationsAndUncertainty}
                   <button
                     key={persona.id}
                     onClick={() => setChatPersona(persona.id)}
-                    className={`px-2 py-1.5 rounded text-[10px] font-mono transition-all text-left border cursor-pointer ${
+                    className={`px-2 py-1.5 rounded text-[11px] font-mono transition text-left border cursor-pointer ${
                       isActive
-                        ? `${persona.accentBg} ${persona.accentBorder} ${persona.accentText} font-bold shadow-sm`
-                        : 'bg-[#1D2436] border-[#2D354A] text-[#B5BDCC] hover:text-[#F0EBDD] hover:bg-[#232A3D]'
+                        ? `${persona.accentBg} ${persona.accentBorder} ${persona.accentText} font-medium shadow-sm`
+                        : 'bg-[#0E1118] border-[#1B1F28] text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
                     }`}
                   >
                     <div className="truncate">{persona.name}</div>
@@ -1068,33 +1068,33 @@ ${aiInsight.limitationsAndUncertainty}
                 );
               })}
             </div>
-            <div className="text-[9px] font-mono text-[#B5BDCC] italic">
+            <div className="text-[11px] font-mono text-[#A3A9B8]">
               {PERSONAS.find(p => p.id === chatPersona)?.description}
             </div>
           </div>
 
           {/* Grounding Mode Toggle */}
-          <div className="flex items-center justify-between py-2 border-b border-[#48516A] text-[10px] font-mono">
-            <span className="text-[#B5BDCC] uppercase tracking-wider flex items-center gap-1">
+          <div className="flex items-center justify-between py-2 border-b border-[#252A35] text-[11px] font-mono">
+            <span className="text-[#A3A9B8] flex items-center gap-1">
               <Compass className="w-3 h-3 text-[#A6B7D4]" /> Grounding:
             </span>
-            <div className="flex items-center gap-1 bg-[#1D2436] p-0.5 rounded border border-[#48516A]">
+            <div className="flex items-center gap-1 bg-[#0E1118] p-0.5 rounded border border-[#252A35]">
               <button
                 onClick={() => setChatGrounding('none')}
-                className={`px-2 py-0.5 rounded text-[10px] transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded text-[11px] transition cursor-pointer ${
                   chatGrounding === 'none'
-                    ? 'bg-[#353D55] text-[#F0EBDD] font-semibold'
-                    : 'text-[#838FA3] hover:text-[#F0EBDD]'
+                    ? 'bg-[#151922] text-[#F0EBDD] font-semibold'
+                    : 'text-[#7A8296] hover:text-[#F0EBDD]'
                 }`}
               >
                 Direct
               </button>
               <button
                 onClick={() => setChatGrounding('search')}
-                className={`px-2 py-0.5 rounded text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition cursor-pointer ${
                   chatGrounding === 'search'
-                    ? 'bg-[#A6B7D4] text-[#171B2B] font-semibold'
-                    : 'text-[#838FA3] hover:text-[#A6B7D4]'
+                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-semibold'
+                    : 'text-[#7A8296] hover:text-[#A6B7D4]'
                 }`}
               >
                 <Search className="w-2.5 h-2.5" />
@@ -1102,10 +1102,10 @@ ${aiInsight.limitationsAndUncertainty}
               </button>
               <button
                 onClick={() => setChatGrounding('maps')}
-                className={`px-2 py-0.5 rounded text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition cursor-pointer ${
                   chatGrounding === 'maps'
-                    ? 'bg-[#35C98B]/20 text-[#35C98B] border border-[#35C98B]/50 font-semibold'
-                    : 'text-[#838FA3] hover:text-[#35C98B]'
+                    ? 'bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50 font-semibold'
+                    : 'text-[#7A8296] hover:text-[#4CC38A]'
                 }`}
               >
                 <MapPin className="w-2.5 h-2.5" />
@@ -1115,8 +1115,8 @@ ${aiInsight.limitationsAndUncertainty}
           </div>
 
           {/* Persona-Specific Quick Inquiries Chips */}
-          <div className="space-y-1.5 py-2 border-b border-[#48516A]">
-            <div className="flex items-center justify-between text-[9px] font-mono text-[#838FA3] uppercase">
+          <div className="space-y-1.5 py-2 border-b border-[#252A35]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#7A8296]">
               <span>Domain Inquiries:</span>
               <span className="text-[#A6B7D4]">Click to ask</span>
             </div>
@@ -1128,7 +1128,7 @@ ${aiInsight.limitationsAndUncertainty}
                     key={idx}
                     onClick={() => handleSendChat(questionText)}
                     disabled={isAsking}
-                    className="px-2 py-0.5 bg-[#1D2436] hover:bg-[#232A3D] border border-[#48516A] hover:border-[#A6B7D4] rounded text-[9px] font-mono text-[#B5BDCC] hover:text-[#F0EBDD] transition-all text-left cursor-pointer truncate max-w-[280px]"
+                    className="px-2 py-0.5 bg-[#0E1118] hover:bg-[#11141C] border border-[#252A35] hover:border-[#A6B7D4] rounded text-[11px] font-mono text-[#A3A9B8] hover:text-[#F0EBDD] transition text-left cursor-pointer truncate max-w-[280px]"
                   >
                     {questionText}
                   </button>
@@ -1141,10 +1141,10 @@ ${aiInsight.limitationsAndUncertainty}
                   handleSendChat(`Search web for recent 2024-2026 NASA PACE and TEMPO atmospheric satellite publications.`);
                 }}
                 disabled={isAsking}
-                className="px-2 py-0.5 bg-[#232A3D] hover:bg-[#2B3349] border border-[#D28B71]/50 rounded text-[9px] font-mono text-[#D28B71] transition-all text-left cursor-pointer flex items-center gap-1"
+                className="px-2 py-0.5 bg-[#11141C] hover:bg-[#1A1E28] border border-[#252A35] rounded text-[11px] font-mono text-[#A3A9B8] transition text-left cursor-pointer flex items-center gap-1"
                 title="Search live web for NASA satellite findings"
               >
-                <Search className="w-2.5 h-2.5 text-[#D28B71]" />
+                <Search className="w-2.5 h-2.5 text-[#A3A9B8]" />
                 <span>Search NASA PACE & TEMPO findings</span>
               </button>
               <button
@@ -1153,7 +1153,7 @@ ${aiInsight.limitationsAndUncertainty}
                   handleSendChat(`Search the web for the latest atmospheric news, air quality advisories, and inversion reports in ${currentLocation.name}.`);
                 }}
                 disabled={isAsking}
-                className="px-2 py-0.5 bg-[#232A3D] hover:bg-[#2B3349] border border-[#A6B7D4]/50 rounded text-[9px] font-mono text-[#A6B7D4] transition-all text-left cursor-pointer flex items-center gap-1"
+                className="px-2 py-0.5 bg-[#11141C] hover:bg-[#1A1E28] border border-[#A6B7D4]/50 rounded text-[11px] font-mono text-[#A6B7D4] transition text-left cursor-pointer flex items-center gap-1"
                 title="Search live web for regional atmospheric news"
               >
                 <Search className="w-2.5 h-2.5 text-[#A6B7D4]" />
@@ -1167,34 +1167,34 @@ ${aiInsight.limitationsAndUncertainty}
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
-                className={`p-3 rounded-lg text-xs font-mono leading-relaxed transition-all ${
+                className={`p-3 rounded-lg text-xs font-mono leading-relaxed transition ${
                   msg.role === 'user'
-                    ? 'bg-[#232A3D] border border-[#A6B7D4]/60 text-[#F0EBDD] ml-6'
-                    : 'bg-[#1D2436] border border-[#2D354A] text-[#F0EBDD] mr-1'
+                    ? 'bg-[#11141C] border border-[#A6B7D4]/60 text-[#F0EBDD] ml-6'
+                    : 'bg-[#0E1118] border border-[#1B1F28] text-[#F0EBDD] mr-1'
                 }`}
               >
                 {/* Message Header */}
-                <div className="flex items-center justify-between text-[9px] text-[#838FA3] mb-1.5 pb-1 border-b border-[#2D354A]">
+                <div className="flex items-center justify-between text-[11px] text-[#7A8296] mb-1.5 pb-1 border-b border-[#1B1F28]">
                   <div className="flex items-center gap-1.5">
                     {msg.role === 'user' ? (
-                      <span className="font-bold text-[#A6B7D4]">INVESTIGATOR</span>
+                      <span className="font-medium text-[#A6B7D4]">INVESTIGATOR</span>
                     ) : (
                       <>
-                        <span className="font-bold text-[#D28B71]">
+                        <span className="font-medium text-[#A3A9B8]">
                           {PERSONAS.find(p => p.id === msg.persona)?.expert || 'EARTH TRACE CO-PILOT'}
                         </span>
                         {msg.model && (
-                          <span className="px-1 py-0.2 bg-[#232A3D] border border-[#48516A] rounded text-[8px] text-[#B5BDCC]">
+                          <span className="px-1 py-0.5 bg-[#11141C] border border-[#252A35] rounded text-[8px] text-[#A3A9B8]">
                             {msg.model}
                           </span>
                         )}
                         {msg.grounding === 'search' && (
-                          <span className="px-1 py-0.2 bg-[#232A3D] text-[#A6B7D4] border border-[#48516A] rounded text-[8px] flex items-center gap-0.5">
+                          <span className="px-1 py-0.5 bg-[#11141C] text-[#A6B7D4] border border-[#252A35] rounded text-[8px] flex items-center gap-0.5">
                             <Search className="w-2 h-2" /> Search Grounded
                           </span>
                         )}
                         {msg.grounding === 'maps' && (
-                          <span className="px-1 py-0.2 bg-[#35C98B]/15 text-[#35C98B] border border-[#35C98B]/40 rounded text-[8px] flex items-center gap-0.5">
+                          <span className="px-1 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/40 rounded text-[8px] flex items-center gap-0.5">
                             <MapPin className="w-2 h-2" /> Maps Grounded
                           </span>
                         )}
@@ -1211,7 +1211,7 @@ ${aiInsight.limitationsAndUncertainty}
                         className={`p-1 rounded cursor-pointer transition-colors ${
                           speakingMsgId === msg.id 
                             ? 'bg-[#A6B7D4]/30 text-[#A6B7D4] animate-pulse' 
-                            : 'text-[#838FA3] hover:text-[#A6B7D4] hover:bg-[#232A3D]'
+                            : 'text-[#7A8296] hover:text-[#A6B7D4] hover:bg-[#11141C]'
                         }`}
                       >
                         {speakingMsgId === msg.id ? (
@@ -1231,8 +1231,8 @@ ${aiInsight.limitationsAndUncertainty}
 
                 {/* Grounding Sources (Search & Maps) */}
                 {msg.sources && msg.sources.length > 0 && (
-                  <div className="mt-2.5 pt-2 border-t border-[#2D354A] space-y-1.5">
-                    <div className="text-[9px] font-bold text-[#B5BDCC] uppercase tracking-wider flex items-center gap-1">
+                  <div className="mt-2.5 pt-2 border-t border-[#1B1F28] space-y-1.5">
+                    <div className="text-[11px] font-medium text-[#A3A9B8] flex items-center gap-1">
                       <Globe className="w-3 h-3 text-[#A6B7D4]" />
                       Grounding Citations & Spatial Sources:
                     </div>
@@ -1243,14 +1243,14 @@ ${aiInsight.limitationsAndUncertainty}
                           href={src.uri}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`px-2 py-1 rounded text-[9px] font-mono flex items-center gap-1 border transition-all ${
+                          className={`px-2 py-1 rounded text-[11px] font-mono flex items-center gap-1 border transition ${
                             src.type === 'maps'
-                              ? 'bg-[#35C98B]/15 border-[#35C98B]/50 text-[#35C98B] hover:bg-[#35C98B]/25'
-                              : 'bg-[#232A3D] border-[#48516A] text-[#A6B7D4] hover:border-[#A6B7D4]'
+                              ? 'bg-[#4CC38A]/15 border-[#4CC38A]/50 text-[#4CC38A] hover:bg-[#4CC38A]/25'
+                              : 'bg-[#11141C] border-[#252A35] text-[#A6B7D4] hover:border-[#A6B7D4]'
                           }`}
                         >
                           {src.type === 'maps' ? (
-                            <MapPin className="w-2.5 h-2.5 text-[#35C98B]" />
+                            <MapPin className="w-2.5 h-2.5 text-[#4CC38A]" />
                           ) : (
                             <Search className="w-2.5 h-2.5 text-[#A6B7D4]" />
                           )}
@@ -1264,10 +1264,10 @@ ${aiInsight.limitationsAndUncertainty}
 
                 {/* Search Queries Triggered */}
                 {msg.searchQueries && msg.searchQueries.length > 0 && (
-                  <div className="mt-1.5 text-[8px] text-[#838FA3] flex flex-wrap items-center gap-1">
+                  <div className="mt-1.5 text-[8px] text-[#7A8296] flex flex-wrap items-center gap-1">
                     <span>Queries:</span>
                     {msg.searchQueries.map((q, qIdx) => (
-                      <span key={qIdx} className="bg-[#232A3D] px-1 py-0.5 rounded border border-[#2D354A]">
+                      <span key={qIdx} className="bg-[#11141C] px-1 py-0.5 rounded border border-[#1B1F28]">
                         "{q}"
                       </span>
                     ))}
@@ -1277,7 +1277,7 @@ ${aiInsight.limitationsAndUncertainty}
             ))}
 
             {isAsking && (
-              <div className="p-3 bg-[#1D2436] border border-[#48516A] rounded-lg text-xs font-mono text-[#A6B7D4] flex items-center gap-2">
+              <div className="p-3 bg-[#0E1118] border border-[#252A35] rounded-lg text-xs font-mono text-[#A6B7D4] flex items-center gap-2">
                 <RotateCw className="w-3.5 h-3.5 animate-spin" />
                 <span>
                   Querying {chatModel} with {chatGrounding !== 'none' ? `${chatGrounding} grounding & ` : ''}
@@ -1294,7 +1294,7 @@ ${aiInsight.limitationsAndUncertainty}
               e.preventDefault();
               handleSendChat();
             }}
-            className="pt-3 border-t border-[#48516A] flex items-center gap-2"
+            className="pt-3 border-t border-[#252A35] flex items-center gap-2"
           >
             <input
               type="text"
@@ -1302,12 +1302,12 @@ ${aiInsight.limitationsAndUncertainty}
               onChange={(e) => setUserQuery(e.target.value)}
               placeholder={`Ask ${PERSONAS.find(p => p.id === chatPersona)?.expert} about ${currentLocation.name}...`}
               disabled={isAsking}
-              className="flex-1 bg-[#1D2436] border border-[#48516A] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] placeholder-[#838FA3] focus:outline-none focus:border-[#A6B7D4]"
+              className="flex-1 bg-[#0E1118] border border-[#252A35] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] placeholder-[#7A8296] focus:outline-none focus:border-[#A6B7D4]"
             />
             <button
               type="submit"
               disabled={isAsking || !userQuery.trim()}
-              className="p-2 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#171B2B] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="p-2 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -1315,17 +1315,17 @@ ${aiInsight.limitationsAndUncertainty}
         </div>
 
         {/* Right Side: Dual-Mode Panel - Scientific Synthesis Dossier OR Live Atmospheric News (7 Columns) */}
-        <div className="lg:col-span-7 bg-[#353D55] border border-[#48516A] rounded-xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between space-y-4 min-h-[500px] lg:min-h-[750px]">
+        <div className="lg:col-span-7 bg-[#151922] border border-[#252A35] rounded-xl p-3.5 sm:p-5 flex flex-col justify-between space-y-4 min-h-[500px] lg:min-h-[750px]">
           <div className="space-y-4">
             {/* Tab Navigation Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#48516A] pb-3">
-              <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#1D2436] border border-[#48516A] rounded-lg w-full sm:w-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#252A35] pb-3">
+              <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#0E1118] border border-[#252A35] rounded-lg w-full sm:w-auto">
                 <button
                   onClick={() => setRightPanelTab('dossier')}
-                  className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-medium flex items-center gap-1.5 transition cursor-pointer ${
                     rightPanelTab === 'dossier'
-                      ? 'bg-[#A6B7D4] text-[#171B2B] shadow-sm'
-                      : 'text-[#B5BDCC] hover:text-[#F0EBDD]'
+                      ? 'bg-[#A6B7D4] text-[#0B0D14] shadow-sm'
+                      : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                   }`}
                 >
                   <Award className="w-3.5 h-3.5 shrink-0" />
@@ -1338,15 +1338,15 @@ ${aiInsight.limitationsAndUncertainty}
                       fetchAtmosphericNews();
                     }
                   }}
-                  className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-medium flex items-center gap-1.5 transition cursor-pointer ${
                     rightPanelTab === 'news'
-                      ? 'bg-[#D28B71] text-[#171B2B] shadow-sm'
-                      : 'text-[#B5BDCC] hover:text-[#F0EBDD]'
+                      ? 'bg-[#D28B71] text-[#0B0D14] shadow-sm'
+                      : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                   }`}
                 >
                   <Newspaper className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Live News & NASA</span>
-                  <span className="hidden sm:inline-flex px-1.5 py-0.2 bg-[#1D2436] text-[#35C98B] border border-[#35C98B]/50 rounded text-[9px] font-mono tracking-tighter items-center gap-0.5">
+                  <span className="hidden sm:inline-flex px-1.5 py-0.5 bg-[#0E1118] text-[#4CC38A] border border-[#4CC38A]/50 rounded text-[11px] font-mono tracking-tighter items-center gap-0.5">
                     <Search className="w-2 h-2" /> Grounded
                   </span>
                 </button>
@@ -1357,9 +1357,9 @@ ${aiInsight.limitationsAndUncertainty}
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleCopyReport}
-                      className="px-3 py-1.5 bg-[#232A3D] hover:bg-[#2B3349] text-[#A6B7D4] border border-[#48516A] rounded text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 bg-[#11141C] hover:bg-[#1A1E28] text-[#A6B7D4] border border-[#252A35] rounded text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      {copied ? <Check className="w-3.5 h-3.5 text-[#35C98B]" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copied ? <Check className="w-3.5 h-3.5 text-[#4CC38A]" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copied ? 'Copied' : 'Copy Dossier'}</span>
                     </button>
                   </div>
@@ -1367,14 +1367,14 @@ ${aiInsight.limitationsAndUncertainty}
               ) : (
                 <div className="flex items-center gap-2">
                   {lastNewsFetchedAt && (
-                    <span className="text-[10px] font-mono text-[#838FA3] hidden sm:inline">
+                    <span className="text-[11px] font-mono text-[#7A8296] hidden sm:inline">
                       Updated: {lastNewsFetchedAt}
                     </span>
                   )}
                   <button
                     onClick={() => fetchAtmosphericNews(newsTopic, newsSearchQuery)}
                     disabled={loadingNews}
-                    className="px-3 py-1.5 bg-[#232A3D] hover:bg-[#2B3349] text-[#D28B71] border border-[#48516A] rounded text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                    className="px-3 py-1.5 bg-[#11141C] hover:bg-[#1A1E28] text-[#A3A9B8] border border-[#252A35] rounded text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${loadingNews ? 'animate-spin text-[#A6B7D4]' : ''}`} />
                     <span>{loadingNews ? 'Searching Web...' : 'Refresh Feed'}</span>
@@ -1386,20 +1386,20 @@ ${aiInsight.limitationsAndUncertainty}
             {/* TAB 1: Scientific Dossier View */}
             {rightPanelTab === 'dossier' && (
               <div>
-                <p className="text-xs font-mono text-[#B5BDCC] mb-3">
+                <p className="text-xs font-mono text-[#A3A9B8] mb-3">
                   Peer-reviewed framework interpreting empirical regression and Mann-Kendall statistics for {currentLocation.name}.
                 </p>
 
                 {generatingAi ? (
-                  <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#B5BDCC] font-mono text-xs">
+                  <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#A3A9B8] font-mono text-xs">
                     <RotateCw className="w-8 h-8 text-[#A6B7D4] animate-spin" />
                     <span>Running Gemini Multi-Modal Earth Science Reasoning...</span>
                   </div>
                 ) : aiInsight ? (
                   <div className="space-y-4 text-xs font-mono max-h-[550px] overflow-y-auto pr-1 scrollbar-thin">
                     {/* Executive Summary */}
-                    <div className="p-3.5 bg-[#232A3D] rounded-lg border border-[#A6B7D4]/40">
-                      <div className="text-[11px] font-bold text-[#A6B7D4] uppercase tracking-wider mb-1">
+                    <div className="p-3.5 bg-[#11141C] rounded-lg border border-[#A6B7D4]/40">
+                      <div className="text-[11px] font-medium text-[#A6B7D4] mb-1">
                         01. Executive Scientific Summary
                       </div>
                       <p className="text-[#F0EBDD] leading-relaxed font-sans text-sm">
@@ -1409,52 +1409,52 @@ ${aiInsight.limitationsAndUncertainty}
 
                     {/* Key Metrics Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="p-3 bg-[#232A3D] rounded-lg border border-[#48516A]">
-                        <div className="text-[10px] text-[#B5BDCC] uppercase font-semibold mb-1">What Changed & Magnitude</div>
+                      <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35]">
+                        <div className="text-[11px] text-[#A3A9B8] font-semibold mb-1">What Changed & Magnitude</div>
                         <div className="text-[#F0EBDD] leading-relaxed">{aiInsight.whatChanged}</div>
-                        <div className="text-[#A6B7D4] font-bold mt-2">{aiInsight.howMuchChanged}</div>
+                        <div className="text-[#A6B7D4] font-medium mt-2">{aiInsight.howMuchChanged}</div>
                       </div>
 
-                      <div className="p-3 bg-[#232A3D] rounded-lg border border-[#48516A]">
-                        <div className="text-[10px] text-[#B5BDCC] uppercase font-semibold mb-1">Statistical Significance</div>
-                        <div className="text-[#35C98B] font-bold mb-1">
+                      <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35]">
+                        <div className="text-[11px] text-[#A3A9B8] font-semibold mb-1">Statistical Significance</div>
+                        <div className="text-[#4CC38A] font-medium mb-1">
                           {analysis && analysis.mannKendall.pValue < 0.05 ? 'Significant at α = 0.05' : 'Null Hypothesis Not Rejected'}
                         </div>
-                        <div className="text-[#B5BDCC] leading-relaxed">{aiInsight.statisticalSignificance}</div>
+                        <div className="text-[#A3A9B8] leading-relaxed">{aiInsight.statisticalSignificance}</div>
                       </div>
                     </div>
 
                     {/* Atmospheric Mechanism & PBL Physics */}
-                    <div className="p-3 bg-[#232A3D] rounded-lg border border-[#D28B71]/40">
-                      <div className="text-[10px] font-bold text-[#D28B71] uppercase tracking-wider mb-1">
+                    <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35]">
+                      <div className="text-[11px] font-medium text-[#A3A9B8] mb-1">
                         02. Atmospheric Physics & Environmental Meaning
                       </div>
-                      <p className="text-[#B5BDCC] leading-relaxed">
+                      <p className="text-[#A3A9B8] leading-relaxed">
                         {aiInsight.environmentalMeaning}
                       </p>
                     </div>
 
                     {/* Limitations & Uncertainty */}
-                    <div className="p-3 bg-[#232A3D] rounded-lg border border-[#F0B44D]/40">
-                      <div className="text-[10px] font-bold text-[#F0B44D] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                    <div className="p-3 bg-[#11141C] rounded-lg border border-[#F0B44D]/40">
+                      <div className="text-[11px] font-medium text-[#F0B44D] mb-1 flex items-center gap-1.5">
                         <AlertTriangle className="w-3.5 h-3.5 text-[#F0B44D]" />
                         03. Limitations, Autocorrelation & Satellite Uncertainty
                       </div>
-                      <p className="text-[#B5BDCC] leading-relaxed">
+                      <p className="text-[#A3A9B8] leading-relaxed">
                         {aiInsight.limitationsAndUncertainty}
                       </p>
                     </div>
 
                     {/* Key Takeaways */}
                     {aiInsight.keyTakeawayBullets && aiInsight.keyTakeawayBullets.length > 0 && (
-                      <div className="space-y-1.5 pt-2 border-t border-[#48516A]">
-                        <div className="text-[11px] font-bold text-[#F0EBDD] uppercase tracking-wider">
+                      <div className="space-y-1.5 pt-2 border-t border-[#252A35]">
+                        <div className="text-[11px] font-medium text-[#F0EBDD]">
                           Core Empirical Findings:
                         </div>
                         <ul className="space-y-1">
                           {aiInsight.keyTakeawayBullets.map((bullet, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-[#B5BDCC]">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#35C98B] shrink-0 mt-0.5" />
+                            <li key={idx} className="flex items-start gap-2 text-[#A3A9B8]">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#4CC38A] shrink-0 mt-0.5" />
                               <span>{bullet}</span>
                             </li>
                           ))}
@@ -1463,8 +1463,8 @@ ${aiInsight.limitationsAndUncertainty}
                     )}
                   </div>
                 ) : (
-                  <div className="py-24 flex flex-col items-center justify-center text-center p-6 text-[#838FA3] font-mono text-xs space-y-3">
-                    <BrainCircuit className="w-12 h-12 text-[#48516A]" />
+                  <div className="py-24 flex flex-col items-center justify-center text-center p-6 text-[#7A8296] font-mono text-xs space-y-3">
+                    <BrainCircuit className="w-12 h-12 text-[#252A35]" />
                     <div className="max-w-md">
                       Click <strong className="text-[#A6B7D4]">Generate AI Synthesis</strong> above to run full Gemini multi-modal reasoning on empirical NASA observations and calculated Mann-Kendall statistics.
                     </div>
@@ -1479,7 +1479,7 @@ ${aiInsight.limitationsAndUncertainty}
                 {/* Topic Pills Filter & Custom Search Bar */}
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-mono text-[#B5BDCC] uppercase tracking-wider mr-1">
+                    <span className="text-[11px] font-mono text-[#A3A9B8] mr-1">
                       Filter Topic:
                     </span>
                     {[
@@ -1496,10 +1496,10 @@ ${aiInsight.limitationsAndUncertainty}
                             setNewsTopic(t.id as any);
                             fetchAtmosphericNews(t.id as any, newsSearchQuery);
                           }}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono transition-all border cursor-pointer ${
+                          className={`px-2.5 py-1 rounded text-[11px] font-mono transition border cursor-pointer ${
                             isActive
-                              ? 'bg-[#D28B71]/20 border-[#D28B71] text-[#D28B71] font-bold shadow-sm'
-                              : 'bg-[#1D2436] border-[#48516A] text-[#B5BDCC] hover:text-[#F0EBDD] hover:bg-[#232A3D]'
+                              ? 'bg-[#1A1E28] border-[#252A35] text-[#A3A9B8] font-medium shadow-sm'
+                              : 'bg-[#0E1118] border-[#252A35] text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
                           }`}
                         >
                           {t.label}
@@ -1517,20 +1517,20 @@ ${aiInsight.limitationsAndUncertainty}
                     className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
                   >
                     <div className="relative flex-1">
-                      <Search className="w-3.5 h-3.5 text-[#838FA3] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <Search className="w-3.5 h-3.5 text-[#7A8296] absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={newsSearchQuery}
                         onChange={(e) => setNewsSearchQuery(e.target.value)}
                         placeholder="Search live web for NASA atmospheric missions (PACE, TEMPO, MERRA-2)..."
-                        className="w-full bg-[#1D2436] border border-[#48516A] focus:border-[#D28B71] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#F0EBDD] placeholder-[#838FA3] focus:outline-none"
+                        className="w-full bg-[#0E1118] border border-[#252A35] focus:border-[#252A35] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#F0EBDD] placeholder-[#7A8296] focus:outline-none"
                       />
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         type="submit"
                         disabled={loadingNews}
-                        className="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-[#D28B71] hover:bg-[#dd9b83] text-[#171B2B] font-mono font-bold text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                        className="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-[#D28B71] hover:bg-[#dd9b83] text-[#0B0D14] font-mono font-medium text-xs rounded-lg transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                       >
                         <Search className="w-3.5 h-3.5" />
                         <span>Search Live Web</span>
@@ -1543,7 +1543,7 @@ ${aiInsight.limitationsAndUncertainty}
                             setSubmittedQuery('');
                             fetchAtmosphericNews(newsTopic, '');
                           }}
-                          className="px-2.5 py-2 bg-[#1D2436] border border-[#48516A] hover:border-[#F16C72]/50 text-[#B5BDCC] hover:text-[#F16C72] rounded-lg text-xs font-mono transition-colors cursor-pointer"
+                          className="px-2.5 py-2 bg-[#0E1118] border border-[#252A35] hover:border-[#E5484D]/50 text-[#A3A9B8] hover:text-[#E5484D] rounded-lg text-xs font-mono transition-colors cursor-pointer"
                           title="Clear custom search"
                         >
                           Reset
@@ -1555,27 +1555,27 @@ ${aiInsight.limitationsAndUncertainty}
 
                 {/* News Retrieval States */}
                 {loadingNews ? (
-                  <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#B5BDCC] font-mono text-xs">
-                    <RotateCw className="w-8 h-8 text-[#D28B71] animate-spin" />
+                  <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#A3A9B8] font-mono text-xs">
+                    <RotateCw className="w-8 h-8 text-[#A3A9B8] animate-spin" />
                     <div className="text-center space-y-1">
                       <div className="text-[#F0EBDD] font-semibold">
                         Querying Google Search Grounding via Gemini 4 Hydrogen...
                       </div>
-                      <div className="text-[#838FA3] text-[11px]">
+                      <div className="text-[#7A8296] text-[11px]">
                         Scanning NASA Earth Observatory, AGU journals, PACE & TEMPO satellite advisories
                       </div>
                     </div>
                   </div>
                 ) : newsError ? (
-                  <div className="p-4 bg-[#F16C72]/15 border border-[#F16C72]/50 rounded-lg text-xs font-mono text-[#F16C72] space-y-2">
-                    <div className="flex items-center gap-2 font-bold">
-                      <AlertTriangle className="w-4 h-4 text-[#F16C72]" />
+                  <div className="p-4 bg-[#E5484D]/15 border border-[#E5484D]/50 rounded-lg text-xs font-mono text-[#E5484D] space-y-2">
+                    <div className="flex items-center gap-2 font-medium">
+                      <AlertTriangle className="w-4 h-4 text-[#E5484D]" />
                       Failed to Retrieve Live News
                     </div>
                     <p>{newsError}</p>
                     <button
                       onClick={() => fetchAtmosphericNews(newsTopic, newsSearchQuery)}
-                      className="px-3 py-1.5 bg-[#F16C72] text-[#171B2B] rounded font-bold cursor-pointer transition-colors"
+                      className="px-3 py-1.5 bg-[#E5484D] text-[#0B0D14] rounded font-medium cursor-pointer transition-colors"
                     >
                       Retry Google Search Grounding
                     </button>
@@ -1584,10 +1584,10 @@ ${aiInsight.limitationsAndUncertainty}
                   <div className="space-y-4 max-h-[550px] overflow-y-auto pr-1 scrollbar-thin text-xs font-mono">
                     
                     {/* Breaking Real-Time Update Callout */}
-                    <div className="p-3.5 bg-[#232A3D] rounded-lg border border-[#D28B71]/50 shadow-md">
-                      <div className="flex items-center gap-2 text-[11px] font-bold text-[#D28B71] uppercase tracking-wider mb-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#35C98B] animate-ping"></span>
-                        <Newspaper className="w-3.5 h-3.5 text-[#D28B71]" />
+                    <div className="p-3.5 bg-[#11141C] rounded-lg border border-[#252A35]">
+                      <div className="flex items-center gap-2 text-[11px] font-medium text-[#A3A9B8] mb-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#4CC38A]"></span>
+                        <Newspaper className="w-3.5 h-3.5 text-[#A3A9B8]" />
                         <span>Breaking Atmospheric Intelligence Briefing</span>
                       </div>
                       <p className="text-[#F0EBDD] font-sans text-sm leading-relaxed">
@@ -1597,15 +1597,15 @@ ${aiInsight.limitationsAndUncertainty}
 
                     {/* Key Themes Synthesized */}
                     {atmosphericNews.keyThemes && atmosphericNews.keyThemes.length > 0 && (
-                      <div className="p-3 bg-[#232A3D] rounded-lg border border-[#48516A] space-y-1.5">
-                        <div className="text-[10px] font-bold text-[#A6B7D4] uppercase tracking-wider flex items-center gap-1.5">
+                      <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35] space-y-1.5">
+                        <div className="text-[11px] font-medium text-[#A6B7D4] flex items-center gap-1.5">
                           <TrendingUp className="w-3 h-3 text-[#A6B7D4]" />
                           <span>Key Thematic Trends & Observations:</span>
                         </div>
                         <ul className="space-y-1">
                           {atmosphericNews.keyThemes.map((theme, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-[#B5BDCC] font-sans text-xs">
-                              <span className="text-[#A6B7D4] font-mono font-bold">›</span>
+                            <li key={idx} className="flex items-start gap-2 text-[#A3A9B8] font-sans text-xs">
+                              <span className="text-[#A6B7D4] font-mono font-medium">›</span>
                               <span>{theme}</span>
                             </li>
                           ))}
@@ -1615,12 +1615,12 @@ ${aiInsight.limitationsAndUncertainty}
 
                     {/* Recent Articles & NASA Publications Grid */}
                     <div className="space-y-3">
-                      <div className="text-[11px] font-bold text-[#F0EBDD] uppercase tracking-wider flex items-center justify-between">
+                      <div className="text-[11px] font-medium text-[#F0EBDD] flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
-                          <BookOpen className="w-3.5 h-3.5 text-[#D28B71]" />
+                          <BookOpen className="w-3.5 h-3.5 text-[#A3A9B8]" />
                           Verified Articles & Scientific Publications ({atmosphericNews.articles.length})
                         </span>
-                        <span className="text-[10px] text-[#838FA3] font-normal">
+                        <span className="text-[11px] text-[#7A8296] font-normal">
                           Live Grounded
                         </span>
                       </div>
@@ -1629,35 +1629,35 @@ ${aiInsight.limitationsAndUncertainty}
                         {atmosphericNews.articles.map((art, idx) => (
                           <div
                             key={idx}
-                            className="p-3.5 bg-[#232A3D] border border-[#48516A] hover:border-[#D28B71]/50 rounded-lg transition-all space-y-2 group"
+                            className="p-3.5 bg-[#11141C] border border-[#252A35] hover:border-[#252A35] rounded-lg transition space-y-2 group"
                           >
                             {/* Meta Header */}
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                               <div className="flex items-center gap-2">
-                                <span className="px-2 py-0.5 rounded bg-[#1D2436] text-[#D28B71] border border-[#D28B71]/40 font-semibold">
+                                <span className="px-2 py-0.5 rounded bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-semibold">
                                   {art.category || 'NASA Research'}
                                 </span>
-                                <span className="text-[#B5BDCC] font-semibold flex items-center gap-1">
+                                <span className="text-[#A3A9B8] font-semibold flex items-center gap-1">
                                   <Globe className="w-2.5 h-2.5 text-[#A6B7D4]" />
                                   {art.source}
                                 </span>
                               </div>
-                              <span className="text-[#838FA3] font-mono">{art.date}</span>
+                              <span className="text-[#7A8296] font-mono">{art.date}</span>
                             </div>
 
                             {/* Headline */}
-                            <h4 className="text-sm font-bold text-[#F0EBDD] group-hover:text-[#D28B71] transition-colors leading-snug">
+                            <h4 className="text-sm font-medium text-[#F0EBDD] group-hover:text-[#A3A9B8] transition-colors leading-snug">
                               {art.title}
                             </h4>
 
                             {/* Scientific Breakdown */}
-                            <p className="text-[#B5BDCC] text-xs font-sans leading-relaxed">
+                            <p className="text-[#A3A9B8] text-xs font-sans leading-relaxed">
                               {art.summary}
                             </p>
 
                             {/* Scientific Relevance Callout */}
                             {art.relevance && (
-                              <div className="p-2 rounded bg-[#1D2436] border border-[#48516A] text-[11px] text-[#B5BDCC] font-mono">
+                              <div className="p-2 rounded bg-[#0E1118] border border-[#252A35] text-[11px] text-[#A3A9B8] font-mono">
                                 <strong className="text-[#A6B7D4]">Impact & Relevance:</strong> {art.relevance}
                               </div>
                             )}
@@ -1668,9 +1668,9 @@ ${aiInsight.limitationsAndUncertainty}
 
                     {/* Google Search Grounding Sources */}
                     {atmosphericNews.sources && atmosphericNews.sources.length > 0 && (
-                      <div className="p-3 bg-[#232A3D] rounded-lg border border-[#48516A] space-y-2">
-                        <div className="text-[10px] font-bold text-[#F0EBDD] uppercase tracking-wider flex items-center gap-1.5">
-                          <ExternalLink className="w-3.5 h-3.5 text-[#35C98B]" />
+                      <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35] space-y-2">
+                        <div className="text-[11px] font-medium text-[#F0EBDD] flex items-center gap-1.5">
+                          <ExternalLink className="w-3.5 h-3.5 text-[#4CC38A]" />
                           <span>Google Search Grounding Web Sources ({atmosphericNews.sources.length}):</span>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -1680,7 +1680,7 @@ ${aiInsight.limitationsAndUncertainty}
                               href={src.uri}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2.5 py-1.5 rounded bg-[#1D2436] hover:bg-[#353D55] border border-[#48516A] hover:border-[#A6B7D4] text-[#A6B7D4] text-[10px] font-mono flex items-center gap-1.5 transition-all group"
+                              className="px-2.5 py-1.5 rounded bg-[#0E1118] hover:bg-[#151922] border border-[#252A35] hover:border-[#A6B7D4] text-[#A6B7D4] text-[11px] font-mono flex items-center gap-1.5 transition group"
                             >
                               <Search className="w-2.5 h-2.5 text-[#A6B7D4]" />
                               <span className="max-w-[240px] truncate">{src.title}</span>
@@ -1693,10 +1693,10 @@ ${aiInsight.limitationsAndUncertainty}
 
                     {/* Web Search Queries Executed */}
                     {atmosphericNews.searchQueries && atmosphericNews.searchQueries.length > 0 && (
-                      <div className="text-[9px] text-[#838FA3] flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="uppercase tracking-wider">Search Queries Executed:</span>
+                      <div className="text-[11px] text-[#7A8296] flex flex-wrap items-center gap-1.5 pt-1">
+                        <span className="">Search Queries Executed:</span>
                         {atmosphericNews.searchQueries.map((q, qIdx) => (
-                          <span key={qIdx} className="bg-[#1D2436] px-2 py-0.5 rounded border border-[#2D354A] text-[#B5BDCC]">
+                          <span key={qIdx} className="bg-[#0E1118] px-2 py-0.5 rounded border border-[#1B1F28] text-[#A3A9B8]">
                             "{q}"
                           </span>
                         ))}
@@ -1704,10 +1704,10 @@ ${aiInsight.limitationsAndUncertainty}
                     )}
                   </div>
                 ) : (
-                  <div className="py-24 flex flex-col items-center justify-center text-center p-6 text-[#838FA3] font-mono text-xs space-y-3">
-                    <Newspaper className="w-12 h-12 text-[#48516A]" />
+                  <div className="py-24 flex flex-col items-center justify-center text-center p-6 text-[#7A8296] font-mono text-xs space-y-3">
+                    <Newspaper className="w-12 h-12 text-[#252A35]" />
                     <div className="max-w-md">
-                      Click <strong className="text-[#D28B71]">Search Live Web</strong> or select a topic to retrieve real-time atmospheric news and recent NASA publications grounded via Google Search.
+                      Click <strong className="text-[#A3A9B8]">Search Live Web</strong> or select a topic to retrieve real-time atmospheric news and recent NASA publications grounded via Google Search.
                     </div>
                   </div>
                 )}
@@ -1716,7 +1716,7 @@ ${aiInsight.limitationsAndUncertainty}
           </div>
 
           {/* Model Provenance Footer */}
-          <div className="pt-3 border-t border-[#48516A] flex flex-wrap items-center justify-between text-[10px] font-mono text-[#838FA3] gap-2">
+          <div className="pt-3 border-t border-[#252A35] flex flex-wrap items-center justify-between text-[11px] font-mono text-[#7A8296] gap-2">
             <span>
               {rightPanelTab === 'dossier' 
                 ? 'Grounding: NASA POWER MERRA-2 API' 

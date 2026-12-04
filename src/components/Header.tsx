@@ -10,8 +10,9 @@ import {
   MapPin, 
   Menu,
   X,
-  Sparkles
+  BrainCircuit
 } from 'lucide-react';
+import Brand from './BrandMark';
 import { PRESET_LOCATIONS } from '../lib/nasaPowerService';
 
 interface HeaderProps {
@@ -61,75 +62,53 @@ export default function Header({
     : '21.1458°N, 79.0882°E';
 
   return (
-    <header className="h-14 w-full max-w-full min-w-0 bg-[#171B2B] text-[#F0EBDD] flex items-center justify-between px-3 sm:px-6 border-b border-[#48516A] shrink-0 relative z-40 select-none font-sans gap-2 overflow-hidden">
-      
-      {/* 1. Left: Mobile Hamburger Toggle & Brand */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
-        <button 
+    <header className="h-14 w-full max-w-full min-w-0 bg-[#0B0D14] text-[#F0EBDD] flex items-center justify-between gap-3 px-4 sm:px-6 border-b border-[#1B1F28] shrink-0 relative z-40 select-none">
+
+      {/* Menu and brand on small screens; the sidebar carries the brand on desktop */}
+      <div className="flex items-center gap-2 shrink-0 lg:hidden">
+        <button
           type="button"
           onClick={onToggleMobileSidebar}
           aria-expanded={isMobileSidebarOpen}
           aria-controls="mobile-navigation-sidebar"
-          aria-label={isMobileSidebarOpen ? "Close navigation sidebar" : "Open navigation sidebar"}
-          className="lg:hidden p-2 text-[#F0EBDD] bg-[#232A3D] hover:bg-[#353D55] border border-[#48516A] hover:border-[#A6B7D4] rounded-lg transition-colors cursor-pointer shrink-0 flex items-center justify-center"
+          aria-label={isMobileSidebarOpen ? "Close navigation" : "Open navigation"}
+          className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C] transition-colors cursor-pointer"
         >
-          {isMobileSidebarOpen ? (
-            <X className="w-4 h-4 text-[#A6B7D4]" />
-          ) : (
-            <Menu className="w-4 h-4 text-[#F0EBDD]" />
-          )}
+          {isMobileSidebarOpen ? <X className="w-4 h-4" strokeWidth={1.5} /> : <Menu className="w-4 h-4" strokeWidth={1.5} />}
         </button>
-
-        <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-          <img 
-            src="/assets/aistudio/image_eed5d808.png" 
-            alt="EARTH TRACE Logo" 
-            className="h-7 sm:h-8 md:h-8.5 w-auto object-contain shrink-0" 
-          />
-          <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-2 leading-tight">
-              <span style={{ fontSize: '13px', textAlign: 'left', lineHeight: '16px' }} className="font-extrabold tracking-wide text-[#F0EBDD] font-space whitespace-nowrap">EARTH TRACE</span>
-            </div>
-          </div>
+        <Link to="/" aria-label="EarthTrace home" className="rounded-md">
+          <Brand className="hidden sm:inline-flex" />
+          <Brand compact className="sm:hidden" />
         </Link>
       </div>
 
-      {/* 2. Center: Global Search Bar */}
-      <div className="flex items-center gap-2 flex-1 max-w-sm mx-1 sm:mx-4 min-w-0">
-        <form onSubmit={handleSearchSubmit} className="relative w-full min-w-0">
-          <Search className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#838FA3]" />
-          <input
-            type="search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search stations, coordinates..."
-            className="w-full min-w-0 bg-[#232A3D] border border-[#48516A] rounded-lg py-1.5 pl-8 sm:pl-9 pr-2.5 text-xs focus:outline-none focus:border-[#A6B7D4] text-[#F0EBDD] placeholder-[#838FA3] font-sans transition-colors"
-          />
-        </form>
-      </div>
+      {/* Search */}
+      <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-sm min-w-0">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8296]" strokeWidth={1.5} />
+        <input
+          type="search"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Search places"
+          aria-label="Search places or regions"
+          className="w-full min-w-0 h-9 bg-[#11141C] border border-[#1B1F28] rounded-lg pl-9 pr-3 text-sm text-[#F0EBDD] placeholder-[#7A8296] focus:outline-none focus:border-[#343A47] transition-colors"
+        />
+      </form>
 
-      {/* 3. Right: Location Tag, Telemetry Status & Assistant Shortcut */}
-      <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
-        
-        {/* Selected Geographical Location */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1 bg-[#232A3D] border border-[#48516A] rounded-lg text-[#B5BDCC]">
-          <MapPin className="w-3.5 h-3.5 text-[#A6B7D4] shrink-0" />
-          <div className="flex items-center gap-1.5 leading-tight">
-            <span className="text-xs font-semibold text-[#F0EBDD] truncate">{activeLocName}</span>
-            <span className="text-[#838FA3]">·</span>
-            <span className="text-[11px] font-mono text-[#B5BDCC]">{activeLocCoords}</span>
-          </div>
+      {/* Location, source clock, assistant */}
+      <div className="flex items-center gap-4 shrink-0">
+        <div className="hidden xl:flex items-center gap-2 text-sm">
+          <MapPin className="w-4 h-4 text-[#7A8296]" strokeWidth={1.5} />
+          <span className="text-[#F0EBDD]">{activeLocName}</span>
+          <span className="font-mono text-xs text-[#7A8296]">{activeLocCoords}</span>
         </div>
 
-        {/* NASA Telemetry Status */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#232A3D] border border-[#48516A] rounded-lg text-[11px]">
-          <span className="w-2 h-2 rounded-full bg-[#35C98B]"></span>
-          <span className="text-[#F0EBDD] font-medium">NASA POWER</span>
-          <span className="text-[#838FA3]">·</span>
-          <span className="text-[#B5BDCC] font-mono">{currentTime}</span>
+        <div className="hidden md:flex items-center gap-2 text-xs" title="NASA POWER connection and current UTC time">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]" aria-hidden="true" />
+          <span className="text-[#A3A9B8]">NASA POWER</span>
+          <span className="font-mono text-[#7A8296]">{currentTime}</span>
         </div>
 
-        {/* AI Intelligence Shortcut */}
         <button
           onClick={() => {
             if (onToggleAi) {
@@ -138,11 +117,11 @@ export default function Header({
               navigate('/ai-insights');
             }
           }}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#232A3D] hover:bg-[#353D55] border border-[#48516A] hover:border-[#A6B7D4] text-[#F0EBDD] rounded-lg text-xs font-medium transition-colors cursor-pointer"
-          title="Open AI Earth Intelligence Co-Pilot"
+          className="h-9 inline-flex items-center gap-2 px-3 bg-[#11141C] hover:bg-[#1A1E28] border border-[#252A35] text-[#F0EBDD] rounded-lg text-sm transition-colors cursor-pointer"
+          title="Open AI analysis"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#A6B7D4]" />
-          <span className="hidden sm:inline">AI Analysis</span>
+          <BrainCircuit className="w-4 h-4 text-[#A3A9B8]" strokeWidth={1.5} />
+          <span className="hidden sm:inline">AI analysis</span>
         </button>
       </div>
 

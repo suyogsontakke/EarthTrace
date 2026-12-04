@@ -105,56 +105,56 @@ export const HAZARDS_META: Record<HazardType, { label: string; icon: string; col
     label: 'Floods',
     icon: '💧',
     color: 'text-[#A6B7D4]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#A6B7D4]/40'
   },
   cyclone: {
     label: 'Tropical Cyclones',
     icon: '🌀',
     color: 'text-[#A6B7D4]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#A6B7D4]/40'
   },
   earthquake: {
     label: 'Earthquakes',
     icon: '⚡',
     color: 'text-[#F0B44D]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#F0B44D]/40'
   },
   drought: {
     label: 'Droughts',
     icon: '☀️',
     color: 'text-[#F0B44D]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#F0B44D]/40'
   },
   wildfire: {
     label: 'Wildfires',
     icon: '🔥',
-    color: 'text-[#F16C72]',
-    bgColor: 'bg-[#232A3D]',
-    borderColor: 'border-[#F16C72]/40'
+    color: 'text-[#E5484D]',
+    bgColor: 'bg-[#11141C]',
+    borderColor: 'border-[#E5484D]/40'
   },
   heatwave: {
     label: 'Extreme Heat',
     icon: '🌡️',
-    color: 'text-[#D28B71]',
-    bgColor: 'bg-[#232A3D]',
-    borderColor: 'border-[#D28B71]/40'
+    color: 'text-[#A3A9B8]',
+    bgColor: 'bg-[#11141C]',
+    borderColor: 'border-[#252A35]'
   },
   volcano: {
     label: 'Volcanoes',
     icon: '🌋',
-    color: 'text-[#D28B71]',
-    bgColor: 'bg-[#232A3D]',
-    borderColor: 'border-[#D28B71]/40'
+    color: 'text-[#A3A9B8]',
+    bgColor: 'bg-[#11141C]',
+    borderColor: 'border-[#252A35]'
   },
   tsunami: {
     label: 'Tsunamis',
     icon: '🌊',
     color: 'text-[#8296B5]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#8296B5]/40'
   }
 };

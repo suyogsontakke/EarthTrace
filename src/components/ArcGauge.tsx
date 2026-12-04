@@ -76,7 +76,7 @@ export default function ArcGauge({
         <path
           d={bgPath}
           fill="none"
-          stroke="#2D354A"
+          stroke="#1B1F28"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
         />
@@ -89,7 +89,7 @@ export default function ArcGauge({
             stroke={activeColor}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
-            className="transition-all duration-500 ease-out"
+            className="transition duration-500 ease-out"
           />
         )}
 
@@ -98,29 +98,29 @@ export default function ArcGauge({
           cx={polarToCartesian(center, center, radius, startAngle).x}
           cy={polarToCartesian(center, center, radius, startAngle).y}
           r={1.8}
-          fill="#838FA3"
+          fill="#7A8296"
         />
         <circle
           cx={polarToCartesian(center, center, radius, endAngle).x}
           cy={polarToCartesian(center, center, radius, endAngle).y}
           r={1.8}
-          fill="#838FA3"
+          fill="#7A8296"
         />
       </svg>
 
       {/* Center Numeric Value */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-0.5">
         <div className="flex items-baseline">
-          <span className="text-lg font-bold font-mono tracking-tight text-[#F0EBDD] tabular-nums">
+          <span className="text-lg font-medium font-mono tracking-tight text-[#F0EBDD] tabular-nums">
             {typeof value === 'number' && Number.isFinite(value) ? (value % 1 === 0 ? value : value.toFixed(1)) : '--'}
           </span>
-          {unit && <span className="text-[9px] font-mono text-[#B5BDCC] ml-0.5">{unit}</span>}
+          {unit && <span className="text-[11px] font-mono text-[#A3A9B8] ml-0.5">{unit}</span>}
         </div>
-        <span className="text-[9px] font-mono uppercase tracking-wider text-[#B5BDCC]">
+        <span className="text-[11px] font-mono text-[#A3A9B8]">
           {label}
         </span>
         {sublabel && (
-          <span className="text-[8px] text-[#838FA3] truncate max-w-[85px] text-center">
+          <span className="text-[8px] text-[#7A8296] truncate max-w-[85px] text-center">
             {sublabel}
           </span>
         )}

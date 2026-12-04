@@ -2,45 +2,48 @@
 
 @layer base {
   :root {
-    --font-space: 'Space Grotesk', sans-serif;
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+    --font-space: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, monospace;
 
-    /* Scientific Editorial Central Token System */
-    --bg-main: #171B2B;
-    --bg-secondary: #232A3D;
-    --bg-panel: #353D55;
-    --bg-elevated: #2B3349;
-    --bg-inset: #1D2436;
+    /* Motion: one curve */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Ground-station night shift: ink neutrals, cream text, one steel-blue accent */
+    --bg-main: #0B0D14;
+    --bg-secondary: #11141C;
+    --bg-panel: #151922;
+    --bg-elevated: #1A1E28;
+    --bg-inset: #0E1118;
 
     --accent-primary: #A6B7D4;
-    --accent-secondary: #D28B71;
+    --accent-secondary: #A3A9B8;
     --accent-muted: #8296B5;
 
     --text-primary: #F0EBDD;
-    --text-secondary: #B5BDCC;
-    --text-muted: #838FA3;
+    --text-secondary: #A3A9B8;
+    --text-muted: #7A8296;
 
-    --border-standard: #48516A;
-    --border-subtle: #2D354A;
-    --border-strong: #64718A;
+    --border-standard: #252A35;
+    --border-subtle: #1B1F28;
+    --border-strong: #343A47;
 
-    --color-success: #35C98B;
+    --color-success: #4CC38A;
     --color-warning: #F0B44D;
-    --color-critical: #F16C72;
+    --color-critical: #E5484D;
     --color-info: #A6B7D4;
 
     /* Interactive & Surface Semantic Tokens */
-    --state-hover-bg: #2B3349;
+    --state-hover-bg: #1A1E28;
     --state-hover-accent: #B8C6DF;
     --state-focus-ring: #A6B7D4;
-    --state-disabled-bg: #1D2436;
-    --state-disabled-text: #838FA3;
-    --bg-input: #1D2436;
-    --bg-chart: #232A3D;
-    --bg-map-control: #232A3D;
-    --bg-tooltip: #232A3D;
-    --bg-popover: #2B3349;
+    --state-disabled-bg: #0E1118;
+    --state-disabled-text: #7A8296;
+    --bg-input: #0E1118;
+    --bg-chart: #11141C;
+    --bg-map-control: #11141C;
+    --bg-tooltip: #11141C;
+    --bg-popover: #1A1E28;
   }
 
   body {
@@ -54,7 +57,19 @@
 
   h1, h2, h3, .font-space {
     font-family: var(--font-space);
-    letter-spacing: -0.015em;
+  }
+
+  .tabular-nums, .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  *, ::before, ::after {
+    transition-timing-function: var(--ease-out);
   }
 
   code, pre, .font-mono {
@@ -75,7 +90,7 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: var(--border-strong);
 }
 
 /* Central Panel & Surface Utilities */
