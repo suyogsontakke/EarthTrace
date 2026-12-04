@@ -201,15 +201,11 @@ export default function LocationComparison() {
         variants={cardEntranceVariants}
         initial="hidden"
         animate="visible"
-        className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4"
+        className="flex flex-wrap items-end justify-between gap-4"
       >
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-medium text-[#F0EBDD]">Two-station comparison</span>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#151922] text-[#A6B7D4] border border-[#252A35] font-medium">
-              NASA MERRA-2 ASSIMILATION
-            </span>
-          </div>
+        <div>
+          <h1 className="text-2xl md:text-[28px] leading-tight font-medium text-[#F0EBDD]">Two-station comparison</h1>
+          <p className="text-sm text-[#A3A9B8] mt-1">Two places, one variable, NASA MERRA-2 monthly series</p>
         </div>
 
         {/* View Mode Switcher */}
@@ -218,7 +214,7 @@ export default function LocationComparison() {
             onClick={() => setViewMode('combined')}
             className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
               viewMode === 'combined'
-                ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                 : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#1A1E28]'
             }`}
           >
@@ -229,7 +225,7 @@ export default function LocationComparison() {
             onClick={() => setViewMode('split')}
             className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
               viewMode === 'split'
-                ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                 : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#1A1E28]'
             }`}
           >

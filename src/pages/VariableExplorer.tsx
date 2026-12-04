@@ -463,40 +463,16 @@ export default function VariableExplorer() {
           variants={cardEntranceVariants}
           initial="hidden"
           animate="visible"
-          className="bg-[#11141C] border border-[#252A35] rounded-xl p-4 relative overflow-hidden"
+          className="relative"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-            {/* Left: Window Dots & Header */}
-            <div className="flex items-center gap-3">
-              {/* Mac Traffic Lights */}
-
-
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-mono text-[#A6B7D4] font-medium flex items-center gap-1.5">
-                    <Radio className="w-3 h-3 text-[#A6B7D4]" />
-                    NASA Earth Observing System (EOS)
-                  </span>
-                  <span className="px-1.5 py-0.5 bg-[#0E1118] text-[#A6B7D4] text-[11px] font-mono rounded border border-[#252A35] font-medium">
-                    ACTIVE LAYERS: {activeCount} / {layers.length}
-                  </span>
-                  {/* Live Stream Ticker Indicator */}
-                  <span className={`px-2 py-0.5 text-[11px] font-mono rounded border flex items-center gap-1 font-medium ${
-                    isStreaming 
-                      ? 'bg-[#4CC38A]/10 border-transparent text-[#4CC38A]' 
-                      : 'bg-[#0E1118] border-[#252A35] text-[#7A8296]'
-                  }`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${isStreaming ? 'bg-[#4CC38A] animate-pulse' : 'bg-[#7A8296]'}`}></span>
-                    <span>{isStreaming ? `LIVE STREAM (2.5s · #${streamTick})` : 'Stream paused'}</span>
-                  </span>
-                </div>
-                <h1 className="text-lg sm:text-xl font-medium text-[#F0EBDD] tracking-tight flex items-center gap-2 mt-0.5">
-                  <span>Environmental & atmospheric layers deck</span>
-                  <span className="text-xs font-mono font-normal text-[#A3A9B8] hidden sm:inline">
-                    · Real-Time Threshold Detection Engine
-                  </span>
-                </h1>
-              </div>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+              <span className="text-[#A3A9B8]">NASA Earth Observing System</span>
+              <span className="font-mono text-[#7A8296]">{activeCount} of {layers.length} layers on</span>
+              <span className={`inline-flex items-center gap-1.5 font-mono ${isStreaming ? 'text-[#A3A9B8]' : 'text-[#7A8296]'}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${isStreaming ? 'bg-[#4CC38A] animate-pulse' : 'border border-[#7A8296]'}`}></span>
+                {isStreaming ? `Live, every 2.5 s · #${streamTick}` : 'Stream paused'}
+              </span>
             </div>
 
             {/* Right: Notification Center Trigger & Quick Actions */}
@@ -512,7 +488,7 @@ export default function VariableExplorer() {
                       : 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent ring-1 ring-[#F0B44D]/30'
                     : 'bg-[#0E1118] text-[#A6B7D4] border-[#252A35] hover:bg-[#151922]'
                 }`}
-                title="Open Atmospheric Breach Notification Center"
+                title="Open alert center"
               >
                 <div className="relative">
                   <Bell className={`w-4 h-4 ${unreadBreachesCount > 0 ? 'text-[#E5484D] ' : 'text-[#A6B7D4]'}`} />
@@ -522,8 +498,8 @@ export default function VariableExplorer() {
                 </div>
                 <span>
                   {unreadBreachesCount > 0 
-                    ? `${unreadBreachesCount} Threshold ${unreadBreachesCount === 1 ? 'Alert' : 'Alerts'}` 
-                    : 'Alerts & Rules'}
+                    ? `${unreadBreachesCount} threshold ${unreadBreachesCount === 1 ? 'alert' : 'alerts'}` 
+                    : 'Alerts and rules'}
                 </span>
                 {unreadBreachesCount > 0 && (
                   <span className="px-1.5 py-0.5 bg-[#E5484D] text-[#0B0D14] rounded text-[11px] font-medium">
@@ -613,7 +589,7 @@ export default function VariableExplorer() {
                   onClick={() => setCategoryFilter(cat.id)}
                   className={`px-3 py-1 text-xs font-mono rounded-lg transition cursor-pointer whitespace-nowrap ${
                     categoryFilter === cat.id
-                      ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                      ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                       : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#151922] border border-[#252A35]'
                   }`}
                 >
@@ -872,7 +848,7 @@ export default function VariableExplorer() {
                   
                   {/* Left: Current Live Telemetry */}
                   <div className="sm:col-span-5 space-y-1">
-                    <span className="text-[11px] font-mono text-[#7A8296]">Current In-Situ Stream:</span>
+                    <span className="text-[11px] font-mono text-[#7A8296]">Current in-situ reading</span>
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-medium font-mono text-[#A6B7D4] tracking-tight">
                         {currentMetricValue}

@@ -179,49 +179,37 @@ export default function GlobalDisasterWatch() {
   };
 
   return (
-    <PageContainer title="Global Disaster Watch" subtitle="GDACS alerts, INFORM risk ratings, EM-DAT history and NASA FIRMS fires in one view">
+    <PageContainer
+      title="Global Disaster Watch"
+      subtitle="GDACS alerts, INFORM risk ratings, EM-DAT history and NASA FIRMS fires in one view"
+      actions={
+        <>
+          <button
+            onClick={() => setShowCompareModal(true)}
+            className="h-9 px-3 rounded-lg bg-[#11141C] hover:bg-[#1A1E28] text-[#F0EBDD] border border-[#252A35] transition-colors inline-flex items-center gap-2 text-sm cursor-pointer"
+          >
+            <GitCompare className="w-4 h-4 text-[#7A8296]" strokeWidth={1.5} />
+            Compare countries
+          </button>
+          <button
+            onClick={() => setShowSourcesModal(true)}
+            className="h-9 px-3 rounded-lg text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C] transition-colors inline-flex items-center gap-2 text-sm cursor-pointer"
+          >
+            <Database className="w-4 h-4 text-[#7A8296]" strokeWidth={1.5} />
+            Data sources
+          </button>
+        </>
+      }
+    >
       <div className="space-y-6 max-w-[1700px] mx-auto pb-16 font-sans text-[#F0EBDD]">
         
-        {/* TOP CONTROL BAR & SYSTEM TITLE */}
-        <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
-            <div>
-              <h1 className="text-base font-medium text-[#F0EBDD]">
-                Global Disaster Watch
-              </h1>
-              <p className="text-[11px] text-[#A3A9B8] font-mono">
-                Multi-Agency Hazard Surveillance · INFORM · GDACS · EM-DAT · NASA FIRMS
-              </p>
-            </div>
-          </div>
-
-          {/* Action Buttons: Compare & Data Sources */}
-          <div className="flex items-center gap-2 text-xs">
-            <button
-              onClick={() => setShowCompareModal(true)}
-              className="px-3 py-1.5 rounded-lg bg-[#11141C] hover:bg-[#1A1E28] text-[#F0EBDD] border border-[#252A35] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
-            >
-              <GitCompare className="w-3.5 h-3.5 text-[#A6B7D4]" />
-              <span>Compare countries</span>
-            </button>
-            <button
-              onClick={() => setShowSourcesModal(true)}
-              className="px-3 py-1.5 rounded-lg bg-[#11141C] hover:bg-[#1A1E28] text-[#A6B7D4] border border-[#252A35] transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
-            >
-              <Database className="w-3.5 h-3.5 text-[#A6B7D4]" />
-              <span>Data sources</span>
-            </button>
-          </div>
-        </div>
-
         {/* ACTIVE DISASTER TICKER & SCIENTIFIC GUARDRAIL NOTICE */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
           
           {/* Active Alert Ticker */}
           <div className="lg:col-span-8 bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex items-center gap-3 overflow-hidden shadow-sm">
-            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0E1118] text-[#E5484D] text-[11px] font-mono font-medium border border-[#E5484D]/40 shrink-0">
-              <Flame className="w-3 h-3 text-[#E5484D]" />
+            <div className="flex items-center gap-1.5 text-xs text-[#E5484D] shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E5484D]" aria-hidden="true" />
               <span>Live alerts</span>
             </div>
             <div className="flex-1 overflow-x-auto whitespace-nowrap text-xs font-mono text-[#F0EBDD] flex items-center gap-6 scrollbar-none py-0.5">
@@ -260,7 +248,7 @@ export default function GlobalDisasterWatch() {
               onClick={() => setActiveHazardFilter('all')}
               className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeHazardFilter === 'all'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'bg-[#11141C] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35]'
               }`}
             >
@@ -276,7 +264,7 @@ export default function GlobalDisasterWatch() {
                   onClick={() => setActiveHazardFilter(key)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                     isActive 
-                      ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium' 
+                      ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' 
                       : 'bg-[#11141C] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35]'
                   }`}
                 >
@@ -418,7 +406,7 @@ export default function GlobalDisasterWatch() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]"></span>
-                  <span>Active Disaster Warning (GDACS / FIRMS)</span>
+                  <span>Active warning (GDACS / FIRMS)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#A6B7D4]"></span>
@@ -744,11 +732,11 @@ export default function GlobalDisasterWatch() {
                     </div>
 
                     <div className="space-y-1.5 pt-2 border-t border-[#252A35] text-xs">
-                      <div className="text-[#A3A9B8]">Deadliest Historical Disaster:</div>
+                      <div className="text-[#A3A9B8]">Deadliest recorded event</div>
                       <div className="font-medium text-[#F0EBDD] pl-2 border-l-2 border-[#E5484D]">
                         {selectedCountry.emDatStats.deadliestEvent}
                       </div>
-                      <div className="text-[#A3A9B8] pt-1">Dominant Disaster Type:</div>
+                      <div className="text-[#A3A9B8] pt-1">Most common hazard</div>
                       <div className="font-medium text-[#A6B7D4] pl-2 border-l-2 border-[#A6B7D4]">
                         {selectedCountry.emDatStats.mostFrequentHazard}
                       </div>
@@ -804,7 +792,7 @@ export default function GlobalDisasterWatch() {
                     <div className="p-3 bg-[#11141C] rounded-xl border border-[#252A35] space-y-1.5">
                       <div className="font-mono text-[11px] font-medium text-[#4CC38A] flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>What We Know (Verified Facts):</span>
+                        <span>What we know</span>
                       </div>
                       <ul className="list-disc list-inside space-y-1 text-[#F0EBDD] pl-1">
                         {selectedCountry.blindspot.whatWeKnow.map((item, idx) => (
@@ -816,7 +804,7 @@ export default function GlobalDisasterWatch() {
                     <div className="p-3 bg-[#11141C] rounded-xl border border-[#252A35] space-y-1.5">
                       <div className="font-mono text-[11px] font-medium text-[#F0B44D] flex items-center gap-1.5">
                         <AlertTriangle className="w-3.5 h-3.5" />
-                        <span>What We Don't Know (Data Gaps):</span>
+                        <span>What we don't know yet</span>
                       </div>
                       <ul className="list-disc list-inside space-y-1 text-[#F0EBDD] pl-1">
                         {selectedCountry.blindspot.whatWeDontKnow.map((item, idx) => (
@@ -828,7 +816,7 @@ export default function GlobalDisasterWatch() {
                     <div className="p-3 bg-[#11141C] rounded-xl border border-[#252A35] space-y-1.5">
                       <div className="font-mono text-[11px] font-medium text-[#A6B7D4] flex items-center gap-1.5">
                         <Eye className="w-3.5 h-3.5" />
-                        <span>What We Need (Observation Priorities):</span>
+                        <span>What we still need</span>
                       </div>
                       <ul className="list-disc list-inside space-y-1 text-[#F0EBDD] pl-1">
                         {selectedCountry.blindspot.whatWeNeed.map((item, idx) => (

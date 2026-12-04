@@ -42,28 +42,14 @@ export default function MethodologyAbout() {
       <div className="space-y-5 max-w-[1700px] mx-auto pb-16 font-sans">
         
         {/* Top Control Bar */}
-        <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono font-medium text-[#F0EBDD]">EarthTrace settings and methodology</span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#151922] text-[#A6B7D4] border border-[#252A35] font-medium">
-                NASA SPACE APPS 2026
-              </span>
-              <img 
-                src="/assets/aistudio/image_0bb54710.png" 
-                alt="NASA Space Apps Challenge" 
-                className="h-6 w-auto object-contain hidden md:block opacity-90" 
-              />
-            </div>
-          </div>
-
+        <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Sub-Tab Navigation */}
           <div className="flex items-center gap-1.5 bg-[#0E1118] p-1 rounded-lg border border-[#252A35]">
             <button
               onClick={() => setActiveTab('settings')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'settings'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#1A1E28]'
               }`}
             >
@@ -74,7 +60,7 @@ export default function MethodologyAbout() {
               onClick={() => setActiveTab('methodology')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'methodology'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#1A1E28]'
               }`}
             >
@@ -229,7 +215,7 @@ export default function MethodologyAbout() {
               </div>
               <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 text-xs text-[#F0EBDD] space-y-3 leading-relaxed">
                 <p>
-                  EARTH TRACE retrieves historical time-series data exclusively from the <strong>NASA Langley Research Center POWER (Prediction of Worldwide Energy Resources)</strong> project API and NASA GMAO MERRA-2 assimilation model:
+                  EarthTrace retrieves historical time-series data exclusively from the <strong>NASA Langley Research Center POWER (Prediction of Worldwide Energy Resources)</strong> project API and NASA GMAO MERRA-2 assimilation model:
                 </p>
                 <ul className="list-disc list-inside space-y-1.5 text-[#A3A9B8] pl-2 font-mono text-[11px]">
                   <li><strong className="text-[#F0EBDD]">Fine Particulate Matter (PM2.5):</strong> Surface aerosol mass concentration (≤ 2.5 µm aerodynamic diameter in µg/m³) derived from MERRA-2 GOCART aerosol reanalysis calibrated with ground-level optical monitors.</li>
@@ -245,7 +231,7 @@ export default function MethodologyAbout() {
             <section className="space-y-3">
               <div className="flex items-center gap-2 text-sm font-medium text-[#F0EBDD] font-mono">
                 <div className="w-6 h-6 rounded bg-[#11141C] border border-[#252A35] text-[#A6B7D4] flex items-center justify-center text-xs">02</div>
-                <h3>Planetary Boundary Layer (PBL) Physics & Nocturnal Inversions</h3>
+                <h3>Planetary boundary layer physics and night-time inversions</h3>
               </div>
               <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 text-xs text-[#F0EBDD] space-y-4 leading-relaxed">
                 <div>
@@ -315,7 +301,7 @@ export default function MethodologyAbout() {
                       className="h-10 sm:h-12 w-auto object-contain shrink-0" 
                     />
                     <div>
-                      <h4 className="font-medium text-[#F0EBDD] text-sm">EARTH TRACE · Team 404 Err</h4>
+                      <h4 className="font-medium text-[#F0EBDD] text-sm">EarthTrace · Team 404 Err</h4>
                       <p className="text-[11px] text-[#A3A9B8] font-mono">Global Challenge: "Be An Earth System Trend Detective" · Resilience Module: "The 72-Hour Blindspot"</p>
                     </div>
                   </div>

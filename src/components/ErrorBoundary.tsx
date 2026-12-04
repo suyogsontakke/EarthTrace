@@ -21,7 +21,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('EARTH TRACE uncaught component error:', error, errorInfo);
+    console.error('EarthTrace uncaught component error:', error, errorInfo);
   }
 
   private handleReset = () => {

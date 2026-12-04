@@ -303,7 +303,7 @@ export default function AIInsights() {
     {
       id: 'initial-system-greeting',
       role: 'assistant',
-      content: 'Welcome to EARTH TRACE Climate AI Intelligence. I am Dr. Elena Vance, Senior Atmospheric & Planetary Systems Scientist. Grounded in NASA MERRA-2 assimilation and empirical non-parametric statistical kernels, I can explain boundary layer dynamics, nocturnal radiation inversions, or empirical trends. How can I assist your investigation?',
+      content: 'Welcome to EarthTrace Climate AI Intelligence. I am Dr. Elena Vance, Senior Atmospheric & Planetary Systems Scientist. Grounded in NASA MERRA-2 assimilation and empirical non-parametric statistical kernels, I can explain boundary layer dynamics, nocturnal radiation inversions, or empirical trends. How can I assist your investigation?',
       timestamp: 'SYSTEM 08:00',
       model: 'gemini-4-hydrogen',
       persona: 'atmospheric-scientist',
@@ -523,7 +523,7 @@ export default function AIInsights() {
             date: '2025 / 2026',
             summary: `Updated MERRA-2 and GEOS-5.12.4 assimilation streams provide continuous monthly and daily time series for surface temperature, precipitation scavenging, solar irradiance, and wind vectors.`,
             category: 'NASA Research',
-            relevance: `Forms the primary empirical dataset powering EARTH TRACE's Mann-Kendall and Sen's slope calculations.`
+            relevance: `Forms the primary empirical dataset powering EarthTrace's Mann-Kendall and Sen's slope calculations.`
           }
         ],
         keyThemes: [
@@ -807,7 +807,7 @@ export default function AIInsights() {
 
   const handleCopyReport = () => {
     if (!aiInsight) return;
-    const textToCopy = `EARTH TRACE SCIENTIFIC AI INSIGHT REPORT
+    const textToCopy = `EarthTrace AI insight report
 Location: ${nasaData?.locationName} (${nasaData?.lat}°N, ${nasaData?.lon}°E)
 Variable: ${nasaData?.parameterMeta.name} (${nasaData?.parameterMeta.units})
 Period: ${startYear} - ${endYear}
@@ -842,14 +842,11 @@ ${aiInsight.limitationsAndUncertainty}
     <div className="space-y-4 sm:space-y-5 max-w-[1700px] mx-auto pb-12 font-sans">
       
       {/* Top Window Control Bar */}
-      <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="text-[11px] sm:text-xs font-mono font-medium text-[#F0EBDD]">EarthTrace climate AI</span>
-            <span className="px-2 py-0.5 rounded text-[11px] sm:text-[11px] font-mono bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-medium flex items-center gap-1">
-              <BrainCircuit className="w-3 h-3 text-[#A3A9B8] shrink-0" />
-              <span className="truncate">GEMINI 4 HYDROGEN & 3.1 FLASH-LITE</span>
-            </span>
+            <h1 className="text-2xl md:text-[28px] leading-tight font-medium text-[#F0EBDD]">AI Intelligence</h1>
+            <span className="font-mono text-xs text-[#7A8296]">Gemini 4 Hydrogen and 3.1 Flash-Lite</span>
           </div>
         </div>
 
@@ -863,12 +860,8 @@ ${aiInsight.limitationsAndUncertainty}
               <span className="text-[#252A35]">·</span>
             </>
           )}
-          <span className="flex items-center gap-1.5 text-[#4CC38A]">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Zero hallucination guard
-          </span>
-          <span className="text-[#252A35]">·</span>
-          <span className="flex items-center gap-1.5 text-[#A6B7D4]">
-            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> NASA Grounded
+          <span className="flex items-center gap-1.5 text-[#A3A9B8]">
+            <ShieldCheck className="w-4 h-4 shrink-0 text-[#7A8296]" strokeWidth={1.5} /> Answers grounded in NASA data
           </span>
         </div>
       </div>
@@ -1086,7 +1079,7 @@ ${aiInsight.limitationsAndUncertainty}
                 onClick={() => setChatGrounding('search')}
                 className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition cursor-pointer ${
                   chatGrounding === 'search'
-                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium'
+                    ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                     : 'text-[#7A8296] hover:text-[#A6B7D4]'
                 }`}
               >
@@ -1317,7 +1310,7 @@ ${aiInsight.limitationsAndUncertainty}
                   onClick={() => setRightPanelTab('dossier')}
                   className={`flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-mono font-medium flex items-center gap-1.5 transition cursor-pointer ${
                     rightPanelTab === 'dossier'
-                      ? 'bg-[#A6B7D4] text-[#0B0D14] shadow-sm'
+                      ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                       : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                   }`}
                 >
@@ -1386,7 +1379,7 @@ ${aiInsight.limitationsAndUncertainty}
                 {generatingAi ? (
                   <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#A3A9B8] font-mono text-xs">
                     <RotateCw className="w-8 h-8 text-[#A6B7D4] animate-spin" />
-                    <span>Running Gemini Multi-Modal Earth Science Reasoning...</span>
+                    <span>Gemini is reading the observations…</span>
                   </div>
                 ) : aiInsight ? (
                   <div className="space-y-4 text-xs font-mono max-h-[550px] overflow-y-auto pr-1 scrollbar-thin">
@@ -1593,7 +1586,7 @@ ${aiInsight.limitationsAndUncertainty}
                       <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35] space-y-1.5">
                         <div className="text-[11px] font-medium text-[#A6B7D4] flex items-center gap-1.5">
                           <TrendingUp className="w-3 h-3 text-[#A6B7D4]" />
-                          <span>Key Thematic Trends & Observations:</span>
+                          <span>Key trends and observations</span>
                         </div>
                         <ul className="space-y-1">
                           {atmosphericNews.keyThemes.map((theme, idx) => (
@@ -1687,7 +1680,7 @@ ${aiInsight.limitationsAndUncertainty}
                     {/* Web Search Queries Executed */}
                     {atmosphericNews.searchQueries && atmosphericNews.searchQueries.length > 0 && (
                       <div className="text-[11px] text-[#7A8296] flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="">Search Queries Executed:</span>
+                        <span className="">Search queries run</span>
                         {atmosphericNews.searchQueries.map((q, qIdx) => (
                           <span key={qIdx} className="bg-[#0E1118] px-2 py-0.5 rounded border border-[#1B1F28] text-[#A3A9B8]">
                             "{q}"

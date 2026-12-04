@@ -453,7 +453,7 @@ export default function AtmosphericColumn3D({
             onClick={() => setIsRaining(!isRaining)}
             className={`w-full py-2.5 px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition cursor-pointer border ${
               isRaining 
-                ? 'bg-[#A6B7D4] text-[#0B0D14] border-[#A6B7D4] font-medium shadow-sm' 
+                ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)] border-[#A6B7D4] font-medium shadow-sm' 
                 : 'bg-[#11141C] text-[#A3A9B8] border-[#252A35] hover:border-[#343A47] hover:text-[#F0EBDD]'
             }`}
           >
@@ -464,7 +464,7 @@ export default function AtmosphericColumn3D({
 
         {/* Quick Presets */}
         <div className="pt-2 border-t border-[#252A35] space-y-1.5">
-          <div className="text-[11px] font-mono text-[#A3A9B8]">Quick Environmental Profiles:</div>
+          <div className="text-[11px] font-mono text-[#A3A9B8]">Example profiles</div>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               onClick={() => {

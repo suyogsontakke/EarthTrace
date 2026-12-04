@@ -17,7 +17,7 @@ export interface PrintDocumentConfig {
 export const DEFAULT_PRINT_CONFIG: PrintDocumentConfig = {
   documentFormat: 'nasa-tm',
   leadAuthor: 'Dr. Elena Vance, Senior Atmospheric Scientist',
-  affiliation: 'EARTH TRACE Planetary Intelligence Program · NASA Space Apps Challenge',
+  affiliation: 'EarthTrace Planetary Intelligence Program · NASA Space Apps Challenge',
   classification: 'APPROVED FOR PUBLIC RELEASE · DISTRIBUTION UNLIMITED',
   tableRowsOption: 'all',
   includeRegression: true,
@@ -287,7 +287,7 @@ export function SingleReportPrintTemplate({
           <div className="flex items-center gap-3">
             <img 
               src="/assets/aistudio/image_eed5d808.png" 
-              alt="EARTH TRACE Insignia" 
+              alt="EarthTrace Insignia" 
               className="h-12 w-auto object-contain" 
             />
             <div className="border-l border-slate-300 pl-3">
@@ -644,7 +644,7 @@ export function SingleReportPrintTemplate({
 
       {/* 10. Running Print Footer */}
       <div className="mt-8 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-500">
-        <span>NASA Technical Memorandum · EARTH TRACE Planetary Intelligence Systems</span>
+        <span>NASA Technical Memorandum · EarthTrace Planetary Intelligence Systems</span>
         <span>Page 1 of Document · Official Record</span>
         <span>NASA Space Apps Challenge 2026</span>
       </div>
@@ -672,7 +672,7 @@ export function ComparativeReportPrintTemplate({
           <div className="flex items-center gap-3">
             <img 
               src="/assets/aistudio/image_eed5d808.png" 
-              alt="EARTH TRACE Insignia" 
+              alt="EarthTrace Insignia" 
               className="h-12 w-auto object-contain" 
             />
             <div className="border-l border-slate-300 pl-3">
@@ -805,7 +805,7 @@ export function ComparativeReportPrintTemplate({
       <div className="mt-8 pt-4 border-t-2 border-slate-900 print-keep-together flex items-center justify-between text-[11px] font-mono text-slate-600">
         <div>APPROVED: {config.leadAuthor}</div>
         <div>INSTITUTION: {config.affiliation}</div>
-        <div>EARTH TRACE SCIENTIFIC ARCHIVE</div>
+        <div>EarthTrace scientific archive</div>
       </div>
     </div>
   );

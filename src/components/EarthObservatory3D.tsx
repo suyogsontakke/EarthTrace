@@ -177,7 +177,7 @@ export default function EarthObservatory3D({
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -208,10 +208,10 @@ export default function EarthObservatory3D({
     }
     scene.add(sunLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xa6b7d4, 0x171b2b, 1.35);
+    const hemiLight = new THREE.HemisphereLight(0xa6b7d4, 0x0b0d14, 1.35);
     scene.add(hemiLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd28b71, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xa3a9b8, 1.1);
     rimLight.position.set(-12, -6, -12);
     scene.add(rimLight);
 
@@ -254,7 +254,7 @@ export default function EarthObservatory3D({
       _dummyMatrix.scale(new THREE.Vector3(scale, scale, scale));
       starInstanced.setMatrixAt(i, _dummyMatrix);
 
-      const tint = i % 3 === 0 ? 0xa6b7d4 : i % 5 === 0 ? 0xd28b71 : 0xf0ebdd;
+      const tint = i % 3 === 0 ? 0xa6b7d4 : i % 5 === 0 ? 0xa3a9b8 : 0xf0ebdd;
       starInstanced.setColorAt(i, _dummyColor.setHex(tint));
     }
     starInstanced.instanceMatrix.needsUpdate = true;
@@ -393,9 +393,9 @@ export default function EarthObservatory3D({
     // Atmospheric Spectral Layer Mesh (dynamically tinted by activeAtmosphereLayer)
     const cloudGeo = new THREE.SphereGeometry(earthRadius * 1.02, 48, 48);
     const cloudMat = new THREE.MeshStandardMaterial({
-      color: 0xf16c72,
+      color: 0xe5484d,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.08,
       wireframe: true,
       roughness: 0.8,
       depthWrite: false
@@ -436,7 +436,7 @@ export default function EarthObservatory3D({
     groundStationGroup.add(contactShadow);
 
     const padGeo = new THREE.CylinderGeometry(0.13, 0.15, 0.025, 16);
-    const padMat = new THREE.MeshStandardMaterial({ color: 0x232a3d, roughness: 0.85, metalness: 0.2 });
+    const padMat = new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.85, metalness: 0.2 });
     const padMesh = new THREE.Mesh(padGeo, padMat);
     padMesh.position.y = 0.012;
     groundStationGroup.add(padMesh);
@@ -459,7 +459,7 @@ export default function EarthObservatory3D({
 
     const uplinkBeamGeo = new THREE.CylinderGeometry(0.008, 0.025, 1.9, 12, 1, true);
     const uplinkBeamMat = new THREE.MeshBasicMaterial({
-      color: 0x35c98b,
+      color: 0x4cc38a,
       transparent: true,
       opacity: 0.4,
       blending: THREE.AdditiveBlending,
@@ -475,7 +475,7 @@ export default function EarthObservatory3D({
     scene.add(nadirFootprintGroup);
     const footprintRingGeo = new THREE.RingGeometry(0.32, 0.42, 36);
     const footprintRingMat = new THREE.MeshBasicMaterial({
-      color: 0xf16c72,
+      color: 0xe5484d,
       transparent: true,
       opacity: 0.75,
       side: THREE.DoubleSide,
@@ -577,7 +577,7 @@ export default function EarthObservatory3D({
 
     const wingFrameGeo = new THREE.BoxGeometry(1.3, 0.035, 0.68);
     const wingFrameMat = new THREE.MeshStandardMaterial({
-      color: 0x353d55,
+      color: 0x151922,
       metalness: 0.9,
       roughness: 0.25
     });
@@ -594,7 +594,7 @@ export default function EarthObservatory3D({
     portWingGroup.add(portFrame);
 
     const gimbalGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.48, 12);
-    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xb5bdcc, metalness: 0.95, roughness: 0.15 });
+    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xa3a9b8, metalness: 0.95, roughness: 0.15 });
     const portGimbal = new THREE.Mesh(gimbalGeo, titaniumMat);
     portGimbal.rotation.z = Math.PI / 2;
     portGimbal.position.x = 0.46;
@@ -638,7 +638,7 @@ export default function EarthObservatory3D({
 
     // 5. MERRA-2 Multi-Angle Atmospheric Spectrometer (Nadir-pointing along -Y of spacecraftBodyGroup)
     const opticsBarrelGeo = new THREE.CylinderGeometry(0.12, 0.16, 0.35, 16);
-    const carbonBarrelMat = new THREE.MeshStandardMaterial({ color: 0x171b2b, roughness: 0.4, metalness: 0.7 });
+    const carbonBarrelMat = new THREE.MeshStandardMaterial({ color: 0x0b0d14, roughness: 0.4, metalness: 0.7 });
     const opticsBarrel = new THREE.Mesh(opticsBarrelGeo, carbonBarrelMat);
     opticsBarrel.position.set(0.15, -0.42, 0.1);
     opticsGroup.add(opticsBarrel);
@@ -665,7 +665,7 @@ export default function EarthObservatory3D({
 
     const laserApertureGeo = new THREE.RingGeometry(0.02, 0.075, 16);
     const laserApertureMat = new THREE.MeshBasicMaterial({
-      color: 0xf16c72,
+      color: 0xe5484d,
       side: THREE.DoubleSide
     });
     const laserAperture = new THREE.Mesh(laserApertureGeo, laserApertureMat);
@@ -676,9 +676,9 @@ export default function EarthObservatory3D({
     // Volumetric LiDAR Atmospheric Sounding Cone (points along -Y of spacecraftBodyGroup -> straight down to Earth surface!)
     const soundingConeGeo = new THREE.ConeGeometry(0.45, 2.55, 28, 1, true);
     const soundingConeMat = new THREE.MeshBasicMaterial({
-      color: 0xf16c72,
+      color: 0xa6b7d4,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.14,
       blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
       depthWrite: false
@@ -695,7 +695,7 @@ export default function EarthObservatory3D({
     boomGroup.add(boomMesh);
 
     const magPodGeo = new THREE.SphereGeometry(0.065, 12, 12);
-    const magPodMat = new THREE.MeshStandardMaterial({ color: 0xd28b71, metalness: 0.9, roughness: 0.15 });
+    const magPodMat = new THREE.MeshStandardMaterial({ color: 0xa3a9b8, metalness: 0.9, roughness: 0.15 });
     const magPod = new THREE.Mesh(magPodGeo, magPodMat);
     magPod.position.set(0, -0.3, -1.6);
     boomGroup.add(magPod);
@@ -717,7 +717,7 @@ export default function EarthObservatory3D({
     nozzlePoints.push(new THREE.Vector2(0.02, 0.03));
     nozzlePoints.push(new THREE.Vector2(0.045, 0.08));
     const nozzleGeo = new THREE.LatheGeometry(nozzlePoints, 12);
-    const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x838fa3, metalness: 0.95, roughness: 0.1 });
+    const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x7a8296, metalness: 0.95, roughness: 0.1 });
 
     for (let i = 0; i < 4; i++) {
       const nozzle = new THREE.Mesh(nozzleGeo, nozzleMat);
@@ -805,21 +805,21 @@ export default function EarthObservatory3D({
       // Update Spectral Layer & LiDAR Beam Colors based on activeAtmosphereLayerRef
       const layerMode = activeAtmosphereLayerRef.current;
       const layerHex =
-        layerMode === 'pm25' ? 0xf16c72 :
+        layerMode === 'pm25' ? 0xe5484d :
         layerMode === 'inversion' ? 0xa6b7d4 :
-        layerMode === 'precip' ? 0x35c98b :
+        layerMode === 'precip' ? 0x4cc38a :
         0xf0b44d;
 
       soundingConeMat.color.setHex(layerHex);
       laserApertureMat.color.setHex(layerHex);
       footprintRingMat.color.setHex(layerHex);
       cloudMat.color.setHex(layerHex);
-      atmoUniforms.uGlowColor.value.setHex(layerMode === 'inversion' ? 0xa6b7d4 : layerMode === 'precip' ? 0x35c98b : 0x67e8f9);
+      atmoUniforms.uGlowColor.value.setHex(layerMode === 'inversion' ? 0xa6b7d4 : layerMode === 'precip' ? 0x4cc38a : 0xa6b7d4);
 
       // Sounding cone pulse modulation
       const pulseFactor = 0.5 + 0.5 * Math.sin(elapsed * 6.0);
       soundingConeMat.opacity = 0.18 + 0.16 * pulseFactor;
-      footprintRingMat.opacity = 0.45 + 0.35 * pulseFactor;
+      footprintRingMat.opacity = 0.35 + 0.15 * pulseFactor;
 
       // Exploded View Kinematics (Smooth exponential damping from 0.0 to 1.0)
       smoothedExploded = THREE.MathUtils.damp(smoothedExploded, explodedRatioRef.current, 6, delta);
@@ -1056,7 +1056,7 @@ export default function EarthObservatory3D({
         <button
           type="button"
           onClick={() => setAudioEnabled(!audioEnabled)}
-          title={audioEnabled ? "Mute Spacecraft Telemetry Beep" : "Enable Spacecraft Telemetry Synthesizer"}
+          title={audioEnabled ? "Mute telemetry sound" : "Turn on telemetry sound"}
           className={`p-2 rounded-xl border text-xs font-mono transition cursor-pointer flex items-center gap-1.5  ${
             audioEnabled 
               ? 'bg-[#151922] border-[#A6B7D4] text-[#F0EBDD]' 
@@ -1103,7 +1103,7 @@ export default function EarthObservatory3D({
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1.5 transition cursor-pointer text-[11px] sm:text-[11px] whitespace-nowrap ${
                       isActive 
-                        ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm' 
+                        ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' 
                         : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#1A1E28]'
                     }`}
                   >
@@ -1120,7 +1120,7 @@ export default function EarthObservatory3D({
                 type="button"
                 onClick={() => setIsPaused(!isPaused)}
                 className="p-1.5 rounded-lg bg-[#0E1118] border border-[#252A35] hover:border-[#A6B7D4] text-[#A6B7D4] transition-colors cursor-pointer"
-                title={isPaused ? "Resume Orbit Simulation" : "Pause Orbit Simulation"}
+                title={isPaused ? "Resume orbit" : "Pause orbit"}
               >
                 {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               </button>
@@ -1133,7 +1133,7 @@ export default function EarthObservatory3D({
                     type="button"
                     onClick={() => setOrbitSpeed(spd)}
                     className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      orbitSpeed === spd ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium' : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
+                      orbitSpeed === spd ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                     }`}
                   >
                     {spd}x
@@ -1258,7 +1258,7 @@ export default function EarthObservatory3D({
                 <div className="text-[#A6B7D4] font-medium">{liveTelemetry.subsatelliteLat}°N, {liveTelemetry.subsatelliteLon}°E</div>
               </div>
               <div className="p-2 bg-[#0E1118] rounded-xl border border-[#252A35]">
-                <div className="text-[#7A8296]">Solar Array Power:</div>
+                <div className="text-[#7A8296]">Solar array power</div>
                 <div className="text-[#4CC38A] font-medium">{liveTelemetry.solarPowerWatts} Watts</div>
               </div>
               <div className="p-2 bg-[#0E1118] rounded-xl border border-[#252A35]">

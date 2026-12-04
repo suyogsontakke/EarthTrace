@@ -347,7 +347,7 @@ export default function BlindspotSimulator() {
             {/* Control A: Delay Window Selector */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
-                <span>Temporal Delay Window:</span>
+                <span>Data delay</span>
                 <span className="text-[#A6B7D4] font-medium">{delayHours} Hours</span>
               </label>
               <div className="grid grid-cols-4 gap-1.5 bg-[#0E1118] p-1 rounded-lg border border-[#252A35]">
@@ -357,7 +357,7 @@ export default function BlindspotSimulator() {
                     onClick={() => setDelayHours(hours)}
                     className={`py-1.5 text-xs font-mono rounded font-medium transition cursor-pointer ${
                       delayHours === hours
-                        ? 'bg-[#A6B7D4] text-[#0B0D14] shadow-sm'
+                        ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                         : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
                     }`}
                   >
@@ -600,7 +600,7 @@ export default function BlindspotSimulator() {
               </div>
 
               <div>
-                <div className="text-[11px] text-[#7A8296]">Rule Evaluation Reason:</div>
+                <div className="text-[11px] text-[#7A8296]">Why this rule fired</div>
                 <p className="text-[11px] text-[#A3A9B8] font-sans leading-relaxed mt-0.5">
                   {confidenceAssessment.rationale}
                 </p>
@@ -782,13 +782,13 @@ export default function BlindspotSimulator() {
                 <div className="text-[#A3A9B8] font-sans mt-0.5">{aiResult.missingInformation}</div>
               </div>
               <div className="bg-[#11141C] p-3 rounded-lg border border-[#252A35]">
-                <div className="text-[11px] text-[#A6B7D4] font-medium">Next Data Source to Check:</div>
+                <div className="text-[11px] text-[#A6B7D4] font-medium">Next source to check</div>
                 <div className="text-[#F0EBDD] font-sans mt-0.5">{aiResult.nextDataSourceToCheck}</div>
               </div>
             </div>
 
             <div className="p-3 bg-[#11141C] rounded-lg border border-[#252A35] text-xs text-[#A3A9B8]">
-              <span className="font-mono text-[#A3A9B8] font-medium">Alert Rationale Protocol: </span>
+              <span className="font-mono text-[#A3A9B8] font-medium">Alert rationale </span>
               <span>{aiResult.alertDecisionJustification}</span>
             </div>
           </div>

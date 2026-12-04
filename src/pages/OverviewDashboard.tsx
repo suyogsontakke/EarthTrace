@@ -422,10 +422,10 @@ export default function OverviewDashboard() {
             </MapContainer>
 
             {/* Environmental Layers Collapsible Deck (Top Left of Map) */}
-            <div className="absolute top-3 left-3 z-20 pointer-events-auto max-w-xs text-xs font-sans">
-              <div className="bg-[#11141C]/95 backdrop-blur-md border border-[#252A35] rounded-lg p-2.5 transition">
+            <div className="absolute top-3 right-3 z-[500] pointer-events-auto max-w-xs text-xs font-sans">
+              <div className="bg-[#11141C]/95 border border-[#252A35] rounded-lg p-2.5 transition">
                 <div 
-                  className="flex items-center justify-between cursor-pointer select-none pb-1.5 border-b border-[#252A35]"
+                  className={`flex items-center justify-between gap-4 cursor-pointer select-none ${isLayersPanelOpen ? 'pb-2 border-b border-[#252A35]' : ''}`}
                   onClick={() => setIsLayersPanelOpen(!isLayersPanelOpen)}
                 >
                   <div className="flex items-center gap-1.5 font-medium text-[#F0EBDD] text-[11px]">
@@ -587,7 +587,7 @@ export default function OverviewDashboard() {
                   onClick={() => setSelectedVarKey(vKey)}
                   className={`px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer transition-colors ${
                     selectedVarKey === vKey
-                      ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium'
+                      ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                       : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35]'
                   }`}
                 >

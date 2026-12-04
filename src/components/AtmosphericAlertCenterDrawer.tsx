@@ -241,7 +241,7 @@ export default function AtmosphericAlertCenterDrawer({
           <div className="flex items-center gap-1.5 text-xs font-mono">
             <button
               onClick={onToggleStreaming}
-              title={isStreaming ? "Pause Live Telemetry Stream" : "Resume Live Stream"}
+              title={isStreaming ? "Pause live stream" : "Resume live stream"}
               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 isStreaming 
                   ? 'bg-[#4CC38A]/10 border-transparent text-[#4CC38A]' 
@@ -253,7 +253,7 @@ export default function AtmosphericAlertCenterDrawer({
 
             <button
               onClick={onToggleMute}
-              title={isMuted ? "Unmute Alert Chime" : "Mute Alert Chime"}
+              title={isMuted ? "Unmute alert sound" : "Mute alert sound"}
               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 !isMuted 
                   ? 'bg-[#151922] border-[#343A47] text-[#A6B7D4]' 
@@ -280,7 +280,7 @@ export default function AtmosphericAlertCenterDrawer({
                 onClick={() => setActiveTab('breaches')}
                 className={`px-3 py-1.5 text-xs font-mono rounded-lg transition flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'breaches'
-                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                    ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                     : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
@@ -299,7 +299,7 @@ export default function AtmosphericAlertCenterDrawer({
                 onClick={() => setActiveTab('rules')}
                 className={`px-3 py-1.5 text-xs font-mono rounded-lg transition flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'rules'
-                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                    ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                     : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
@@ -316,7 +316,7 @@ export default function AtmosphericAlertCenterDrawer({
                 onClick={() => setActiveTab('probes')}
                 className={`px-3 py-1.5 text-xs font-mono rounded-lg transition flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'probes'
-                    ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                    ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                     : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                 }`}
               >
@@ -394,7 +394,7 @@ export default function AtmosphericAlertCenterDrawer({
                     <button
                       onClick={onClearBreaches}
                       className="p-1 hover:text-[#E5484D] text-[#7A8296] transition-colors"
-                      title="Clear Breach History"
+                      title="Clear breach history"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -411,7 +411,7 @@ export default function AtmosphericAlertCenterDrawer({
                     onClick={() => setFilter(prev => ({ ...prev, severity: sev }))}
                     className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
                       filter.severity === sev 
-                        ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium' 
+                        ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' 
                         : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#1B1F28]'
                     }`}
                   >
@@ -426,7 +426,7 @@ export default function AtmosphericAlertCenterDrawer({
                     onClick={() => setFilter(prev => ({ ...prev, status: st }))}
                     className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
                       filter.status === st 
-                        ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium' 
+                        ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' 
                         : 'bg-[#0E1118] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#1B1F28]'
                     }`}
                   >
@@ -725,7 +725,7 @@ export default function AtmosphericAlertCenterDrawer({
                           <button
                             onClick={() => onDeleteRule(rule.id)}
                             className="p-1.5 bg-[#E5484D]/10 hover:bg-[#E5484D]/10 border border-transparent text-[#E5484D] rounded-lg transition-colors cursor-pointer"
-                            title="Delete Custom Rule"
+                            title="Delete rule"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

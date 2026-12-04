@@ -281,7 +281,7 @@ export default function TrendDetective() {
               onClick={() => setActiveMode('detective')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeMode === 'detective'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
@@ -292,7 +292,7 @@ export default function TrendDetective() {
               onClick={() => setActiveMode('historical')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeMode === 'historical'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
@@ -324,11 +324,11 @@ export default function TrendDetective() {
             <div className="space-y-2 max-w-4xl">
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#11141C] border border-[#252A35] rounded text-[11px] font-mono text-[#A6B7D4]">
                 <Award className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                <span>NASA Space Apps Challenge · Be an Earth System Trend Detective</span>
+                <span>NASA Space Apps Challenge 2026</span>
               </div>
               
               <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD] tracking-tight">
-                Case Study: Nagpur Decadal Air Temperature Trajectory (2001–2025)
+                Nagpur air temperature, 2001–2025
               </h1>
               
               <p className="text-xs text-[#A3A9B8] leading-relaxed">
@@ -493,7 +493,7 @@ export default function TrendDetective() {
               onClick={() => setIsCustom(!isCustom)}
               className="text-xs font-mono text-[#A6B7D4] hover:text-[#F0EBDD] transition-colors cursor-pointer"
             >
-              {isCustom ? '← Switch to Benchmark Presets' : '+ Enter Custom Coordinates'}
+              {isCustom ? 'Use preset stations' : 'Enter coordinates'}
             </button>
           </div>
 
@@ -597,7 +597,7 @@ export default function TrendDetective() {
                 className="w-full bg-[#151922] hover:bg-[#1A1E28] text-[#A6B7D4] hover:text-[#F0EBDD] border border-[#252A35] rounded-lg py-2.5 px-4 text-xs font-mono font-medium flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
               >
                 <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                <span>{loading ? 'Retrieving Observations...' : 'Re-Run Mann-Kendall Kernel'}</span>
+                <span>{loading ? 'Retrieving observations…' : 'Run Mann-Kendall again'}</span>
               </button>
             </div>
           </div>
@@ -611,7 +611,7 @@ export default function TrendDetective() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
                 <div className="flex items-center gap-2">
                   <h3 className="text-xs font-medium text-[#F0EBDD]">
-                    Annual Mean Temperature Time-Series & Statistical Fits
+                    Annual mean temperature and fitted trends
                   </h3>
                 </div>
 
@@ -685,7 +685,7 @@ export default function TrendDetective() {
                       <Line 
                         type="monotone" 
                         dataKey="observed" 
-                        name="Observed Annual Mean (°C)" 
+                        name="Observed annual mean (°C)" 
                         stroke="#A6B7D4" 
                         strokeWidth={2.5}
                         dot={{ r: 4, fill: '#A6B7D4' }}

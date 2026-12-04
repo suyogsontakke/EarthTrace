@@ -247,14 +247,10 @@ export default function Reports() {
       {/* Screen-Only Header & Tabs */}
       <div className="no-print space-y-4">
         {/* Top Window Control Bar */}
-        <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-medium text-[#F0EBDD]">Earth system scientific reports</span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#0E1118] text-[#A6B7D4] border border-[#252A35] font-medium">
-                NASA TM FORMAT
-              </span>
-            </div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl md:text-[28px] leading-tight font-medium text-[#F0EBDD]">Reports</h1>
+            <p className="text-sm text-[#A3A9B8] mt-1">Saved investigations, ready to read, compare or print</p>
           </div>
 
           {/* Navigation Sub-Tabs */}
@@ -263,7 +259,7 @@ export default function Reports() {
               onClick={() => setActiveTab('library')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'library'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
@@ -275,7 +271,7 @@ export default function Reports() {
               disabled={!selectedInvestigation}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 ${
                 activeTab === 'viewer'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
@@ -286,7 +282,7 @@ export default function Reports() {
               onClick={() => setActiveTab('compare')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'compare'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
@@ -297,7 +293,7 @@ export default function Reports() {
               onClick={() => setActiveTab('new')}
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'new'
-                  ? 'bg-[#A6B7D4] text-[#0B0D14] font-medium shadow-sm'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
                   : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
@@ -457,7 +453,7 @@ export default function Reports() {
               <div className="flex items-start gap-4">
                 <img 
                   src="/assets/aistudio/image_eed5d808.png" 
-                  alt="EARTH TRACE Logo" 
+                  alt="EarthTrace Logo" 
                   className="h-14 sm:h-16 w-auto object-contain shrink-0" 
                 />
                 <div className="space-y-1">
@@ -755,7 +751,7 @@ export default function Reports() {
                 <button
                   onClick={() => exportInvestigationToCsv((printInvestigation || selectedInvestigation)!)}
                   className="px-3 py-1.5 bg-[#0E1118] hover:bg-[#151922] text-[#A3A9B8] hover:text-[#F0EBDD] border border-[#252A35] rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
-                  title="Download Raw Data CSV"
+                  title="Download raw data as CSV"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>CSV Dataset</span>
@@ -835,15 +831,15 @@ export default function Reports() {
                   onChange={(e) => setPrintConfig(prev => ({ ...prev, tableRowsOption: e.target.value as any }))}
                   className="w-full bg-[#0E1118] border border-[#252A35] focus:border-[#A6B7D4] rounded px-2.5 py-1.5 text-[#F0EBDD] text-xs outline-none"
                 >
-                  <option value="all">Full Monthly Dataset (All Observations Table)</option>
-                  <option value="sample24">Chronological Baseline Sample (Top 24 Months)</option>
-                  <option value="none">Summary Statistics Only (Compact Report)</option>
+                  <option value="all">Full monthly dataset</option>
+                  <option value="sample24">Last 24 months</option>
+                  <option value="none">Summary statistics only</option>
                 </select>
               </div>
 
               {/* Section Inclusions */}
               <div className="space-y-2 pt-2 border-t border-[#252A35]">
-                <div className="text-[11px] text-[#A3A9B8] font-medium">Include Document Sections:</div>
+                <div className="text-[11px] text-[#A3A9B8] font-medium">Sections to include</div>
                 
                 <label className="flex items-center gap-2 cursor-pointer text-[#A3A9B8] hover:text-[#F0EBDD]">
                   <input
