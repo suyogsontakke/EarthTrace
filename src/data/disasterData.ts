@@ -13,6 +13,8 @@
  * - NASA POWER / MERRA-2 (Atmospheric Climatological Reanalysis 2001-2025)
  */
 
+import { Droplets, Tornado, Activity, Sun, Flame, Thermometer, Mountain, Waves, type LucideIcon } from 'lucide-react';
+
 export type HazardType = 
   | 'flood' 
   | 'cyclone' 
@@ -100,61 +102,61 @@ export interface CountryDisasterProfile {
   undrrSendaiFocalPoint: string;
 }
 
-export const HAZARDS_META: Record<HazardType, { label: string; icon: string; color: string; bgColor: string; borderColor: string }> = {
+export const HAZARDS_META: Record<HazardType, { label: string; icon: LucideIcon; color: string; bgColor: string; borderColor: string }> = {
   flood: {
     label: 'Floods',
-    icon: '💧',
+    icon: Droplets,
     color: 'text-[#A6B7D4]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#A6B7D4]/40'
   },
   cyclone: {
     label: 'Tropical Cyclones',
-    icon: '🌀',
+    icon: Tornado,
     color: 'text-[#A6B7D4]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#A6B7D4]/40'
   },
   earthquake: {
     label: 'Earthquakes',
-    icon: '⚡',
+    icon: Activity,
     color: 'text-[#F0B44D]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#F0B44D]/40'
   },
   drought: {
     label: 'Droughts',
-    icon: '☀️',
+    icon: Sun,
     color: 'text-[#F0B44D]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#F0B44D]/40'
   },
   wildfire: {
     label: 'Wildfires',
-    icon: '🔥',
-    color: 'text-[#F16C72]',
-    bgColor: 'bg-[#232A3D]',
-    borderColor: 'border-[#F16C72]/40'
+    icon: Flame,
+    color: 'text-[#E5484D]',
+    bgColor: 'bg-[#11141C]',
+    borderColor: 'border-[#E5484D]/40'
   },
   heatwave: {
     label: 'Extreme Heat',
-    icon: '🌡️',
-    color: 'text-[#D28B71]',
-    bgColor: 'bg-[#232A3D]',
-    borderColor: 'border-[#D28B71]/40'
+    icon: Thermometer,
+    color: 'text-[#A3A9B8]',
+    bgColor: 'bg-[#11141C]',
+    borderColor: 'border-[#252A35]'
   },
   volcano: {
     label: 'Volcanoes',
-    icon: '🌋',
-    color: 'text-[#D28B71]',
-    bgColor: 'bg-[#232A3D]',
-    borderColor: 'border-[#D28B71]/40'
+    icon: Mountain,
+    color: 'text-[#A3A9B8]',
+    bgColor: 'bg-[#11141C]',
+    borderColor: 'border-[#252A35]'
   },
   tsunami: {
     label: 'Tsunamis',
-    icon: '🌊',
+    icon: Waves,
     color: 'text-[#8296B5]',
-    bgColor: 'bg-[#232A3D]',
+    bgColor: 'bg-[#11141C]',
     borderColor: 'border-[#8296B5]/40'
   }
 };

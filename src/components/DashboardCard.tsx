@@ -25,16 +25,13 @@ export default function DashboardCard({
       initial="hidden"
       animate="visible"
       transition={{ delay }}
-      className={`bg-[#353D55] border border-[#48516A] rounded-2xl p-5 flex flex-col gap-2 shadow-xl ${className}`}
+      className={`bg-[#11141C] border border-[#1B1F28] rounded-2xl p-5 flex flex-col gap-2 ${className}`}
     >
-      <h3 className="text-xs font-mono uppercase tracking-wider text-[#B5BDCC] font-bold flex items-center justify-between">
-        <span>{title}</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#A6B7D4]"></span>
-      </h3>
+      <h3 className="text-sm text-[#A3A9B8]">{title}</h3>
       {value && (
-        <div className="text-2xl sm:text-3xl font-mono font-extrabold text-[#F0EBDD] tabular-nums tracking-tight">
+        <div className="text-[28px] leading-none font-medium text-[#F0EBDD] tabular-nums">
           {value}
-          <span className="text-xs font-sans font-normal text-[#B5BDCC] ml-1.5">{unit}</span>
+          <span className="text-sm font-normal text-[#7A8296] ml-1.5">{unit}</span>
         </div>
       )}
       <div className="flex-1">{children}</div>

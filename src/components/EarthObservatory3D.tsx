@@ -177,7 +177,7 @@ export default function EarthObservatory3D({
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -208,10 +208,10 @@ export default function EarthObservatory3D({
     }
     scene.add(sunLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xa6b7d4, 0x171b2b, 1.35);
+    const hemiLight = new THREE.HemisphereLight(0xa6b7d4, 0x0b0d14, 1.35);
     scene.add(hemiLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd28b71, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xa3a9b8, 1.1);
     rimLight.position.set(-12, -6, -12);
     scene.add(rimLight);
 
@@ -254,7 +254,7 @@ export default function EarthObservatory3D({
       _dummyMatrix.scale(new THREE.Vector3(scale, scale, scale));
       starInstanced.setMatrixAt(i, _dummyMatrix);
 
-      const tint = i % 3 === 0 ? 0xa6b7d4 : i % 5 === 0 ? 0xd28b71 : 0xf0ebdd;
+      const tint = i % 3 === 0 ? 0xa6b7d4 : i % 5 === 0 ? 0xa3a9b8 : 0xf0ebdd;
       starInstanced.setColorAt(i, _dummyColor.setHex(tint));
     }
     starInstanced.instanceMatrix.needsUpdate = true;
@@ -393,9 +393,9 @@ export default function EarthObservatory3D({
     // Atmospheric Spectral Layer Mesh (dynamically tinted by activeAtmosphereLayer)
     const cloudGeo = new THREE.SphereGeometry(earthRadius * 1.02, 48, 48);
     const cloudMat = new THREE.MeshStandardMaterial({
-      color: 0xf16c72,
+      color: 0xe5484d,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.08,
       wireframe: true,
       roughness: 0.8,
       depthWrite: false
@@ -436,7 +436,7 @@ export default function EarthObservatory3D({
     groundStationGroup.add(contactShadow);
 
     const padGeo = new THREE.CylinderGeometry(0.13, 0.15, 0.025, 16);
-    const padMat = new THREE.MeshStandardMaterial({ color: 0x232a3d, roughness: 0.85, metalness: 0.2 });
+    const padMat = new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.85, metalness: 0.2 });
     const padMesh = new THREE.Mesh(padGeo, padMat);
     padMesh.position.y = 0.012;
     groundStationGroup.add(padMesh);
@@ -459,7 +459,7 @@ export default function EarthObservatory3D({
 
     const uplinkBeamGeo = new THREE.CylinderGeometry(0.008, 0.025, 1.9, 12, 1, true);
     const uplinkBeamMat = new THREE.MeshBasicMaterial({
-      color: 0x35c98b,
+      color: 0x4cc38a,
       transparent: true,
       opacity: 0.4,
       blending: THREE.AdditiveBlending,
@@ -475,7 +475,7 @@ export default function EarthObservatory3D({
     scene.add(nadirFootprintGroup);
     const footprintRingGeo = new THREE.RingGeometry(0.32, 0.42, 36);
     const footprintRingMat = new THREE.MeshBasicMaterial({
-      color: 0xf16c72,
+      color: 0xe5484d,
       transparent: true,
       opacity: 0.75,
       side: THREE.DoubleSide,
@@ -485,7 +485,7 @@ export default function EarthObservatory3D({
     nadirFootprintGroup.add(footprintRing);
 
     // -------------------------------------------------------------
-    // HERO COMPOSITE SPACECRAFT: "EARTH TRACE SENTINEL-ALPHA"
+    // HERO COMPOSITE SPACECRAFT: "EarthTrace Sentinel-Alpha"
     // satelliteRoot.lookAt(0,0,0) aligns local +Z towards Earth nadir.
     // spacecraftBodyGroup is rotated so local -Y points along +Z (nadir).
     // -------------------------------------------------------------
@@ -577,7 +577,7 @@ export default function EarthObservatory3D({
 
     const wingFrameGeo = new THREE.BoxGeometry(1.3, 0.035, 0.68);
     const wingFrameMat = new THREE.MeshStandardMaterial({
-      color: 0x353d55,
+      color: 0x151922,
       metalness: 0.9,
       roughness: 0.25
     });
@@ -594,7 +594,7 @@ export default function EarthObservatory3D({
     portWingGroup.add(portFrame);
 
     const gimbalGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.48, 12);
-    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xb5bdcc, metalness: 0.95, roughness: 0.15 });
+    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xa3a9b8, metalness: 0.95, roughness: 0.15 });
     const portGimbal = new THREE.Mesh(gimbalGeo, titaniumMat);
     portGimbal.rotation.z = Math.PI / 2;
     portGimbal.position.x = 0.46;
@@ -638,7 +638,7 @@ export default function EarthObservatory3D({
 
     // 5. MERRA-2 Multi-Angle Atmospheric Spectrometer (Nadir-pointing along -Y of spacecraftBodyGroup)
     const opticsBarrelGeo = new THREE.CylinderGeometry(0.12, 0.16, 0.35, 16);
-    const carbonBarrelMat = new THREE.MeshStandardMaterial({ color: 0x171b2b, roughness: 0.4, metalness: 0.7 });
+    const carbonBarrelMat = new THREE.MeshStandardMaterial({ color: 0x0b0d14, roughness: 0.4, metalness: 0.7 });
     const opticsBarrel = new THREE.Mesh(opticsBarrelGeo, carbonBarrelMat);
     opticsBarrel.position.set(0.15, -0.42, 0.1);
     opticsGroup.add(opticsBarrel);
@@ -665,7 +665,7 @@ export default function EarthObservatory3D({
 
     const laserApertureGeo = new THREE.RingGeometry(0.02, 0.075, 16);
     const laserApertureMat = new THREE.MeshBasicMaterial({
-      color: 0xf16c72,
+      color: 0xe5484d,
       side: THREE.DoubleSide
     });
     const laserAperture = new THREE.Mesh(laserApertureGeo, laserApertureMat);
@@ -676,9 +676,9 @@ export default function EarthObservatory3D({
     // Volumetric LiDAR Atmospheric Sounding Cone (points along -Y of spacecraftBodyGroup -> straight down to Earth surface!)
     const soundingConeGeo = new THREE.ConeGeometry(0.45, 2.55, 28, 1, true);
     const soundingConeMat = new THREE.MeshBasicMaterial({
-      color: 0xf16c72,
+      color: 0xa6b7d4,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.14,
       blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
       depthWrite: false
@@ -695,7 +695,7 @@ export default function EarthObservatory3D({
     boomGroup.add(boomMesh);
 
     const magPodGeo = new THREE.SphereGeometry(0.065, 12, 12);
-    const magPodMat = new THREE.MeshStandardMaterial({ color: 0xd28b71, metalness: 0.9, roughness: 0.15 });
+    const magPodMat = new THREE.MeshStandardMaterial({ color: 0xa3a9b8, metalness: 0.9, roughness: 0.15 });
     const magPod = new THREE.Mesh(magPodGeo, magPodMat);
     magPod.position.set(0, -0.3, -1.6);
     boomGroup.add(magPod);
@@ -717,7 +717,7 @@ export default function EarthObservatory3D({
     nozzlePoints.push(new THREE.Vector2(0.02, 0.03));
     nozzlePoints.push(new THREE.Vector2(0.045, 0.08));
     const nozzleGeo = new THREE.LatheGeometry(nozzlePoints, 12);
-    const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x838fa3, metalness: 0.95, roughness: 0.1 });
+    const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x7a8296, metalness: 0.95, roughness: 0.1 });
 
     for (let i = 0; i < 4; i++) {
       const nozzle = new THREE.Mesh(nozzleGeo, nozzleMat);
@@ -805,21 +805,21 @@ export default function EarthObservatory3D({
       // Update Spectral Layer & LiDAR Beam Colors based on activeAtmosphereLayerRef
       const layerMode = activeAtmosphereLayerRef.current;
       const layerHex =
-        layerMode === 'pm25' ? 0xf16c72 :
+        layerMode === 'pm25' ? 0xe5484d :
         layerMode === 'inversion' ? 0xa6b7d4 :
-        layerMode === 'precip' ? 0x35c98b :
+        layerMode === 'precip' ? 0x4cc38a :
         0xf0b44d;
 
       soundingConeMat.color.setHex(layerHex);
       laserApertureMat.color.setHex(layerHex);
       footprintRingMat.color.setHex(layerHex);
       cloudMat.color.setHex(layerHex);
-      atmoUniforms.uGlowColor.value.setHex(layerMode === 'inversion' ? 0xa6b7d4 : layerMode === 'precip' ? 0x35c98b : 0x67e8f9);
+      atmoUniforms.uGlowColor.value.setHex(layerMode === 'inversion' ? 0xa6b7d4 : layerMode === 'precip' ? 0x4cc38a : 0xa6b7d4);
 
       // Sounding cone pulse modulation
       const pulseFactor = 0.5 + 0.5 * Math.sin(elapsed * 6.0);
       soundingConeMat.opacity = 0.18 + 0.16 * pulseFactor;
-      footprintRingMat.opacity = 0.45 + 0.35 * pulseFactor;
+      footprintRingMat.opacity = 0.35 + 0.15 * pulseFactor;
 
       // Exploded View Kinematics (Smooth exponential damping from 0.0 to 1.0)
       smoothedExploded = THREE.MathUtils.damp(smoothedExploded, explodedRatioRef.current, 6, delta);
@@ -1017,7 +1017,7 @@ export default function EarthObservatory3D({
   }, []);
 
   return (
-    <div className={`relative w-full h-full min-h-[450px] sm:min-h-[520px] select-none overflow-hidden bg-[#171B2B] ${className}`}>
+    <div className={`relative w-full h-full min-h-[450px] sm:min-h-[520px] select-none overflow-hidden bg-[#0B0D14] ${className}`}>
       {/* 3D WebGL Canvas Ref Mount (isolated outside re-rendering HUD) */}
       <div 
         ref={mountRef} 
@@ -1026,24 +1026,24 @@ export default function EarthObservatory3D({
 
       {/* Top-Left Minimal Spec & Target Station Selector */}
       <div className="absolute top-14 sm:top-4 left-3 sm:left-4 z-20 flex flex-col gap-1.5 pointer-events-none max-w-[75vw] sm:max-w-sm">
-        <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-[#232A3D] border border-[#48516A] rounded-xl text-[11px] sm:text-xs font-mono text-[#F0EBDD] shadow-2xl pointer-events-auto">
+        <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-[#11141C] border border-[#252A35] rounded-xl text-[11px] sm:text-xs font-mono text-[#F0EBDD] pointer-events-auto">
           <Orbit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A6B7D4] shrink-0" />
-          <span className="font-bold tracking-wide text-[#F0EBDD] truncate">SENTINEL-ALPHA</span>
-          <span className="text-[9px] sm:text-[10px] text-[#A6B7D4] px-1.5 py-0.5 rounded bg-[#1D2436] border border-[#48516A] shrink-0">
+          <span className="font-medium text-[#F0EBDD] truncate">SENTINEL-ALPHA</span>
+          <span className="text-[11px] sm:text-[11px] text-[#A6B7D4] px-1.5 py-0.5 rounded bg-[#0E1118] border border-[#252A35] shrink-0">
             LEO 705 KM
           </span>
         </div>
 
-        <div className="text-[10px] font-mono text-[#B5BDCC] bg-[#232A3D] border border-[#48516A] px-2.5 py-1.5 rounded-lg flex items-center gap-2 pointer-events-auto shadow-lg">
+        <div className="text-[11px] font-mono text-[#A3A9B8] bg-[#11141C] border border-[#252A35] px-2.5 py-1.5 rounded-lg flex items-center gap-2 pointer-events-auto">
           <MapPin className="w-3 h-3 text-[#A6B7D4] shrink-0" />
-          <span className="text-[#838FA3] shrink-0">Target:</span>
+          <span className="text-[#7A8296] shrink-0">Target:</span>
           <select
             value={selectedLocation.name}
             onChange={(e) => handleStationChange(e.target.value)}
-            className="bg-[#1D2436] text-[#F0EBDD] border border-[#48516A] rounded px-1.5 py-0.5 text-[10px] font-mono focus:outline-none focus:border-[#A6B7D4] cursor-pointer truncate"
+            className="bg-[#0E1118] text-[#F0EBDD] border border-[#252A35] rounded px-1.5 py-0.5 text-[11px] font-mono focus:outline-none focus:border-[#A6B7D4] cursor-pointer truncate"
           >
             {PRESET_LOCATIONS.map(loc => (
-              <option key={loc.name} value={loc.name} className="bg-[#1D2436] text-[#F0EBDD]">
+              <option key={loc.name} value={loc.name} className="bg-[#0E1118] text-[#F0EBDD]">
                 {loc.name} ({loc.lat.toFixed(1)}°N, {loc.lon.toFixed(1)}°E)
               </option>
             ))}
@@ -1056,11 +1056,11 @@ export default function EarthObservatory3D({
         <button
           type="button"
           onClick={() => setAudioEnabled(!audioEnabled)}
-          title={audioEnabled ? "Mute Spacecraft Telemetry Beep" : "Enable Spacecraft Telemetry Synthesizer"}
-          className={`p-2 rounded-xl border text-xs font-mono transition-all cursor-pointer flex items-center gap-1.5 shadow-xl ${
+          title={audioEnabled ? "Mute telemetry sound" : "Turn on telemetry sound"}
+          className={`p-2 rounded-xl border text-xs font-mono transition cursor-pointer flex items-center gap-1.5  ${
             audioEnabled 
-              ? 'bg-[#353D55] border-[#A6B7D4] text-[#F0EBDD]' 
-              : 'bg-[#232A3D] border-[#48516A] text-[#B5BDCC] hover:text-[#F0EBDD]'
+              ? 'bg-[#151922] border-[#A6B7D4] text-[#F0EBDD]' 
+              : 'bg-[#11141C] border-[#252A35] text-[#A3A9B8] hover:text-[#F0EBDD]'
           }`}
         >
           {audioEnabled ? <Volume2 className="w-4 h-4 text-[#A6B7D4]" /> : <VolumeX className="w-4 h-4" />}
@@ -1070,7 +1070,7 @@ export default function EarthObservatory3D({
         <button
           type="button"
           onClick={() => setIsControlsCollapsed(!isControlsCollapsed)}
-          className="p-2 bg-[#232A3D] border border-[#48516A] hover:border-[#A6B7D4] text-[#B5BDCC] hover:text-[#F0EBDD] rounded-xl text-xs font-mono transition-all cursor-pointer flex items-center gap-1 shadow-xl"
+          className="p-2 bg-[#11141C] border border-[#252A35] hover:border-[#A6B7D4] text-[#A3A9B8] hover:text-[#F0EBDD] rounded-xl text-xs font-mono transition cursor-pointer flex items-center gap-1"
           title="Toggle Controls (Hotkey: H)"
         >
           {isControlsCollapsed ? <Maximize2 className="w-4 h-4" /> : <Minimize2 className="w-4 h-4" />}
@@ -1080,14 +1080,14 @@ export default function EarthObservatory3D({
 
       {/* Viewport-First Collapsible Bottom Control Dock */}
       <div 
-        className={`absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[95%] max-w-[920px] transition-all duration-300 ease-out pointer-events-auto ${
+        className={`absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[95%] max-w-[920px] transition duration-300 ease-out pointer-events-auto ${
           isControlsCollapsed ? 'translate-y-[calc(100%+24px)] opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         }`}
       >
-        <div className="bg-[#232A3D] border border-[#48516A] rounded-2xl shadow-2xl p-2.5 sm:p-3 flex flex-col gap-2">
+        <div className="bg-[#11141C] border border-[#252A35] rounded-2xl p-2.5 sm:p-3 flex flex-col gap-2">
           {/* Dock Tab Selector & Speed Controls */}
-          <div className="flex flex-wrap items-center justify-between border-b border-[#2D354A] pb-2 gap-2 text-xs font-mono">
-            <div className="flex items-center gap-1 bg-[#1D2436] p-1 rounded-xl border border-[#48516A] overflow-x-auto max-w-full scrollbar-none">
+          <div className="flex flex-wrap items-center justify-between border-b border-[#1B1F28] pb-2 gap-2 text-xs font-mono">
+            <div className="flex items-center gap-1 bg-[#0E1118] p-1 rounded-xl border border-[#252A35] overflow-x-auto max-w-full scrollbar-none">
               {[
                 { id: 'camera', label: 'Camera', icon: Camera },
                 { id: 'subsystems', label: 'Subsystems', icon: Sliders },
@@ -1101,10 +1101,10 @@ export default function EarthObservatory3D({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id as any)}
-                    className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer text-[10px] sm:text-[11px] whitespace-nowrap ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1.5 transition cursor-pointer text-[11px] sm:text-[11px] whitespace-nowrap ${
                       isActive 
-                        ? 'bg-[#A6B7D4] text-[#171B2B] font-bold shadow-sm' 
-                        : 'text-[#B5BDCC] hover:text-[#F0EBDD] hover:bg-[#2B3349]'
+                        ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' 
+                        : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#1A1E28]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -1119,21 +1119,21 @@ export default function EarthObservatory3D({
               <button
                 type="button"
                 onClick={() => setIsPaused(!isPaused)}
-                className="p-1.5 rounded-lg bg-[#1D2436] border border-[#48516A] hover:border-[#A6B7D4] text-[#A6B7D4] transition-colors cursor-pointer"
-                title={isPaused ? "Resume Orbit Simulation" : "Pause Orbit Simulation"}
+                className="p-1.5 rounded-lg bg-[#0E1118] border border-[#252A35] hover:border-[#A6B7D4] text-[#A6B7D4] transition-colors cursor-pointer"
+                title={isPaused ? "Resume orbit" : "Pause orbit"}
               >
                 {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               </button>
 
-              <div className="flex items-center gap-1 bg-[#1D2436] px-2 py-1 rounded-lg border border-[#48516A] text-[10px]">
-                <span className="text-[#838FA3]">Speed:</span>
+              <div className="flex items-center gap-1 bg-[#0E1118] px-2 py-1 rounded-lg border border-[#252A35] text-[11px]">
+                <span className="text-[#7A8296]">Speed:</span>
                 {[0.5, 1.0, 2.5].map((spd) => (
                   <button
                     key={spd}
                     type="button"
                     onClick={() => setOrbitSpeed(spd)}
                     className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                      orbitSpeed === spd ? 'bg-[#A6B7D4] text-[#171B2B] font-bold' : 'text-[#B5BDCC] hover:text-[#F0EBDD]'
+                      orbitSpeed === spd ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]' : 'text-[#A3A9B8] hover:text-[#F0EBDD]'
                     }`}
                   >
                     {spd}x
@@ -1146,27 +1146,27 @@ export default function EarthObservatory3D({
           {/* Tab Content Panels */}
           {activeTab === 'camera' && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-[10px] text-[#B5BDCC] uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[11px] text-[#A3A9B8] flex items-center gap-1">
                 <Compass className="w-3 h-3 text-[#A6B7D4]" />
                 <span>View Mode (Drag to Free Orbit):</span>
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {[
-                  { id: 'chase', label: '🛰️ Satellite Chase' },
-                  { id: 'nadir', label: '🌍 Planetary Nadir' },
-                  { id: 'instrument', label: '🔬 LiDAR Optics' },
-                  { id: 'ground', label: '📡 Ground Station' },
-                  { id: 'cinematic', label: '🎬 Cinematic Flyby' },
-                  { id: 'free', label: '🕹️ Free Orbit' },
+                  { id: 'chase', label: 'Satellite chase' },
+                  { id: 'nadir', label: 'Planetary nadir' },
+                  { id: 'instrument', label: 'LiDAR optics' },
+                  { id: 'ground', label: 'Ground station' },
+                  { id: 'cinematic', label: 'Cinematic flyby' },
+                  { id: 'free', label: 'Free orbit' },
                 ].map((preset) => (
                   <button
                     key={preset.id}
                     type="button"
                     onClick={() => setCameraPreset(preset.id as CameraPreset)}
-                    className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer text-[10px] sm:text-[11px] ${
+                    className={`px-2.5 py-1 rounded-lg border transition cursor-pointer text-[11px] sm:text-[11px] ${
                       cameraPreset === preset.id
-                        ? 'bg-[#353D55] text-[#F0EBDD] border-[#A6B7D4] font-bold shadow-sm'
-                        : 'bg-[#1D2436] text-[#B5BDCC] border-[#48516A] hover:border-[#64718A] hover:text-[#F0EBDD]'
+                        ? 'bg-[#151922] text-[#F0EBDD] border-[#A6B7D4] font-medium shadow-sm'
+                        : 'bg-[#0E1118] text-[#A3A9B8] border-[#252A35] hover:border-[#343A47] hover:text-[#F0EBDD]'
                     }`}
                   >
                     {preset.label}
@@ -1179,14 +1179,14 @@ export default function EarthObservatory3D({
           {activeTab === 'subsystems' && (
             <div className="space-y-1.5 text-xs font-mono">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-[#F0EBDD] font-semibold flex items-center gap-1.5">
+                <span className="text-[#F0EBDD] font-medium flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                  Spacecraft Exploded-View Kinematics
+                  Spacecraft exploded-view kinematics
                 </span>
-                <span className="text-[#A6B7D4] font-bold">{Math.round(explodedRatio * 100)}% Displaced</span>
+                <span className="text-[#A6B7D4] font-medium">{Math.round(explodedRatio * 100)}% Displaced</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-[10px] text-[#838FA3] hidden sm:inline">Flight (0%)</span>
+                <span className="text-[11px] text-[#7A8296] hidden sm:inline">Flight (0%)</span>
                 <input
                   type="range"
                   min="0"
@@ -1199,11 +1199,11 @@ export default function EarthObservatory3D({
                       setCameraPreset('instrument');
                     }
                   }}
-                  className="flex-1 h-1.5 bg-[#1D2436] rounded-lg appearance-none cursor-pointer accent-[#A6B7D4]"
+                  className="flex-1 h-1.5 bg-[#0E1118] rounded-lg appearance-none cursor-pointer accent-[#A6B7D4]"
                 />
-                <span className="text-[10px] text-[#838FA3] hidden sm:inline">Exploded (100%)</span>
+                <span className="text-[11px] text-[#7A8296] hidden sm:inline">Exploded (100%)</span>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#B5BDCC] pt-0.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A3A9B8] pt-0.5">
                 <span className="truncate">Displaces: Solar Wings · High-Gain Dish · MERRA-2 Spectrometer · LiDAR</span>
                 <button
                   type="button"
@@ -1212,7 +1212,7 @@ export default function EarthObservatory3D({
                     setExplodedRatio(next);
                     if (next > 0) setCameraPreset('instrument');
                   }}
-                  className="text-[#A6B7D4] hover:underline cursor-pointer font-semibold shrink-0"
+                  className="text-[#A6B7D4] hover:underline cursor-pointer font-medium shrink-0"
                 >
                   {explodedRatio > 0 ? 'Reset to Flight (0%)' : 'Expand Subassemblies (85%)'}
                 </button>
@@ -1222,22 +1222,22 @@ export default function EarthObservatory3D({
 
           {activeTab === 'layers' && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-[10px] text-[#B5BDCC] uppercase tracking-wider">Atmospheric LiDAR Mode:</span>
+              <span className="text-[11px] text-[#A3A9B8]">Atmospheric LiDAR Mode:</span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {[
-                  { id: 'pm25', label: 'PM2.5 Aerosol Burden', color: 'border-[#F16C72] text-[#F16C72]' },
+                  { id: 'pm25', label: 'PM2.5 Aerosol Burden', color: 'border-[#E5484D] text-[#E5484D]' },
                   { id: 'inversion', label: 'Boundary Layer Inversion Lid', color: 'border-[#A6B7D4] text-[#A6B7D4]' },
-                  { id: 'precip', label: 'Cloud Rain Wet Deposition', color: 'border-[#35C98B] text-[#35C98B]' },
+                  { id: 'precip', label: 'Cloud Rain Wet Deposition', color: 'border-[#4CC38A] text-[#4CC38A]' },
                   { id: 'aod', label: 'MODIS Aerosol Optical Depth', color: 'border-[#F0B44D] text-[#F0B44D]' }
                 ].map((layer) => (
                   <button
                     key={layer.id}
                     type="button"
                     onClick={() => setActiveAtmosphereLayer(layer.id as any)}
-                    className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer text-[10px] sm:text-[11px] ${
+                    className={`px-2.5 py-1 rounded-lg border transition cursor-pointer text-[11px] sm:text-[11px] ${
                       activeAtmosphereLayer === layer.id
-                        ? `bg-[#1D2436] ${layer.color} font-bold shadow-sm`
-                        : 'bg-[#1D2436] text-[#B5BDCC] border-[#48516A] hover:text-[#F0EBDD]'
+                        ? `bg-[#0E1118] ${layer.color} font-medium shadow-sm`
+                        : 'bg-[#0E1118] text-[#A3A9B8] border-[#252A35] hover:text-[#F0EBDD]'
                     }`}
                   >
                     {layer.label}
@@ -1248,22 +1248,22 @@ export default function EarthObservatory3D({
           )}
 
           {activeTab === 'telemetry' && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-mono">
-              <div className="p-2 bg-[#1D2436] rounded-xl border border-[#48516A]">
-                <div className="text-[#838FA3]">Altitude / Speed:</div>
-                <div className="text-[#F0EBDD] font-bold">{liveTelemetry.altitudeKm} km · {liveTelemetry.velocityKmS} km/s</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+              <div className="p-2 bg-[#0E1118] rounded-xl border border-[#252A35]">
+                <div className="text-[#7A8296]">Altitude / Speed:</div>
+                <div className="text-[#F0EBDD] font-medium">{liveTelemetry.altitudeKm} km · {liveTelemetry.velocityKmS} km/s</div>
               </div>
-              <div className="p-2 bg-[#1D2436] rounded-xl border border-[#48516A]">
-                <div className="text-[#838FA3]">Subsatellite Point:</div>
-                <div className="text-[#A6B7D4] font-bold">{liveTelemetry.subsatelliteLat}°N, {liveTelemetry.subsatelliteLon}°E</div>
+              <div className="p-2 bg-[#0E1118] rounded-xl border border-[#252A35]">
+                <div className="text-[#7A8296]">Subsatellite Point:</div>
+                <div className="text-[#A6B7D4] font-medium">{liveTelemetry.subsatelliteLat}°N, {liveTelemetry.subsatelliteLon}°E</div>
               </div>
-              <div className="p-2 bg-[#1D2436] rounded-xl border border-[#48516A]">
-                <div className="text-[#838FA3]">Solar Array Power:</div>
-                <div className="text-[#35C98B] font-bold">{liveTelemetry.solarPowerWatts} Watts</div>
+              <div className="p-2 bg-[#0E1118] rounded-xl border border-[#252A35]">
+                <div className="text-[#7A8296]">Solar array power</div>
+                <div className="text-[#4CC38A] font-medium">{liveTelemetry.solarPowerWatts} Watts</div>
               </div>
-              <div className="p-2 bg-[#1D2436] rounded-xl border border-[#48516A]">
-                <div className="text-[#838FA3]">LiDAR Sounder PBL Height:</div>
-                <div className="text-[#D28B71] font-bold">{liveTelemetry.pblHeightMeters} m MSL</div>
+              <div className="p-2 bg-[#0E1118] rounded-xl border border-[#252A35]">
+                <div className="text-[#7A8296]">LiDAR Sounder PBL Height:</div>
+                <div className="text-[#A3A9B8] font-medium">{liveTelemetry.pblHeightMeters} m MSL</div>
               </div>
             </div>
           )}

@@ -25,17 +25,16 @@ import {
   Legend,
   ReferenceLine 
 } from 'recharts';
-import { 
-  Search, 
-  AlertTriangle, 
-  RotateCw, 
-  BrainCircuit, 
-  MapPin, 
-  Calendar, 
-  Info, 
+import {
+  Search,
+  AlertTriangle,
+  RotateCw,
+  BrainCircuit,
+  MapPin,
+  Calendar,
+  Info,
   ShieldCheck,
   ExternalLink,
-  Sparkles,
   Award,
   Thermometer,
   Compass,
@@ -260,39 +259,30 @@ export default function TrendDetective() {
   }, [investigationData]);
 
   return (
-    <PageContainer title="Earth System Trend Detective — NASA Hackathon Benchmark">
+    <PageContainer title="Trend Detective" subtitle="Mann-Kendall trend test and Sen’s slope on NASA POWER series">
       <div className="space-y-5 max-w-[1700px] mx-auto pb-12 font-sans">
         
         {/* Top Control Bar with Mac Dots & Multi-Mode Navigation */}
-        <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-[#1D2436] rounded-md border border-[#2D354A]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F16C72]"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F0B44D]"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-[#35C98B]"></span>
-            </div>
-            <div className="h-4 w-px bg-[#48516A]"></div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold tracking-wider text-[#F0EBDD]">EARTH SYSTEM TREND DETECTIVE</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#1D2436] text-[#A6B7D4] border border-[#48516A] font-semibold">
-                NASA POWER DAILY KERNEL
-              </span>
+              <span className="text-sm text-[#F0EBDD]">Mode</span>
               {isCached && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#D28B71]/15 text-[#D28B71] border border-[#D28B71]/50 font-semibold flex items-center gap-1">
-                  <span>⚡</span> [CACHED OBSERVATION]
+                <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#1A1E28] text-[#A3A9B8] border border-[#252A35] font-medium flex items-center gap-1">
+                  Cached observation
                 </span>
               )}
             </div>
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="flex items-center gap-1.5 bg-[#1D2436] p-1 rounded-lg border border-[#48516A]">
+          <div className="flex items-center gap-1.5 bg-[#0E1118] p-1 rounded-lg border border-[#252A35]">
             <button
               onClick={() => setActiveMode('detective')}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeMode === 'detective'
-                  ? 'bg-[#A6B7D4] text-[#171B2B] font-bold shadow-sm'
-                  : 'text-[#B5BDCC] hover:text-[#F0EBDD] hover:bg-[#232A3D]'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
+                  : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
               <Search className="w-3.5 h-3.5" />
@@ -300,10 +290,10 @@ export default function TrendDetective() {
             </button>
             <button
               onClick={() => setActiveMode('historical')}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeMode === 'historical'
-                  ? 'bg-[#A6B7D4] text-[#171B2B] font-bold shadow-sm'
-                  : 'text-[#B5BDCC] hover:text-[#F0EBDD] hover:bg-[#232A3D]'
+                  ? 'bg-[#1A1E28] text-[#F0EBDD] shadow-[inset_0_1px_0_rgba(240,235,221,0.06)]'
+                  : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
               <History className="w-3.5 h-3.5" />
@@ -311,10 +301,10 @@ export default function TrendDetective() {
             </button>
             <button
               onClick={() => setActiveMode('3d-column')}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
                 activeMode === '3d-column'
-                  ? 'bg-[#D28B71] text-[#171B2B] font-bold shadow-sm'
-                  : 'text-[#B5BDCC] hover:text-[#F0EBDD] hover:bg-[#232A3D]'
+                  ? 'bg-[#D28B71] text-[#0B0D14] font-medium shadow-sm'
+                  : 'text-[#A3A9B8] hover:text-[#F0EBDD] hover:bg-[#11141C]'
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
@@ -328,33 +318,33 @@ export default function TrendDetective() {
           initial={{ opacity: 0, y: 12 }} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="relative overflow-hidden bg-[#353D55] border border-[#48516A] rounded-xl p-5 shadow-xl"
+          className="relative overflow-hidden bg-[#151922] border border-[#252A35] rounded-xl p-5"
         >
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#232A3D] border border-[#48516A] rounded text-[11px] font-mono text-[#A6B7D4]">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#11141C] border border-[#252A35] rounded text-[11px] font-mono text-[#A6B7D4]">
                 <Award className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                <span>NASA SPACE APPS CHALLENGE · BE AN EARTH SYSTEM TREND DETECTIVE</span>
+                <span>NASA Space Apps Challenge 2026</span>
               </div>
               
-              <h1 className="text-xl sm:text-2xl font-black text-[#F0EBDD] tracking-tight">
-                Case Study: Nagpur Decadal Air Temperature Trajectory (2001–2025)
+              <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD] tracking-tight">
+                Nagpur air temperature, 2001–2025
               </h1>
               
-              <p className="text-xs text-[#B5BDCC] leading-relaxed">
+              <p className="text-xs text-[#A3A9B8] leading-relaxed">
                 Empirical environmental trend analysis using the official <strong className="text-[#F0EBDD]">NASA POWER Daily Point API</strong>. 
-                Daily near-surface temperature (T2M) observations from MERRA-2 assimilation (<span className="text-[#A6B7D4] font-mono font-bold">9,131 days</span>) aggregated into annual averages, 
+                Daily near-surface temperature (T2M) observations from MERRA-2 assimilation (<span className="text-[#A6B7D4] font-mono font-medium">9,131 days</span>) aggregated into annual averages, 
                 evaluated with Ordinary Least Squares (OLS) regression, Sen's robust slope estimator, and the non-parametric Mann-Kendall test.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-[#B5BDCC] font-mono">
-                <span className="flex items-center gap-1.5 text-[#A6B7D4] bg-[#232A3D] px-2 py-0.5 rounded border border-[#48516A]">
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-[#A3A9B8] font-mono">
+                <span className="flex items-center gap-1.5 text-[#A6B7D4] bg-[#11141C] px-2 py-0.5 rounded border border-[#252A35]">
                   <MapPin className="w-3.5 h-3.5" /> 21.1458° N, 79.0882° E
                 </span>
-                <span className="flex items-center gap-1.5 text-[#F0B44D] bg-[#232A3D] px-2 py-0.5 rounded border border-[#48516A]">
+                <span className="flex items-center gap-1.5 text-[#F0B44D] bg-[#11141C] px-2 py-0.5 rounded border border-[#252A35]">
                   <Thermometer className="w-3.5 h-3.5" /> T2M Air Temperature (°C)
                 </span>
-                <span className="flex items-center gap-1.5 text-[#35C98B] bg-[#232A3D] px-2 py-0.5 rounded border border-[#48516A]">
+                <span className="flex items-center gap-1.5 text-[#4CC38A] bg-[#11141C] px-2 py-0.5 rounded border border-[#252A35]">
                   <Calendar className="w-3.5 h-3.5" /> 2001–2025 (25 Years Daily)
                 </span>
               </div>
@@ -364,17 +354,17 @@ export default function TrendDetective() {
               <button
                 onClick={handleLoadNagpurCaseStudy}
                 disabled={loading}
-                className="px-5 py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#171B2B] font-black text-xs tracking-wider rounded-lg transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-medium text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Sparkles className="w-4 h-4 text-[#171B2B]" />
-                <span>INVESTIGATE NAGPUR BENCHMARK</span>
+                <BrainCircuit className="w-4 h-4 text-[#0B0D14]" />
+                <span>Investigate Nagpur benchmark</span>
               </button>
 
               <Link
                 to={`/ai-insights?lat=${investigationData?.lat || 21.1458}&lon=${investigationData?.lon || 79.0882}&param=T2M`}
-                className="px-4 py-2 bg-[#232A3D] hover:bg-[#2B3349] text-[#F0EBDD] border border-[#48516A] rounded-lg text-xs font-mono flex items-center justify-center gap-1.5 transition-colors"
+                className="px-4 py-2 bg-[#11141C] hover:bg-[#1A1E28] text-[#F0EBDD] border border-[#252A35] rounded-lg text-xs font-mono flex items-center justify-center gap-1.5 transition-colors"
               >
-                <BrainCircuit className="w-3.5 h-3.5 text-[#D28B71]" />
+                <BrainCircuit className="w-3.5 h-3.5 text-[#A3A9B8]" />
                 <span>AI Scientific Synthesis</span>
               </Link>
             </div>
@@ -385,106 +375,106 @@ export default function TrendDetective() {
         {analysis && (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {/* 1. Rate per Decade */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="text-[10px] font-mono uppercase text-[#B5BDCC] tracking-wider flex items-center justify-between">
-                <span>Slope Rate</span>
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+              <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
+                <span>Slope rate</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A6B7D4]"></span>
               </div>
               <div className="my-2">
-                <div className={`text-xl font-mono font-black ${
+                <div className={`text-xl font-mono font-medium ${
                   analysis.mannKendall.trend === 'increasing' ? 'text-[#F0B44D]' :
                   analysis.mannKendall.trend === 'decreasing' ? 'text-[#A6B7D4]' : 'text-[#F0EBDD]'
                 }`}>
                   {analysis.regression.trendPerDecade > 0 ? '+' : ''}{analysis.regression.trendPerDecade.toFixed(3)}
                 </div>
-                <div className="text-[10px] font-mono text-[#B5BDCC]">°C / decade (OLS)</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">°C / decade (OLS)</div>
               </div>
-              <div className="text-[9px] font-mono text-[#A6B7D4]">
+              <div className="text-[11px] font-mono text-[#A6B7D4]">
                 Annual: {(analysis.regression.slope).toFixed(4)} °C/yr
               </div>
             </div>
 
             {/* 2. Mann-Kendall Z-score */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="text-[10px] font-mono uppercase text-[#B5BDCC] tracking-wider flex items-center justify-between">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+              <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span>Mann-Kendall Z</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#35C98B]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]"></span>
               </div>
               <div className="my-2">
-                <div className="text-xl font-mono font-black text-[#F0EBDD]">
+                <div className="text-xl font-mono font-medium text-[#F0EBDD]">
                   {analysis.mannKendall.z > 0 ? '+' : ''}{analysis.mannKendall.z.toFixed(3)}
                 </div>
-                <div className="text-[10px] font-mono text-[#B5BDCC]">Standardized Normal</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Standardized normal</div>
               </div>
-              <div className="text-[9px] font-mono text-[#B5BDCC]">
+              <div className="text-[11px] font-mono text-[#A3A9B8]">
                 S = {analysis.mannKendall.s} · Var: {analysis.mannKendall.varS.toFixed(0)}
               </div>
             </div>
 
             {/* 3. Significance P-Value */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="text-[10px] font-mono uppercase text-[#B5BDCC] tracking-wider flex items-center justify-between">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+              <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span>Significance (p)</span>
-                <span className={`w-1.5 h-1.5 rounded-full ${analysis.mannKendall.pValue < 0.05 ? 'bg-[#35C98B]' : 'bg-[#838FA3]'}`}></span>
+                <span className={`w-1.5 h-1.5 rounded-full ${analysis.mannKendall.pValue < 0.05 ? 'bg-[#4CC38A]' : 'bg-[#7A8296]'}`}></span>
               </div>
               <div className="my-2">
-                <div className={`text-xl font-mono font-black ${analysis.mannKendall.pValue < 0.05 ? 'text-[#35C98B]' : 'text-[#F0EBDD]'}`}>
+                <div className={`text-xl font-mono font-medium ${analysis.mannKendall.pValue < 0.05 ? 'text-[#4CC38A]' : 'text-[#F0EBDD]'}`}>
                   {analysis.mannKendall.pValue < 0.001 ? '< 0.001' : analysis.mannKendall.pValue.toFixed(4)}
                 </div>
-                <div className="text-[10px] font-mono text-[#B5BDCC]">Threshold α = 0.05</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Threshold α = 0.05</div>
               </div>
-              <div className="text-[9px] font-mono text-[#35C98B] font-semibold">
-                {analysis.mannKendall.pValue < 0.05 ? '★ STATISTICALLY SIGNIFICANT' : 'NO SIGNIFICANT TREND'}
+              <div className="text-[11px] font-mono text-[#4CC38A] font-medium">
+                {analysis.mannKendall.pValue < 0.05 ? 'Statistically significant' : 'No significant trend'}
               </div>
             </div>
 
             {/* 4. Sen's Robust Slope */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="text-[10px] font-mono uppercase text-[#B5BDCC] tracking-wider flex items-center justify-between">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+              <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span>Sen's Slope</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D28B71]"></span>
               </div>
               <div className="my-2">
-                <div className="text-xl font-mono font-black text-[#D28B71]">
+                <div className="text-xl font-mono font-medium text-[#A3A9B8]">
                   {analysis.senSlopePerDecade > 0 ? '+' : ''}{analysis.senSlopePerDecade.toFixed(3)}
                 </div>
-                <div className="text-[10px] font-mono text-[#B5BDCC]">°C / decade (Median)</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">°C / decade (Median)</div>
               </div>
-              <div className="text-[9px] font-mono text-[#B5BDCC]">
+              <div className="text-[11px] font-mono text-[#A3A9B8]">
                 Robust to outlier years
               </div>
             </div>
 
             {/* 5. R-Squared Goodness */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="text-[10px] font-mono uppercase text-[#B5BDCC] tracking-wider flex items-center justify-between">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+              <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span>R² Goodness</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A6B7D4]"></span>
               </div>
               <div className="my-2">
-                <div className="text-xl font-mono font-black text-[#A6B7D4]">
+                <div className="text-xl font-mono font-medium text-[#A6B7D4]">
                   {(analysis.regression.r2 * 100).toFixed(1)}%
                 </div>
-                <div className="text-[10px] font-mono text-[#B5BDCC]">Variance Explained</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Variance explained</div>
               </div>
-              <div className="text-[9px] font-mono text-[#B5BDCC]">
+              <div className="text-[11px] font-mono text-[#A3A9B8]">
                 r = {Math.sqrt(Math.max(0, analysis.regression.r2)).toFixed(3)}
               </div>
             </div>
 
             {/* 6. Observation Integrity */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-3 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="text-[10px] font-mono uppercase text-[#B5BDCC] tracking-wider flex items-center justify-between">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+              <div className="text-[11px] font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span>Observations</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#35C98B]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A]"></span>
               </div>
               <div className="my-2">
-                <div className="text-xl font-mono font-black text-[#F0EBDD]">
+                <div className="text-xl font-mono font-medium text-[#F0EBDD]">
                   {investigationData?.totalDailyObservations.toLocaleString() || '9,131'}
                 </div>
-                <div className="text-[10px] font-mono text-[#B5BDCC]">Daily Observations</div>
+                <div className="text-[11px] font-mono text-[#A3A9B8]">Daily observations</div>
               </div>
-              <div className="text-[9px] font-mono text-[#35C98B]">
+              <div className="text-[11px] font-mono text-[#4CC38A]">
                 100% NASA Quality Valid
               </div>
             </div>
@@ -492,36 +482,36 @@ export default function TrendDetective() {
         )}
 
         {/* Parameters & Coordinate Console */}
-        <div className="bg-[#232A3D] border border-[#48516A] rounded-xl p-4 shadow-lg space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#48516A] pb-3">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#F0EBDD] uppercase tracking-wider">
+        <div className="bg-[#11141C] border border-[#252A35] rounded-xl p-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
+            <div className="flex items-center gap-2 text-xs font-mono font-medium text-[#F0EBDD]">
               <Compass className="w-4 h-4 text-[#A6B7D4]" />
-              <span>Target Coordinates & Historical Bounds</span>
+              <span>Target coordinates & historical bounds</span>
             </div>
             
             <button
               onClick={() => setIsCustom(!isCustom)}
               className="text-xs font-mono text-[#A6B7D4] hover:text-[#F0EBDD] transition-colors cursor-pointer"
             >
-              {isCustom ? '← Switch to Benchmark Presets' : '+ Enter Custom Coordinates'}
+              {isCustom ? 'Use preset stations' : 'Enter coordinates'}
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Location Selector */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-[#B5BDCC] flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic Station
+              <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#A6B7D4]" /> Geographic station
               </label>
               {!isCustom ? (
                 <select
                   value={selectedPresetIdx}
                   onChange={(e) => setSelectedPresetIdx(Number(e.target.value))}
-                  className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4] font-medium"
+                  className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] focus:outline-none focus:border-[#A6B7D4] font-medium"
                 >
                   {PRESET_LOCATIONS.map((loc, idx) => (
                     <option key={loc.name} value={idx}>
-                      {loc.name} ({loc.region}) {idx === 0 ? '★ Hackathon Case Study' : ''}
+                      {loc.name} ({loc.region}) {idx === 0 ? '· Hackathon case study' : ''}
                     </option>
                   ))}
                 </select>
@@ -533,7 +523,7 @@ export default function TrendDetective() {
                     placeholder="Lat"
                     value={customLat}
                     onChange={(e) => setCustomLat(parseFloat(e.target.value) || 0)}
-                    className="bg-[#1D2436] border border-[#48516A] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#F0EBDD]"
+                    className="bg-[#0E1118] border border-[#252A35] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#F0EBDD]"
                   />
                   <input
                     type="number"
@@ -541,11 +531,11 @@ export default function TrendDetective() {
                     placeholder="Lon"
                     value={customLon}
                     onChange={(e) => setCustomLon(parseFloat(e.target.value) || 0)}
-                    className="bg-[#1D2436] border border-[#48516A] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#F0EBDD]"
+                    className="bg-[#0E1118] border border-[#252A35] rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#F0EBDD]"
                   />
                 </div>
               )}
-              <div className="text-[10px] font-mono text-[#838FA3]">
+              <div className="text-[11px] font-mono text-[#7A8296]">
                 {!isCustom 
                   ? `${PRESET_LOCATIONS[selectedPresetIdx].lat.toFixed(4)}°N, ${PRESET_LOCATIONS[selectedPresetIdx].lon.toFixed(4)}°E` 
                   : `Custom: ${customLat.toFixed(4)}°N, ${customLon.toFixed(4)}°E`}
@@ -554,31 +544,31 @@ export default function TrendDetective() {
 
             {/* Variable Indicator */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-[#B5BDCC] flex items-center gap-1.5">
-                <Thermometer className="w-3.5 h-3.5 text-[#F0B44D]" /> Environmental Variable
+              <label className="text-xs font-mono text-[#A3A9B8] flex items-center gap-1.5">
+                <Thermometer className="w-3.5 h-3.5 text-[#F0B44D]" /> Environmental variable
               </label>
-              <div className="w-full bg-[#1D2436] border border-[#48516A] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] flex items-center justify-between">
-                <span className="font-bold text-[#A6B7D4]">T2M (Air Temperature)</span>
-                <span className="text-[11px] font-mono text-[#B5BDCC]">°C (2M Altitude)</span>
+              <div className="w-full bg-[#0E1118] border border-[#252A35] rounded-lg px-3 py-2 text-xs font-mono text-[#F0EBDD] flex items-center justify-between">
+                <span className="font-medium text-[#A6B7D4]">T2M (Air Temperature)</span>
+                <span className="text-[11px] font-mono text-[#A3A9B8]">°C (2M Altitude)</span>
               </div>
-              <div className="text-[10px] font-mono text-[#838FA3]">
+              <div className="text-[11px] font-mono text-[#7A8296]">
                 NASA MERRA-2 Assimilated Near-Surface
               </div>
             </div>
 
             {/* Temporal Bounds */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-[#B5BDCC] flex items-center justify-between">
+              <label className="text-xs font-mono text-[#A3A9B8] flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation Range
+                  <Calendar className="w-3.5 h-3.5 text-[#A6B7D4]" /> Observation range
                 </span>
-                <span className="text-[10px] font-mono text-[#A6B7D4]">{endYear - startYear + 1} Years</span>
+                <span className="text-[11px] font-mono text-[#A6B7D4]">{endYear - startYear + 1} Years</span>
               </label>
               <div className="flex items-center gap-2">
                 <select
                   value={startYear}
                   onChange={(e) => setStartYear(Number(e.target.value))}
-                  className="w-1/2 bg-[#1D2436] border border-[#48516A] rounded-lg px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
+                  className="w-1/2 bg-[#0E1118] border border-[#252A35] rounded-lg px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
                 >
                   {[2001, 2005, 2010, 2015].map(yr => (
                     <option key={yr} value={yr}>From {yr}</option>
@@ -587,14 +577,14 @@ export default function TrendDetective() {
                 <select
                   value={endYear}
                   onChange={(e) => setEndYear(Number(e.target.value))}
-                  className="w-1/2 bg-[#1D2436] border border-[#48516A] rounded-lg px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
+                  className="w-1/2 bg-[#0E1118] border border-[#252A35] rounded-lg px-2.5 py-2 text-xs font-mono text-[#F0EBDD]"
                 >
                   {[2020, 2022, 2024, 2025].map(yr => (
                     <option key={yr} value={yr}>To {yr}</option>
                   ))}
                 </select>
               </div>
-              <div className="text-[10px] font-mono text-[#838FA3]">
+              <div className="text-[11px] font-mono text-[#7A8296]">
                 NASA Daily Time-Series Resolution
               </div>
             </div>
@@ -604,10 +594,10 @@ export default function TrendDetective() {
               <button
                 onClick={() => runInvestigation(true)}
                 disabled={loading}
-                className="w-full bg-[#353D55] hover:bg-[#2B3349] text-[#A6B7D4] hover:text-[#F0EBDD] border border-[#48516A] rounded-lg py-2.5 px-4 text-xs font-mono font-bold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#151922] hover:bg-[#1A1E28] text-[#A6B7D4] hover:text-[#F0EBDD] border border-[#252A35] rounded-lg py-2.5 px-4 text-xs font-mono font-medium flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
               >
                 <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                <span>{loading ? 'Retrieving Observations...' : 'Re-Run Mann-Kendall Kernel'}</span>
+                <span>{loading ? 'Retrieving observations…' : 'Run Mann-Kendall again'}</span>
               </button>
             </div>
           </div>
@@ -617,12 +607,11 @@ export default function TrendDetective() {
         {activeMode === 'detective' && (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
             {/* Main Interactive Chart Section (3 Columns) */}
-            <div className="lg:col-span-3 bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#48516A] pb-3">
+            <div className="lg:col-span-3 bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#A6B7D4]"></div>
-                  <h3 className="text-xs font-mono font-bold text-[#F0EBDD] uppercase tracking-wider">
-                    Annual Mean Temperature Time-Series & Statistical Fits
+                  <h3 className="text-xs font-medium text-[#F0EBDD]">
+                    Annual mean temperature and fitted trends
                   </h3>
                 </div>
 
@@ -630,20 +619,20 @@ export default function TrendDetective() {
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <button
                     onClick={() => setShowOLS(!showOLS)}
-                    className={`px-2.5 py-1 rounded border text-[11px] transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded border text-[11px] transition cursor-pointer ${
                       showOLS 
-                        ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/60 font-semibold' 
-                        : 'bg-[#1D2436] text-[#838FA3] border-[#2D354A]'
+                        ? 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent font-medium' 
+                        : 'bg-[#0E1118] text-[#7A8296] border-[#1B1F28]'
                     }`}
                   >
                     OLS Regression
                   </button>
                   <button
                     onClick={() => setShowSen(!showSen)}
-                    className={`px-2.5 py-1 rounded border text-[11px] transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded border text-[11px] transition cursor-pointer ${
                       showSen 
-                        ? 'bg-[#D28B71]/20 text-[#D28B71] border-[#D28B71]/60 font-semibold' 
-                        : 'bg-[#1D2436] text-[#838FA3] border-[#2D354A]'
+                        ? 'bg-[#1A1E28] text-[#A3A9B8] border-[#252A35] font-medium' 
+                        : 'bg-[#0E1118] text-[#7A8296] border-[#1B1F28]'
                     }`}
                   >
                     Sen's Median Line
@@ -651,7 +640,7 @@ export default function TrendDetective() {
                   <button
                     onClick={handleExportToDocs}
                     disabled={savingDoc}
-                    className="flex items-center gap-1.5 px-3 py-1 bg-[#232A3D] hover:bg-[#2B3349] text-[#A6B7D4] rounded border border-[#48516A] font-semibold text-[11px] transition-all cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-1 bg-[#11141C] hover:bg-[#1A1E28] text-[#A6B7D4] rounded border border-[#252A35] font-medium text-[11px] transition cursor-pointer disabled:opacity-50"
                   >
                     {savingDoc ? 'Saving...' : <><FileText className="w-3 h-3"/> Save to Docs</>}
                   </button>
@@ -661,29 +650,29 @@ export default function TrendDetective() {
               {/* Chart */}
               <div className="h-80 w-full">
                 {loading ? (
-                  <div className="h-full flex items-center justify-center flex-col gap-3 text-[#B5BDCC] font-mono text-xs">
+                  <div className="h-full flex items-center justify-center flex-col gap-3 text-[#A3A9B8] font-mono text-xs">
                     <RotateCw className="w-8 h-8 text-[#A6B7D4] animate-spin" />
                     <span>Ingesting NASA POWER Daily Observations...</span>
                   </div>
                 ) : chartData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#2D354A" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#1B1F28" vertical={false} />
                       <XAxis 
                         dataKey="year" 
-                        stroke="#48516A" 
-                        tick={{ fill: '#838FA3', fontSize: 11, fontFamily: 'monospace' }}
+                        stroke="#252A35" 
+                        tick={{ fill: '#7A8296', fontSize: 11, fontFamily: 'monospace' }}
                       />
                       <YAxis 
                         domain={['dataMin - 0.5', 'dataMax + 0.5']}
-                        stroke="#48516A"
-                        tick={{ fill: '#838FA3', fontSize: 11, fontFamily: 'monospace' }}
+                        stroke="#252A35"
+                        tick={{ fill: '#7A8296', fontSize: 11, fontFamily: 'monospace' }}
                         unit="°C"
                       />
                       <Tooltip
                         contentStyle={{ 
-                          backgroundColor: '#232A3D', 
-                          borderColor: '#48516A', 
+                          backgroundColor: '#11141C', 
+                          borderColor: '#252A35', 
                           borderRadius: '8px',
                           color: '#F0EBDD',
                           fontFamily: 'monospace',
@@ -696,7 +685,7 @@ export default function TrendDetective() {
                       <Line 
                         type="monotone" 
                         dataKey="observed" 
-                        name="Observed Annual Mean (°C)" 
+                        name="Observed annual mean (°C)" 
                         stroke="#A6B7D4" 
                         strokeWidth={2.5}
                         dot={{ r: 4, fill: '#A6B7D4' }}
@@ -726,7 +715,7 @@ export default function TrendDetective() {
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="h-full flex items-center justify-center text-[#838FA3] font-mono text-xs">
+                  <div className="h-full flex items-center justify-center text-[#7A8296] font-mono text-xs">
                     No observation points available.
                   </div>
                 )}
@@ -734,16 +723,16 @@ export default function TrendDetective() {
 
               {/* Empirical Findings Callout */}
               {analysis && (
-                <div className="bg-[#232A3D] border border-[#48516A] rounded-lg p-3 text-xs font-mono text-[#B5BDCC] flex items-start gap-3">
+                <div className="bg-[#11141C] border border-[#252A35] rounded-lg p-3 text-xs font-mono text-[#A3A9B8] flex items-start gap-3">
                   <Info className="w-4 h-4 text-[#A6B7D4] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <div className="text-[#F0EBDD] font-bold">
-                      EMPIRICAL RESULT: {analysis.mannKendall.trend.toUpperCase()} TREND ({analysis.mannKendall.pValue < 0.05 ? 'STATISTICALLY SIGNIFICANT' : 'NOT STATISTICALLY SIGNIFICANT'})
+                    <div className="text-[#F0EBDD] font-medium">
+                      EMPIRICAL RESULT: {analysis.mannKendall.trend.toUpperCase()} TREND ({analysis.mannKendall.pValue < 0.05 ? 'Statistically significant' : 'Not statistically significant'})
                     </div>
-                    <div className="text-[#B5BDCC] leading-relaxed">
+                    <div className="text-[#A3A9B8] leading-relaxed">
                       Over the {analysis.stats.count}-year period ({startYear}–{endYear}), annual mean air temperature changed at an estimated rate of{' '}
                       <strong className="text-[#A6B7D4] font-mono">{analysis.regression.trendPerDecade > 0 ? '+' : ''}{analysis.regression.trendPerDecade.toFixed(3)} °C / decade</strong> (OLS) and{' '}
-                      <strong className="text-[#D28B71] font-mono">{analysis.senSlopePerDecade > 0 ? '+' : ''}{analysis.senSlopePerDecade.toFixed(3)} °C / decade</strong> (Sen's Slope). 
+                      <strong className="text-[#A3A9B8] font-mono">{analysis.senSlopePerDecade > 0 ? '+' : ''}{analysis.senSlopePerDecade.toFixed(3)} °C / decade</strong> (Sen's Slope). 
                       The Mann-Kendall test yielded Z = {analysis.mannKendall.z.toFixed(3)}, p = {analysis.mannKendall.pValue.toFixed(4)}.
                     </div>
                   </div>
@@ -754,53 +743,53 @@ export default function TrendDetective() {
             {/* Right Diagnostic Engine Panel (1 Column) */}
             <div className="space-y-4">
               {/* Statistical Summary Card */}
-              <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl space-y-3">
-                <div className="flex items-center justify-between border-b border-[#48516A] pb-2">
-                  <span className="text-xs font-mono font-bold text-[#F0EBDD] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
+                  <span className="text-xs font-mono font-medium text-[#F0EBDD] flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#A6B7D4]" />
-                    Diagnostics & Hypotheses
+                    Diagnostics & hypotheses
                   </span>
-                  <span className="text-[10px] font-mono text-[#A6B7D4]">α = 0.05</span>
+                  <span className="text-[11px] font-mono text-[#A6B7D4]">α = 0.05</span>
                 </div>
 
                 <div className="space-y-2 text-xs font-mono">
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Observed Mean</span>
-                    <span className="text-[#F0EBDD] font-bold">{analysis?.stats.mean.toFixed(2)} °C</span>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Observed mean</span>
+                    <span className="text-[#F0EBDD] font-medium">{analysis?.stats.mean.toFixed(2)} °C</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Median (50th %ile)</span>
-                    <span className="text-[#F0EBDD] font-bold">{analysis?.stats.median.toFixed(2)} °C</span>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Median (50th %ile)</span>
+                    <span className="text-[#F0EBDD] font-medium">{analysis?.stats.median.toFixed(2)} °C</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Historical Min</span>
-                    <span className="text-[#A6B7D4] font-bold">{analysis?.stats.min.toFixed(2)} °C</span>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Historical min</span>
+                    <span className="text-[#A6B7D4] font-medium">{analysis?.stats.min.toFixed(2)} °C</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Historical Max</span>
-                    <span className="text-[#F0B44D] font-bold">{analysis?.stats.max.toFixed(2)} °C</span>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Historical max</span>
+                    <span className="text-[#F0B44D] font-medium">{analysis?.stats.max.toFixed(2)} °C</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Kendall Score S</span>
-                    <span className="text-[#F0EBDD] font-bold">{analysis?.mannKendall.s}</span>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Kendall Score S</span>
+                    <span className="text-[#F0EBDD] font-medium">{analysis?.mannKendall.s}</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Variance Var(S)</span>
-                    <span className="text-[#F0EBDD] font-bold">{analysis?.mannKendall.varS.toFixed(1)}</span>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Variance Var(S)</span>
+                    <span className="text-[#F0EBDD] font-medium">{analysis?.mannKendall.varS.toFixed(1)}</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#48516A]/60">
-                    <span className="text-[#B5BDCC]">Lag-1 Autocorr (r₁)</span>
-                    <span className={`font-bold ${Math.abs(lag1Autocorr) > 0.25 ? 'text-[#F0B44D]' : 'text-[#35C98B]'}`}>
+                  <div className="flex justify-between py-1 border-b border-[#252A35]/60">
+                    <span className="text-[#A3A9B8]">Lag-1 Autocorr (r₁)</span>
+                    <span className={`font-medium ${Math.abs(lag1Autocorr) > 0.25 ? 'text-[#F0B44D]' : 'text-[#4CC38A]'}`}>
                       {lag1Autocorr}
                     </span>
                   </div>
                 </div>
 
                 {/* Autocorrelation caveat warning */}
-                <div className="p-2.5 bg-[#232A3D] rounded-lg border border-[#48516A] text-[10px] font-mono text-[#B5BDCC] space-y-1">
-                  <div className="text-[#F0EBDD] font-semibold flex items-center gap-1">
+                <div className="p-2.5 bg-[#11141C] rounded-lg border border-[#252A35] text-[11px] font-mono text-[#A3A9B8] space-y-1">
+                  <div className="text-[#F0EBDD] font-medium flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3 text-[#F0B44D]" />
-                    <span>Serial Correlation Caveat</span>
+                    <span>Serial correlation caveat</span>
                   </div>
                   <p>
                     Positive lag-1 autocorrelation (r₁ &gt; 0.2) can inflate Type-I error rates in standard Mann-Kendall tests. For robust verification, Sen's median slope is reported alongside.
@@ -809,15 +798,15 @@ export default function TrendDetective() {
               </div>
 
               {/* Data Provenance Card */}
-              <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl space-y-2 text-xs font-mono">
-                <div className="text-xs font-bold text-[#F0EBDD] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-2 text-xs font-mono">
+                <div className="text-xs font-medium text-[#F0EBDD] flex items-center gap-1.5">
                   <ExternalLink className="w-3.5 h-3.5 text-[#A6B7D4]" />
                   NASA Source Attribution
                 </div>
-                <div className="text-[#B5BDCC] text-[11px] leading-relaxed">
+                <div className="text-[#A3A9B8] text-[11px] leading-relaxed">
                   Dataset: NASA Langley Research Center POWER Project API. Assimilation engine: Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2).
                 </div>
-                <div className="pt-2 text-[10px] text-[#A6B7D4] font-mono">
+                <div className="pt-2 text-[11px] text-[#A6B7D4] font-mono">
                   Coordinate: {investigationData?.lat.toFixed(4)}°N, {investigationData?.lon.toFixed(4)}°E
                 </div>
               </div>
@@ -828,13 +817,13 @@ export default function TrendDetective() {
         {/* View Mode 2: Historical 25-Year Decomposition Analysis */}
         {activeMode === 'historical' && (
           <div className="space-y-5">
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#48516A] pb-3">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A35] pb-3">
                 <div>
-                  <h3 className="text-sm font-mono font-bold text-[#F0EBDD] uppercase tracking-wider">
+                  <h3 className="text-sm font-medium text-[#F0EBDD]">
                     25-Year Decadal Temperature Anomaly Barometer (2001–2025)
                   </h3>
-                  <p className="text-xs font-mono text-[#B5BDCC] mt-0.5">
+                  <p className="text-xs font-mono text-[#A3A9B8] mt-0.5">
                     Annual deviations calculated relative to the 2001–2010 decadal baseline mean.
                   </p>
                 </div>
@@ -852,28 +841,28 @@ export default function TrendDetective() {
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#2D354A" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1B1F28" vertical={false} />
                     <XAxis 
                       dataKey="year" 
-                      stroke="#48516A" 
-                      tick={{ fill: '#838FA3', fontSize: 11, fontFamily: 'monospace' }}
+                      stroke="#252A35" 
+                      tick={{ fill: '#7A8296', fontSize: 11, fontFamily: 'monospace' }}
                     />
                     <YAxis 
-                      stroke="#48516A" 
-                      tick={{ fill: '#838FA3', fontSize: 11, fontFamily: 'monospace' }}
+                      stroke="#252A35" 
+                      tick={{ fill: '#7A8296', fontSize: 11, fontFamily: 'monospace' }}
                       unit="°C"
                     />
                     <Tooltip 
                       contentStyle={{ 
-                        backgroundColor: '#232A3D', 
-                        borderColor: '#48516A', 
+                        backgroundColor: '#11141C', 
+                        borderColor: '#252A35', 
                         borderRadius: '8px',
                         color: '#F0EBDD',
                         fontFamily: 'monospace',
                         fontSize: '11px'
                       }}
                     />
-                    <ReferenceLine y={0} stroke="#48516A" strokeWidth={1.5} />
+                    <ReferenceLine y={0} stroke="#252A35" strokeWidth={1.5} />
                     <Bar 
                       dataKey="anomaly" 
                       name="Temperature Anomaly (°C)" 
@@ -885,43 +874,43 @@ export default function TrendDetective() {
             </div>
 
             {/* Annual Observations Ledger Table */}
-            <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-[#48516A] pb-3 mb-3">
-                <h3 className="text-xs font-mono font-bold text-[#F0EBDD] uppercase tracking-wider flex items-center gap-2">
+            <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4">
+              <div className="flex items-center justify-between border-b border-[#252A35] pb-3 mb-3">
+                <h3 className="text-xs font-medium text-[#F0EBDD] flex items-center gap-2">
                   <History className="w-4 h-4 text-[#A6B7D4]" />
                   Annual Observations Ledger (Verified Daily Ingestion)
                 </h3>
-                <span className="text-[10px] font-mono text-[#B5BDCC]">
+                <span className="text-[11px] font-mono text-[#A3A9B8]">
                   {chartData.length} Valid Observation Epochs
                 </span>
               </div>
 
               <div className="overflow-x-auto max-h-72 scrollbar-thin">
                 <table className="w-full text-left font-mono text-xs">
-                  <thead className="bg-[#1D2436] text-[#838FA3] text-[10px] uppercase sticky top-0">
+                  <thead className="bg-[#0E1118] text-[#7A8296] text-[11px] sticky top-0">
                     <tr>
                       <th className="py-2 px-3">Year</th>
                       <th className="py-2 px-3">Annual Mean T2M</th>
                       <th className="py-2 px-3">Daily Min T2M</th>
                       <th className="py-2 px-3">Daily Max T2M</th>
-                      <th className="py-2 px-3">Valid Days</th>
-                      <th className="py-2 px-3">Baseline Anomaly</th>
-                      <th className="py-2 px-3">Data Status</th>
+                      <th className="py-2 px-3">Valid days</th>
+                      <th className="py-2 px-3">Baseline anomaly</th>
+                      <th className="py-2 px-3">Data status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#48516A]/60 text-[#B5BDCC]">
+                  <tbody className="divide-y divide-[#252A35]/60 text-[#A3A9B8]">
                     {chartData.map((row) => (
-                      <tr key={row.year} className="hover:bg-[#2B3349]">
-                        <td className="py-2 px-3 font-bold text-[#F0EBDD]">{row.year}</td>
-                        <td className="py-2 px-3 text-[#A6B7D4] font-bold">{row.observed.toFixed(2)} °C</td>
-                        <td className="py-2 px-3 text-[#B5BDCC]">{row.minDaily.toFixed(1)} °C</td>
+                      <tr key={row.year} className="hover:bg-[#1A1E28]">
+                        <td className="py-2 px-3 font-medium text-[#F0EBDD]">{row.year}</td>
+                        <td className="py-2 px-3 text-[#A6B7D4] font-medium">{row.observed.toFixed(2)} °C</td>
+                        <td className="py-2 px-3 text-[#A3A9B8]">{row.minDaily.toFixed(1)} °C</td>
                         <td className="py-2 px-3 text-[#F0B44D]">{row.maxDaily.toFixed(1)} °C</td>
-                        <td className="py-2 px-3 text-[#35C98B]">{row.validDays} / 365</td>
-                        <td className={`py-2 px-3 font-semibold ${row.anomaly >= 0 ? 'text-[#F0B44D]' : 'text-[#A6B7D4]'}`}>
+                        <td className="py-2 px-3 text-[#4CC38A]">{row.validDays} / 365</td>
+                        <td className={`py-2 px-3 font-medium ${row.anomaly >= 0 ? 'text-[#F0B44D]' : 'text-[#A6B7D4]'}`}>
                           {row.anomaly >= 0 ? '+' : ''}{row.anomaly.toFixed(2)} °C
                         </td>
                         <td className="py-2 px-3">
-                          <span className="px-1.5 py-0.5 rounded text-[9px] bg-[#35C98B]/15 text-[#35C98B] border border-[#35C98B]/40">
+                          <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent">
                             VERIFIED NASA
                           </span>
                         </td>
@@ -936,22 +925,22 @@ export default function TrendDetective() {
 
         {/* View Mode 3: 3D Boundary Layer Column */}
         {activeMode === '3d-column' && (
-          <div className="bg-[#353D55] border border-[#48516A] rounded-xl p-4 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#48516A] pb-3">
+          <div className="bg-[#151922] border border-[#252A35] rounded-xl p-4 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
               <div>
-                <h3 className="text-sm font-mono font-bold text-[#F0EBDD] uppercase tracking-wider">
+                <h3 className="text-sm font-medium text-[#F0EBDD]">
                   Atmospheric Boundary Layer (PBL) 3D Trapping Simulation
                 </h3>
-                <p className="text-xs font-mono text-[#B5BDCC]">
+                <p className="text-xs font-mono text-[#A3A9B8]">
                   Interactive WebGL simulation demonstrating how surface thermal inversions trap PM2.5 aerosols in the lower 300 meters.
                 </p>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#232A3D] text-[#D28B71] border border-[#D28B71]/40">
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#11141C] text-[#A3A9B8] border border-[#252A35]">
                 THREE.JS KERNEL
               </span>
             </div>
 
-            <div className="h-[520px] w-full rounded-lg overflow-hidden border border-[#48516A]">
+            <div className="h-[520px] w-full rounded-lg overflow-hidden border border-[#252A35]">
               <AtmosphericColumn3D />
             </div>
           </div>

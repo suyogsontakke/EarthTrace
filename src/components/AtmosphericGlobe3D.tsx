@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { PRESET_LOCATIONS, PresetLocation } from '../lib/nasaPowerService';
-import { Globe, RotateCw, MapPin, AlertCircle, Sparkles } from 'lucide-react';
+import {
+  Globe,
+  RotateCw,
+  MapPin,
+  AlertCircle
+} from 'lucide-react';
 
 interface AtmosphericGlobe3DProps {
   onSelectLocation?: (loc: PresetLocation) => void;
@@ -36,7 +41,7 @@ export default function AtmosphericGlobe3D({
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-      camera.position.set(0, 0, 5.0);
+      camera.position.set(0, 0, 5.8);
       camera.lookAt(0, 0, 0);
 
       renderer = new THREE.WebGLRenderer({ 
@@ -48,14 +53,18 @@ export default function AtmosphericGlobe3D({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.4;
+      renderer.toneMappingExposure = 1.0;
 
       const pmrem = new THREE.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+      scene.environmentIntensity = 0.15;
       pmrem.dispose();
 
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
 
       const globeGroup = new THREE.Group();
       scene.add(globeGroup);
@@ -72,7 +81,7 @@ export default function AtmosphericGlobe3D({
         starsPos[i + 2] = (Math.random() - 0.5) * 30 - 10;
       }
       starsGeo.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
-      const starsMat = new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.04, transparent: true, opacity: 0.6 });
+      const starsMat = new THREE.PointsMaterial({ color: 0xf0ebdd, size: 0.025, transparent: true, opacity: 0.35 });
       const starField = new THREE.Points(starsGeo, starsMat);
       scene.add(starField);
 
@@ -150,11 +159,22 @@ export default function AtmosphericGlobe3D({
       const earthTexture = new THREE.CanvasTexture(canvas);
       earthTexture.colorSpace = THREE.SRGBColorSpace;
 
+      // NASA Blue Marble imagery (same source as the Earth Explorer globe); the drawn texture stays as a fallback
+      new THREE.TextureLoader().load(
+        'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg',
+        (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          earthMat.map = tex;
+          earthMat.needsUpdate = true;
+        }
+      );
+
       const earthGeo = new THREE.SphereGeometry(earthRadius, 64, 64);
       const earthMat = new THREE.MeshStandardMaterial({
         map: earthTexture,
-        roughness: 0.3,
-        metalness: 0.15,
+        roughness: 0.85,
+        metalness: 0,
         bumpScale: 0.04
       });
       const earthMesh = new THREE.Mesh(earthGeo, earthMat);
@@ -177,7 +197,7 @@ export default function AtmosphericGlobe3D({
           varying vec3 vNormal;
           void main() {
             float intensity = pow(0.52 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.0);
-            gl_FragColor = vec4(0.1, 0.7, 1.0, 1.0) * intensity * 2.4;
+            gl_FragColor = vec4(0.45, 0.62, 0.9, 1.0) * intensity * 1.1;
           }
         `
       });
@@ -193,7 +213,7 @@ export default function AtmosphericGlobe3D({
         roughness: 0.8
       });
       const cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
-      globeGroup.add(cloudMesh);
+      cloudMesh.visible = false; // a flat white shell washed out the surface
 
       // 5. Cinematic Orbit Rings & Satellites
       const satGroup = new THREE.Group();
@@ -202,7 +222,7 @@ export default function AtmosphericGlobe3D({
       const orbitCurve = new THREE.EllipseCurve(0, 0, earthRadius * 1.28, earthRadius * 1.28, 0, 2 * Math.PI, false, 0);
       const orbitPoints = orbitCurve.getPoints(64);
       const orbitGeo = new THREE.BufferGeometry().setFromPoints(orbitPoints.map(p => new THREE.Vector3(p.x, 0, p.y)));
-      const orbitMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 });
+      const orbitMat = new THREE.LineBasicMaterial({ color: 0xa6b7d4, transparent: true, opacity: 0.35 });
       const orbitLine = new THREE.Line(orbitGeo, orbitMat);
       orbitLine.rotation.x = Math.PI / 3;
       orbitLine.rotation.y = Math.PI / 5;
@@ -211,11 +231,11 @@ export default function AtmosphericGlobe3D({
       const createSatellite = () => {
         const satRoot = new THREE.Group();
         const busG = new THREE.BoxGeometry(0.08, 0.04, 0.08);
-        const busM = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.95, roughness: 0.1 });
+        const busM = new THREE.MeshStandardMaterial({ color: 0xd8dde6, metalness: 0.6, roughness: 0.35 });
         satRoot.add(new THREE.Mesh(busG, busM));
 
         const wingG = new THREE.BoxGeometry(0.16, 0.004, 0.06);
-        const wingM = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.9, roughness: 0.2 });
+        const wingM = new THREE.MeshStandardMaterial({ color: 0x2a3550, metalness: 0.7, roughness: 0.3 });
         const wing1 = new THREE.Mesh(wingG, wingM);
         wing1.position.x = 0.13;
         satRoot.add(wing1);
@@ -249,17 +269,17 @@ export default function AtmosphericGlobe3D({
         const pos = latLonToVector3(loc.lat, loc.lon, earthRadius * 1.01);
 
         const mGeo = new THREE.SphereGeometry(isNagpur ? 0.055 : 0.038, 16, 16);
-        const mMat = new THREE.MeshBasicMaterial({ color: isNagpur ? 0x38bdf8 : 0xf43f5e });
+        const mMat = new THREE.MeshBasicMaterial({ color: isNagpur ? 0xf0ebdd : 0xa6b7d4 });
         const marker = new THREE.Mesh(mGeo, mMat);
         marker.position.copy(pos);
         markerGroup.add(marker);
 
         const ringGeo = new THREE.RingGeometry(0.04, isNagpur ? 0.095 : 0.075, 32);
         const ringMat = new THREE.MeshBasicMaterial({
-          color: isNagpur ? 0x38bdf8 : 0xfb7185,
+          color: isNagpur ? 0xf0ebdd : 0xa6b7d4,
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: 0.9
+          opacity: 0.5
         });
         const pulseRing = new THREE.Mesh(ringGeo, ringMat);
         pulseRing.position.copy(pos.clone().multiplyScalar(1.002));
@@ -270,14 +290,14 @@ export default function AtmosphericGlobe3D({
       });
 
       // 7. Cinematic Studio Lighting
-      const ambientLight = new THREE.AmbientLight(0xffffff, 1.3);
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
       scene.add(ambientLight);
 
-      const mainLight = new THREE.DirectionalLight(0xffffff, 3.2);
+      const mainLight = new THREE.DirectionalLight(0xfff4e6, 2.6);
       mainLight.position.set(7, 5, 6);
       scene.add(mainLight);
 
-      const fillLight = new THREE.DirectionalLight(0x60a5fa, 1.5);
+      const fillLight = new THREE.DirectionalLight(0x6b7fa8, 0.5);
       fillLight.position.set(-7, -4, -5);
       scene.add(fillLight);
 
@@ -356,7 +376,7 @@ export default function AtmosphericGlobe3D({
         }
         cloudMesh.rotation.y += 0.0007;
 
-        const pulseScale = 1.0 + 0.4 * Math.sin(elapsed * 4.5);
+        const pulseScale = 1.0;
         markerMeshes.forEach(m => {
           m.pulseMesh.scale.set(pulseScale, pulseScale, 1);
         });
@@ -403,16 +423,16 @@ export default function AtmosphericGlobe3D({
 
   if (webGlError) {
     return (
-      <div className={`relative w-full h-full min-h-[380px] flex flex-col items-center justify-center p-6 bg-[#171B2B] border border-[#48516A] rounded-2xl text-center select-none ${className}`}>
-        <AlertCircle className="w-10 h-10 text-[#F0B44D] mb-2 animate-bounce" />
-        <h3 className="text-sm font-bold text-[#F0EBDD] font-mono uppercase tracking-wider mb-1">WebGL 3D Rendering Notice</h3>
-        <p className="text-xs text-[#B5BDCC] max-w-md font-mono mb-4">{webGlError}</p>
+      <div className={`relative w-full h-full min-h-[380px] flex flex-col items-center justify-center p-6 bg-[#0B0D14] border border-[#252A35] rounded-2xl text-center select-none ${className}`}>
+        <AlertCircle className="w-10 h-10 text-[#F0B44D] mb-2" />
+        <h3 className="text-sm font-medium text-[#F0EBDD] mb-1">WebGL 3D Rendering Notice</h3>
+        <p className="text-xs text-[#A3A9B8] max-w-md font-mono mb-4">{webGlError}</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {PRESET_LOCATIONS.slice(0, 5).map((loc) => (
             <button
               key={loc.name}
               onClick={() => onSelectLocation?.(loc)}
-              className="px-3 py-1 bg-[#232A3D] hover:bg-[#353D55] text-[#F0EBDD] border border-[#48516A] rounded-lg text-xs font-mono transition-colors"
+              className="px-3 py-1 bg-[#11141C] hover:bg-[#151922] text-[#F0EBDD] border border-[#252A35] rounded-lg text-xs font-mono transition-colors"
             >
               {loc.name}
             </button>
@@ -427,16 +447,8 @@ export default function AtmosphericGlobe3D({
       {/* 3D Canvas Container */}
       <div ref={containerRef} className="w-full h-full min-h-[380px] cursor-grab active:cursor-grabbing flex items-center justify-center" />
 
-      {/* Floating HUD Telemetry Badge */}
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-1 pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#171B2B]/90 backdrop-blur border border-[#38bdf8]/40 rounded-lg text-[11px] font-mono text-[#F0EBDD] shadow-2xl">
-          <Sparkles className="w-3.5 h-3.5 text-[#38bdf8] animate-pulse" />
-          <span>Cinematic 3D Earth · NASA Orbital View</span>
-        </div>
-      </div>
-
-      {/* Quick Location Pills */}
-      <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-1.5 pointer-events-auto">
+      {/* Places */}
+      <div className="absolute top-4 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
         <div className="flex flex-wrap items-center gap-1">
           {PRESET_LOCATIONS.slice(0, 4).map((loc) => {
             const isSelected = loc.name === selectedLocationName;
@@ -444,14 +456,14 @@ export default function AtmosphericGlobe3D({
               <button
                 key={loc.name}
                 onClick={() => onSelectLocation?.(loc)}
-                className={`px-2.5 py-1 text-[10px] rounded-md transition-all flex items-center gap-1.5 font-mono cursor-pointer border shadow-sm ${
-                  isSelected 
-                    ? 'bg-[#38bdf8] text-[#07090E] font-bold border-[#38bdf8]' 
-                    : 'bg-[#171B2B]/95 text-[#B5BDCC] hover:text-[#F0EBDD] border-[#48516A] hover:border-[#38bdf8]/50'
+                aria-pressed={isSelected}
+                className={`h-7 px-2.5 text-xs rounded-md transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#F0EBDD]/10 text-[#F0EBDD]'
+                    : 'text-[#7A8296] hover:text-[#F0EBDD]'
                 }`}
               >
-                <MapPin className={`w-3 h-3 ${isSelected ? 'text-[#07090E]' : 'text-[#38bdf8]'}`} />
-                <span>{loc.name}</span>
+                {loc.name}
               </button>
             );
           })}
@@ -459,10 +471,11 @@ export default function AtmosphericGlobe3D({
 
         <button
           onClick={() => setAutoRotate(!autoRotate)}
-          className="px-2.5 py-1 text-[10px] bg-[#171B2B]/95 border border-[#48516A] hover:border-[#38bdf8]/50 text-[#B5BDCC] hover:text-[#F0EBDD] rounded-md transition-colors flex items-center gap-1.5 cursor-pointer font-mono shadow-sm"
+          aria-pressed={autoRotate}
+          className="h-7 px-2.5 text-xs rounded-md text-[#7A8296] hover:text-[#F0EBDD] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <RotateCw className={`w-3 h-3 ${autoRotate ? 'text-[#38bdf8] animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
-          <span>{autoRotate ? 'Auto-Rotate ON' : 'Paused'}</span>
+          <RotateCw className="w-3.5 h-3.5" strokeWidth={1.5} />
+          {autoRotate ? 'Rotating' : 'Paused'}
         </button>
       </div>
     </div>

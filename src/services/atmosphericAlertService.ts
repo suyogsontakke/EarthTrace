@@ -387,7 +387,7 @@ export class AtmosphericAlertManager {
           // Trigger Desktop Notification if permitted and enabled
           if (rule.desktopNotification && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
             try {
-              new Notification(`EARTH TRACE Alert: ${rule.title}`, {
+              new Notification(`EarthTrace Alert: ${rule.title}`, {
                 body: `${reading.locationName}: ${rule.variableKey} is ${val.toFixed(1)} ${rule.units} (${rule.condition} ${rule.thresholdValue} ${rule.units})`,
                 icon: '/assets/aistudio/image_eed5d808.png'
               });

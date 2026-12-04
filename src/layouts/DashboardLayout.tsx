@@ -51,11 +51,11 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="flex h-dvh w-full max-w-full bg-[#171B2B] text-[#F0EBDD] overflow-hidden font-sans relative">
+    <div className="flex h-dvh w-full max-w-full bg-[#0B0D14] text-[#F0EBDD] overflow-hidden font-sans relative">
       {/* Mobile Sidebar Backdrop Overlay */}
       {mobileSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/65 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-black/60 z-40 lg:hidden transition-opacity"
           onClick={() => setMobileSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -65,7 +65,7 @@ export default function DashboardLayout() {
       <div
         id="mobile-navigation-sidebar"
         className={clsx(
-          "fixed inset-y-0 left-0 z-50 transform lg:relative lg:transform-none transition-transform duration-300 ease-in-out shrink-0",
+          "fixed inset-y-0 left-0 z-50 transform lg:relative lg:transform-none transition-transform duration-300 shrink-0",
           mobileSidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full lg:translate-x-0"
         )}
       >
@@ -83,8 +83,8 @@ export default function DashboardLayout() {
           isMobileSidebarOpen={mobileSidebarOpen}
           onToggleMobileSidebar={toggleMobileSidebar} 
         />
-        <main className="flex-1 w-full max-w-full min-w-0 overflow-y-auto overflow-x-hidden p-3 sm:p-4 md:p-5 bg-[#171B2B]">
-          <div className="w-full max-w-full min-w-0">
+        <main className="flex-1 w-full max-w-full min-w-0 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 bg-[#0B0D14]">
+          <div className="w-full max-w-[1600px] mx-auto min-w-0">
             <Outlet />
           </div>
         </main>
