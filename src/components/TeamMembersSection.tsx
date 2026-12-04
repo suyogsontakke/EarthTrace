@@ -77,17 +77,20 @@ function formatInstagramUrl(handle: string): string {
 
 interface TeamMembersSectionProps {
   compact?: boolean;
+  hideHeader?: boolean;
   showDedicatedPageLink?: boolean;
 }
 
 export default function TeamMembersSection({
   compact = false,
+  hideHeader = false,
   showDedicatedPageLink = false
 }: TeamMembersSectionProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
     <div className="space-y-8">
+      {!hideHeader && (
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className={compact ? "text-xl font-medium text-[#F0EBDD]" : "text-[32px] sm:text-[40px] leading-[1.1] font-medium text-[#F0EBDD] tracking-[-0.02em]"}>
@@ -108,6 +111,8 @@ export default function TeamMembersSection({
           </Link>
         )}
       </div>
+
+      )}
 
       {/* 5-Member Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">

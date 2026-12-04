@@ -5,9 +5,9 @@
 
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { 
-  Search, 
-  MapPin, 
+import {
+  Search,
+  MapPin,
   Menu,
   X,
   BrainCircuit

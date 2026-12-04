@@ -1,17 +1,17 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Radar, 
-  AlertTriangle, 
-  ShieldCheck, 
-  HelpCircle, 
-  Database, 
-  Sparkles, 
-  RefreshCw, 
-  Activity, 
-  CheckCircle2, 
-  Compass, 
-  SlidersHorizontal
+import {
+  Radar,
+  AlertTriangle,
+  ShieldCheck,
+  HelpCircle,
+  Database,
+  RefreshCw,
+  Activity,
+  CheckCircle2,
+  Compass,
+  SlidersHorizontal,
+  BrainCircuit
 } from 'lucide-react';
 import PageContainer from '../components/PageContainer';
 import { PRESET_LOCATIONS } from '../lib/nasaPowerService';
@@ -163,7 +163,7 @@ export default function BlindspotSimulator() {
     if ((confidenceAssessment.level === 'High confidence' || confidenceAssessment.level === 'Moderate confidence') && isExceededBaseline) {
       return {
         decision: 'Issue alert',
-        badgeColor: 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/80',
+        badgeColor: 'bg-[#E5484D]/10 text-[#E5484D] border-transparent',
         reason: `Baseline observation (${paramConfig.baseline} ${paramConfig.units}) empirically exceeds safety threshold (${paramConfig.hazardThreshold} ${paramConfig.units}) with verified confidence.`,
         alertAction: 'Activate public atmospheric health advisory and initiate regional source mitigation.'
       };
@@ -172,7 +172,7 @@ export default function BlindspotSimulator() {
     if (delayHours >= 24 && (isExceededBaseline || paramConfig.baseline >= paramConfig.hazardThreshold * 0.82)) {
       return {
         decision: 'Provisional alert',
-        badgeColor: 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/80',
+        badgeColor: 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent',
         reason: `Prior baseline (${paramConfig.baseline} ${paramConfig.units}) was trending near hazard threshold before data blackout. Precautionary provisional status active pending ground monitor verification.`,
         alertAction: 'Dispatch immediate sensor verification request to local ground network; notify environmental health coordinators without triggering full public alarm.'
       };
@@ -180,7 +180,7 @@ export default function BlindspotSimulator() {
 
     return {
       decision: 'Withhold alert',
-      badgeColor: 'bg-[#4CC38A]/15 text-[#4CC38A] border-[#4CC38A]/50',
+      badgeColor: 'bg-[#4CC38A]/10 text-[#4CC38A] border-transparent',
       reason: `Pre-blindspot baseline (${paramConfig.baseline} ${paramConfig.units}) is within nominal limits. Protocols strictly prohibit issuing hazard alerts merely due to missing data, preventing false alarms and alert fatigue.`,
       alertAction: 'Maintain routine surveillance; prioritize observation recovery for this station.'
     };
@@ -212,7 +212,7 @@ export default function BlindspotSimulator() {
     {
       region: 'Nagpur Basin (Vidarbha)',
       priority: 'HIGH',
-      badge: 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/50',
+      badge: 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent',
       gap: `${delayHours}h Blindspot`,
       riskFactor: 'Nocturnal thermal inversion trapping + central transit corridor',
       action: 'Deploy mobile nephelometer probe & request CPCB tie-in'
@@ -220,7 +220,7 @@ export default function BlindspotSimulator() {
     {
       region: 'Delhi NCR (Indo-Gangetic Plain)',
       priority: 'CRITICAL',
-      badge: 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/80',
+      badge: 'bg-[#E5484D]/10 text-[#E5484D] border-transparent',
       gap: `${delayHours}h Blindspot`,
       riskFactor: 'High baseline PM2.5 + post-monsoon biomass burning + dense population',
       action: 'Prioritize hourly ground monitors & Sentinel-5P TROPOMI overpass'
@@ -228,7 +228,7 @@ export default function BlindspotSimulator() {
     {
       region: 'Mumbai Coastal Megacity',
       priority: 'MEDIUM',
-      badge: 'bg-[#A6B7D4]/20 text-[#A6B7D4] border-[#A6B7D4]/50',
+      badge: 'bg-[#A6B7D4]/10 text-[#A6B7D4] border-transparent',
       gap: `${delayHours}h Blindspot`,
       riskFactor: 'Marine boundary layer ventilation mitigates extreme stagnation',
       action: 'Monitor offshore sea-breeze dispersion vectors'
@@ -236,7 +236,7 @@ export default function BlindspotSimulator() {
     {
       region: 'Kolkata Deltaic Plain',
       priority: 'HIGH',
-      badge: 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/50',
+      badge: 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent',
       gap: `${delayHours}h Blindspot`,
       riskFactor: 'High ambient humidity causing hygroscopic aerosol swelling',
       action: 'Correlate surface RH with ceilometer cloud base'
@@ -299,58 +299,30 @@ export default function BlindspotSimulator() {
     <PageContainer title="72-Hour Blindspot" subtitle="What we still know when satellite data is 0 to 72 hours late">
       <div className="space-y-6">
 
-        {/* 1. TOP BANNER: 72-HOUR BLINDSPOT RESILIENCE HEADER */}
-        <motion.div 
-          initial={{ opacity: 0, y: 12 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="bg-[#11141C] border border-[#252A35] rounded-xl p-4 sm:p-5 relative overflow-hidden"
-        >
-          {/* Subtle radar background ring */}
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-            <div>
-              {/* Status Dots & Module Badge */}
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="px-2 py-0.5 bg-[#A6B7D4]/15 text-[#A6B7D4] text-[11px] font-mono font-medium rounded border border-[#A6B7D4]/50 flex items-center gap-1">
-                  <Radar className="w-3 h-3 text-[#A6B7D4] animate-spin" />
-                  OBSERVATION LATENCY PROTOCOL · THE 72-HOUR BLINDSPOT
-                </span>
-                <span className="px-2 py-0.5 bg-[#F0B44D]/15 text-[#F0B44D] text-[11px] font-mono rounded border border-[#F0B44D]/50 font-medium">
-                  SIMULATED DATA DEMONSTRATION
-                </span>
-              </div>
-
-              <h1 className="text-xl sm:text-2xl font-medium text-[#F0EBDD] tracking-tight flex items-center gap-2">
-                <span>72-Hour Environmental Blindspot Resilience Engine</span>
-              </h1>
-              <p className="text-xs text-[#A3A9B8] max-w-3xl mt-1 leading-relaxed">
-                When satellite telemetry drops or reanalysis products face temporal latency (up to 72 hours), how does an Earth System Detective reach disciplined, reliable conclusions without falling into the trap of false alarms?
-              </p>
-            </div>
-
-            {/* NASA Space Apps Challenge Logo & AI Analyze Trigger Button */}
-            <div className="shrink-0 flex items-center gap-3">
-              <img 
-                src="/assets/aistudio/image_0bb54710.png" 
-                alt="NASA Space Apps Challenge" 
-                className="h-8 sm:h-9 w-auto object-contain opacity-90 hidden sm:block" 
-              />
-              <button
-                onClick={handleAnalyzeBlindspotWithAi}
-                disabled={loadingAi}
-                className="px-4 py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] rounded-xl text-xs font-mono font-medium transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
-              >
-                {loadingAi ? (
-                  <RefreshCw className="w-4 h-4 animate-spin text-[#0B0D14]" />
-                ) : (
-                  <Sparkles className="w-4 h-4 text-[#0B0D14]" />
-                )}
-                <span>Analyze Blindspot with AI</span>
-              </button>
-            </div>
+        {/* Framing question and the AI action */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="max-w-3xl">
+            <p className="text-base text-[#A3A9B8] leading-relaxed">
+              When satellite data drops out or reanalysis runs up to 72 hours late, how do you reach a reliable conclusion without raising a false alarm?
+            </p>
+            <p className="mt-2 inline-flex items-center gap-2 text-xs text-[#F0B44D]">
+              <span className="w-1.5 h-1.5 rounded-full border border-[#F0B44D]" aria-hidden="true" />
+              Simulated data demonstration
+            </p>
           </div>
-        </motion.div>
+          <button
+            onClick={handleAnalyzeBlindspotWithAi}
+            disabled={loadingAi}
+            className="h-10 px-4 inline-flex items-center gap-2 bg-[#11141C] hover:bg-[#1A1E28] border border-[#252A35] text-[#F0EBDD] rounded-lg text-sm transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+          >
+            {loadingAi ? (
+              <RefreshCw className="w-4 h-4 animate-spin text-[#A3A9B8]" strokeWidth={1.5} />
+            ) : (
+              <BrainCircuit className="w-4 h-4 text-[#A3A9B8]" strokeWidth={1.5} />
+            )}
+            Analyze with AI
+          </button>
+        </div>
 
         {/* 2. INTERACTIVE BLINDSPOT SIMULATOR CONTROLS */}
         <motion.div 
@@ -471,7 +443,7 @@ export default function BlindspotSimulator() {
                 <span className="w-3 h-0.5 bg-[#A6B7D4]"></span> Verified NASA Telemetry
               </span>
               <span className="flex items-center gap-1.5 text-[#F0B44D]">
-                <span className="w-3 h-2 border border-dashed border-[#F0B44D] bg-[#F0B44D]/20"></span> Blindspot Gap ({delayHours}h)
+                <span className="w-3 h-2 border border-dashed border-transparent bg-[#F0B44D]/10"></span> Blindspot Gap ({delayHours}h)
               </span>
               <span className="flex items-center gap-1.5 text-[#A3A9B8]">
                 <span className="w-3 h-0.5 border-t border-dashed border-[#252A35]"></span> Uncertainty envelope
@@ -615,12 +587,12 @@ export default function BlindspotSimulator() {
                 <div className="mt-1">
                   <span className={`px-2.5 py-1 rounded-md text-xs font-medium border inline-block ${
                     confidenceAssessment.level === 'High confidence'
-                      ? 'bg-[#4CC38A]/15 text-[#4CC38A] border-[#4CC38A]/60'
+                      ? 'bg-[#4CC38A]/10 text-[#4CC38A] border-transparent'
                       : confidenceAssessment.level === 'Moderate confidence'
-                      ? 'bg-[#A6B7D4]/15 text-[#A6B7D4] border-[#A6B7D4]/60'
+                      ? 'bg-[#A6B7D4]/10 text-[#A6B7D4] border-transparent'
                       : confidenceAssessment.level === 'Low confidence'
-                      ? 'bg-[#F0B44D]/15 text-[#F0B44D] border-[#F0B44D]/60'
-                      : 'bg-[#E5484D]/15 text-[#E5484D] border-[#E5484D]/60'
+                      ? 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent'
+                      : 'bg-[#E5484D]/10 text-[#E5484D] border-transparent'
                   }`}>
                     {confidenceAssessment.level} ({confidenceAssessment.score}/100)
                   </span>
@@ -760,7 +732,7 @@ export default function BlindspotSimulator() {
           <div className="bg-[#151922] border border-[#252A35] rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-[#252A35] pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#A3A9B8]" />
+                <BrainCircuit className="w-4 h-4 text-[#A3A9B8]" />
                 <h3 className="text-sm font-medium text-[#A3A9B8]">
                   Gemini AI Blindspot Intelligence Synthesis
                 </h3>

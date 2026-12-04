@@ -7,15 +7,14 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { cardEntranceVariants } from '../lib/animationVariants';
-import { 
-  Layers, 
-  Eye, 
-  EyeOff, 
-  ArrowRight, 
-  ShieldCheck, 
-  Sparkles, 
-  Activity, 
-  MapPin, 
+import {
+  Layers,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  ShieldCheck,
+  Activity,
+  MapPin,
   Search,
   X,
   Compass,
@@ -27,7 +26,8 @@ import {
   Flame,
   AlertTriangle,
   Zap,
-  Sliders
+  Sliders,
+  BrainCircuit
 } from 'lucide-react';
 import PageContainer from '../components/PageContainer';
 import AtmosphericAlertToast from '../components/AtmosphericAlertToast';
@@ -483,7 +483,7 @@ export default function VariableExplorer() {
                   {/* Live Stream Ticker Indicator */}
                   <span className={`px-2 py-0.5 text-[11px] font-mono rounded border flex items-center gap-1 font-medium ${
                     isStreaming 
-                      ? 'bg-[#4CC38A]/10 border-[#4CC38A]/40 text-[#4CC38A]' 
+                      ? 'bg-[#4CC38A]/10 border-transparent text-[#4CC38A]' 
                       : 'bg-[#0E1118] border-[#252A35] text-[#7A8296]'
                   }`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${isStreaming ? 'bg-[#4CC38A] animate-pulse' : 'bg-[#7A8296]'}`}></span>
@@ -508,8 +508,8 @@ export default function VariableExplorer() {
                 className={`px-3 py-1.5 rounded-lg border font-medium flex items-center gap-2 transition cursor-pointer relative  ${
                   unreadBreachesCount > 0
                     ? criticalBreachesCount > 0
-                      ? 'bg-[#E5484D]/15 text-[#E5484D] border-[#E5484D] ring-1 ring-[#E5484D]/30'
-                      : 'bg-[#F0B44D]/15 text-[#F0B44D] border-[#F0B44D] ring-1 ring-[#F0B44D]/30'
+                      ? 'bg-[#E5484D]/10 text-[#E5484D] border-transparent ring-1 ring-[#E5484D]/30'
+                      : 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent ring-1 ring-[#F0B44D]/30'
                     : 'bg-[#0E1118] text-[#A6B7D4] border-[#252A35] hover:bg-[#151922]'
                 }`}
                 title="Open Atmospheric Breach Notification Center"
@@ -674,7 +674,7 @@ export default function VariableExplorer() {
                           
                           {/* Live Breach Alert Badge on Card if active */}
                           {layerBreach && (
-                            <span className="px-1.5 py-0.5 bg-[#E5484D]/15 text-[#E5484D] border border-[#E5484D] rounded font-mono text-[11px] font-medium flex items-center gap-1">
+                            <span className="px-1.5 py-0.5 bg-[#E5484D]/10 text-[#E5484D] border border-transparent rounded font-mono text-[11px] font-medium flex items-center gap-1">
                               <AlertTriangle className="w-2.5 h-2.5 text-[#E5484D]" />
                               <span>Breach detected</span>
                             </span>
@@ -696,7 +696,7 @@ export default function VariableExplorer() {
                         onClick={(e) => toggleLayerActive(layer.id, e)}
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer shrink-0 border ${
                           layer.isActive
-                            ? 'bg-[#4CC38A]/15 text-[#4CC38A] border-[#4CC38A]/50 hover:bg-[#4CC38A]/25'
+                            ? 'bg-[#4CC38A]/10 text-[#4CC38A] border-transparent hover:bg-[#4CC38A]/10'
                             : 'bg-[#0E1118] text-[#7A8296] border-[#1B1F28] hover:text-[#F0EBDD]'
                         }`}
                         title={layer.isActive ? "Hide Layer" : "Show Layer"}
@@ -791,7 +791,7 @@ export default function VariableExplorer() {
                     onClick={() => navigate(`/ai-insights?param=${activeLayer.variableKey}`)}
                     className="px-3.5 py-1.5 bg-[#11141C] hover:bg-[#1A1E28] text-[#A3A9B8] border border-[#252A35] font-mono text-[11px] rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Sparkles className="w-3 h-3 text-[#A3A9B8]" />
+                    <BrainCircuit className="w-3 h-3 text-[#A3A9B8]" />
                     <span>AI Climate Intelligence</span>
                   </button>
                 </div>
@@ -852,7 +852,7 @@ export default function VariableExplorer() {
                         else if (activeLayer.variableKey === 'T2M') handleTriggerSimulation('heatwave');
                         else handleTriggerSimulation('dense_smog');
                       }}
-                      className="px-2.5 py-1 bg-[#E5484D]/15 hover:bg-[#E5484D]/25 border border-[#E5484D]/50 text-[#E5484D] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 bg-[#E5484D]/10 hover:bg-[#E5484D]/10 border border-transparent text-[#E5484D] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <Flame className="w-3 h-3 text-[#E5484D]" />
                       <span>Test breach</span>
@@ -911,7 +911,7 @@ export default function VariableExplorer() {
                                 key={rule.id}
                                 className={`flex items-center justify-between text-xs font-mono p-1.5 rounded border transition-colors ${
                                   isBreached
-                                    ? 'bg-[#E5484D]/15 border-[#E5484D] text-[#E5484D]'
+                                    ? 'bg-[#E5484D]/10 border-transparent text-[#E5484D]'
                                     : 'bg-[#11141C] border-[#252A35] text-[#F0EBDD]'
                                 }`}
                               >
@@ -940,7 +940,7 @@ export default function VariableExplorer() {
 
                 {/* Status Notice */}
                 {activeLayerBreach && (
-                  <div className="bg-[#E5484D]/15 border border-[#E5484D]/60 p-3 rounded-lg flex items-start gap-2.5 text-xs text-[#F0EBDD]">
+                  <div className="bg-[#E5484D]/10 border border-transparent p-3 rounded-lg flex items-start gap-2.5 text-xs text-[#F0EBDD]">
                     <AlertTriangle className="w-4 h-4 text-[#E5484D] shrink-0 mt-0.5" />
                     <div>
                       <strong className="font-mono text-[#F0EBDD] block">Active Threshold Warning: {activeLayerBreach.title}</strong>

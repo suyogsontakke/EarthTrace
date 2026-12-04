@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { PRESET_LOCATIONS, PresetLocation } from '../lib/nasaPowerService';
-import { Globe, RotateCw, MapPin, AlertCircle, Sparkles } from 'lucide-react';
+import {
+  Globe,
+  RotateCw,
+  MapPin,
+  AlertCircle
+} from 'lucide-react';
 
 interface AtmosphericGlobe3DProps {
   onSelectLocation?: (loc: PresetLocation) => void;

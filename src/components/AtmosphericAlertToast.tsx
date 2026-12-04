@@ -65,10 +65,10 @@ export default function AtmosphericAlertToast({
               : 'border-[#A6B7D4]/80 shadow-black/60 ring-1 ring-[#A6B7D4]/40';
 
           const badgeBg = isCritical
-            ? 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/40'
+            ? 'bg-[#E5484D]/10 text-[#E5484D] border-transparent'
             : isWarning
-              ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/40'
-              : 'bg-[#A6B7D4]/20 text-[#A6B7D4] border-[#A6B7D4]/40';
+              ? 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent'
+              : 'bg-[#A6B7D4]/10 text-[#A6B7D4] border-transparent';
 
           return (
             <motion.div
@@ -177,7 +177,7 @@ export default function AtmosphericAlertToast({
 
                 <button
                   onClick={() => onAcknowledge(breach.id)}
-                  className="px-2.5 py-1 bg-[#4CC38A]/20 hover:bg-[#4CC38A]/30 text-[#4CC38A] border border-[#4CC38A]/50 rounded-lg transition-colors flex items-center gap-1 font-medium cursor-pointer"
+                  className="px-2.5 py-1 bg-[#4CC38A]/10 hover:bg-[#4CC38A]/30 text-[#4CC38A] border border-transparent rounded-lg transition-colors flex items-center gap-1 font-medium cursor-pointer"
                 >
                   <Check className="w-3 h-3" />
                   <span>Acknowledge</span>

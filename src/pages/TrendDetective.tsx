@@ -25,17 +25,16 @@ import {
   Legend,
   ReferenceLine 
 } from 'recharts';
-import { 
-  Search, 
-  AlertTriangle, 
-  RotateCw, 
-  BrainCircuit, 
-  MapPin, 
-  Calendar, 
-  Info, 
+import {
+  Search,
+  AlertTriangle,
+  RotateCw,
+  BrainCircuit,
+  MapPin,
+  Calendar,
+  Info,
   ShieldCheck,
   ExternalLink,
-  Sparkles,
   Award,
   Thermometer,
   Compass,
@@ -357,7 +356,7 @@ export default function TrendDetective() {
                 disabled={loading}
                 className="px-5 py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-medium text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Sparkles className="w-4 h-4 text-[#0B0D14]" />
+                <BrainCircuit className="w-4 h-4 text-[#0B0D14]" />
                 <span>Investigate Nagpur benchmark</span>
               </button>
 
@@ -622,7 +621,7 @@ export default function TrendDetective() {
                     onClick={() => setShowOLS(!showOLS)}
                     className={`px-2.5 py-1 rounded border text-[11px] transition cursor-pointer ${
                       showOLS 
-                        ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/60 font-medium' 
+                        ? 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent font-medium' 
                         : 'bg-[#0E1118] text-[#7A8296] border-[#1B1F28]'
                     }`}
                   >
@@ -911,7 +910,7 @@ export default function TrendDetective() {
                           {row.anomaly >= 0 ? '+' : ''}{row.anomaly.toFixed(2)} °C
                         </td>
                         <td className="py-2 px-3">
-                          <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/40">
+                          <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent">
                             VERIFIED NASA
                           </span>
                         </td>

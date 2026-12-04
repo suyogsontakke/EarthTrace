@@ -1,18 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { 
-  BrainCircuit, 
-  Sparkles, 
-  AlertTriangle, 
-  CheckCircle2, 
-  MapPin, 
-  Calendar, 
-  Layers, 
-  TrendingUp, 
-  ShieldAlert, 
-  Copy, 
-  Check, 
-  RotateCw, 
+import {
+  BrainCircuit,
+  AlertTriangle,
+  CheckCircle2,
+  MapPin,
+  Calendar,
+  Layers,
+  TrendingUp,
+  ShieldAlert,
+  Copy,
+  Check,
+  RotateCw,
   ArrowRight,
   BookOpen,
   HelpCircle,
@@ -848,7 +847,7 @@ ${aiInsight.limitationsAndUncertainty}
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="text-[11px] sm:text-xs font-mono font-medium text-[#F0EBDD]">EarthTrace climate AI</span>
             <span className="px-2 py-0.5 rounded text-[11px] sm:text-[11px] font-mono bg-[#0E1118] text-[#A3A9B8] border border-[#252A35] font-medium flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-[#A3A9B8] shrink-0" />
+              <BrainCircuit className="w-3 h-3 text-[#A3A9B8] shrink-0" />
               <span className="truncate">GEMINI 4 HYDROGEN & 3.1 FLASH-LITE</span>
             </span>
           </div>
@@ -985,7 +984,7 @@ ${aiInsight.limitationsAndUncertainty}
             disabled={loadingData || generatingAi || !analysis}
             className="w-full py-2.5 bg-[#A6B7D4] hover:bg-[#b8c7e0] text-[#0B0D14] font-mono font-medium text-xs rounded-lg shadow-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
           >
-            <Sparkles className="w-4 h-4 text-[#0B0D14]" />
+            <BrainCircuit className="w-4 h-4 text-[#0B0D14]" />
             <span>{generatingAi ? 'Synthesizing Dossier...' : 'Generate AI Synthesis'}</span>
           </button>
         </div>
@@ -1027,7 +1026,7 @@ ${aiInsight.limitationsAndUncertainty}
               <button
                 onClick={handleClearChat}
                 title="Reset conversation"
-                className="p-1.5 bg-[#0E1118] hover:bg-[#E5484D]/15 border border-[#252A35] hover:border-[#E5484D]/50 text-[#A3A9B8] hover:text-[#E5484D] rounded transition-colors cursor-pointer"
+                className="p-1.5 bg-[#0E1118] hover:bg-[#E5484D]/10 border border-[#252A35] hover:border-[#E5484D]/50 text-[#A3A9B8] hover:text-[#E5484D] rounded transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -1098,7 +1097,7 @@ ${aiInsight.limitationsAndUncertainty}
                 onClick={() => setChatGrounding('maps')}
                 className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition cursor-pointer ${
                   chatGrounding === 'maps'
-                    ? 'bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50 font-medium'
+                    ? 'bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent font-medium'
                     : 'text-[#7A8296] hover:text-[#4CC38A]'
                 }`}
               >
@@ -1188,7 +1187,7 @@ ${aiInsight.limitationsAndUncertainty}
                           </span>
                         )}
                         {msg.grounding === 'maps' && (
-                          <span className="px-1 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/40 rounded text-[11px] flex items-center gap-0.5">
+                          <span className="px-1 py-0.5 bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent rounded text-[11px] flex items-center gap-0.5">
                             <MapPin className="w-2 h-2" /> Maps grounded
                           </span>
                         )}
@@ -1239,7 +1238,7 @@ ${aiInsight.limitationsAndUncertainty}
                           rel="noopener noreferrer"
                           className={`px-2 py-1 rounded text-[11px] font-mono flex items-center gap-1 border transition ${
                             src.type === 'maps'
-                              ? 'bg-[#4CC38A]/15 border-[#4CC38A]/50 text-[#4CC38A] hover:bg-[#4CC38A]/25'
+                              ? 'bg-[#4CC38A]/10 border-transparent text-[#4CC38A] hover:bg-[#4CC38A]/10'
                               : 'bg-[#11141C] border-[#252A35] text-[#A6B7D4] hover:border-[#A6B7D4]'
                           }`}
                         >
@@ -1561,7 +1560,7 @@ ${aiInsight.limitationsAndUncertainty}
                     </div>
                   </div>
                 ) : newsError ? (
-                  <div className="p-4 bg-[#E5484D]/15 border border-[#E5484D]/50 rounded-lg text-xs font-mono text-[#E5484D] space-y-2">
+                  <div className="p-4 bg-[#E5484D]/10 border border-transparent rounded-lg text-xs font-mono text-[#E5484D] space-y-2">
                     <div className="flex items-center gap-2 font-medium">
                       <AlertTriangle className="w-4 h-4 text-[#E5484D]" />
                       Failed to retrieve live news

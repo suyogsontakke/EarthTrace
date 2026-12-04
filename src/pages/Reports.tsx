@@ -388,9 +388,9 @@ export default function Reports() {
                 <div className="pt-4 mt-4 border-t border-[#252A35] flex items-center justify-between text-xs font-mono">
                   <span className={`px-2 py-0.5 rounded text-[11px] ${
                     inv.mannKendall.trend === 'increasing' 
-                      ? 'bg-[#F0B44D]/15 text-[#F0B44D] border border-[#F0B44D]/40'
+                      ? 'bg-[#F0B44D]/10 text-[#F0B44D] border border-transparent'
                       : inv.mannKendall.trend === 'decreasing'
-                      ? 'bg-[#A6B7D4]/15 text-[#A6B7D4] border border-[#A6B7D4]/40'
+                      ? 'bg-[#A6B7D4]/10 text-[#A6B7D4] border border-transparent'
                       : 'bg-[#0E1118] text-[#A3A9B8] border border-[#1B1F28]'
                   }`}>
                     {inv.mannKendall.trend.toUpperCase()} ({inv.mannKendall.pValue < 0.05 ? 'SIG' : 'NS'})
@@ -704,7 +704,7 @@ export default function Reports() {
             </div>
 
             {newError && (
-              <div className="p-3 bg-[#E5484D]/15 border border-[#E5484D] text-[#E5484D] rounded text-xs flex items-center gap-2">
+              <div className="p-3 bg-[#E5484D]/10 border border-transparent text-[#E5484D] rounded text-xs flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{newError}</span>
               </div>
@@ -738,7 +738,7 @@ export default function Reports() {
                   <span className="text-xs font-mono font-medium text-[#F0EBDD]">
                     NASA TECHNICAL MEMORANDUM · PRINT & PDF STUDIO
                   </span>
-                  <span className="px-1.5 py-0.5 bg-[#4CC38A]/15 text-[#4CC38A] border border-[#4CC38A]/50 rounded text-[11px] font-mono font-medium">
+                  <span className="px-1.5 py-0.5 bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent rounded text-[11px] font-mono font-medium">
                     VECTOR 300+ DPI
                   </span>
                 </div>

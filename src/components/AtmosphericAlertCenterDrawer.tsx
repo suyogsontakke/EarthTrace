@@ -244,7 +244,7 @@ export default function AtmosphericAlertCenterDrawer({
               title={isStreaming ? "Pause Live Telemetry Stream" : "Resume Live Stream"}
               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 isStreaming 
-                  ? 'bg-[#4CC38A]/20 border-[#4CC38A]/50 text-[#4CC38A]' 
+                  ? 'bg-[#4CC38A]/10 border-transparent text-[#4CC38A]' 
                   : 'bg-[#0E1118] border-[#252A35] text-[#A3A9B8]'
               }`}
             >
@@ -334,7 +334,7 @@ export default function AtmosphericAlertCenterDrawer({
               <button
                 onClick={() => onTriggerSimulation('pm25_inversion')}
                 title="Inject Inversion PM2.5 Spike (>85 µg/m³)"
-                className="px-2 py-1 bg-[#E5484D]/15 hover:bg-[#E5484D]/25 border border-[#E5484D]/50 text-[#E5484D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1 bg-[#E5484D]/10 hover:bg-[#E5484D]/10 border border-transparent text-[#E5484D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <Flame className="w-3 h-3 text-[#E5484D]" />
                 <span>PM2.5 Spike</span>
@@ -342,7 +342,7 @@ export default function AtmosphericAlertCenterDrawer({
               <button
                 onClick={() => onTriggerSimulation('stagnation_calm')}
                 title="Inject Calm Stagnation (<1.5 m/s)"
-                className="px-2 py-1 bg-[#F0B44D]/15 hover:bg-[#F0B44D]/25 border border-[#F0B44D]/50 text-[#F0B44D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
+                className="px-2 py-1 bg-[#F0B44D]/10 hover:bg-[#F0B44D]/10 border border-transparent text-[#F0B44D] font-mono text-[11px] rounded transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <AlertTriangle className="w-3 h-3 text-[#F0B44D]" />
                 <span>Wind stagnation</span>
@@ -375,7 +375,7 @@ export default function AtmosphericAlertCenterDrawer({
                   {unacknowledgedCount > 0 && (
                     <button
                       onClick={onAcknowledgeAll}
-                      className="px-2.5 py-1 bg-[#4CC38A]/20 hover:bg-[#4CC38A]/30 border border-[#4CC38A]/50 text-[#4CC38A] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 bg-[#4CC38A]/10 hover:bg-[#4CC38A]/30 border border-transparent text-[#4CC38A] rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <CheckCheck className="w-3.5 h-3.5" />
                       <span>Acknowledge all</span>
@@ -474,10 +474,10 @@ export default function AtmosphericAlertCenterDrawer({
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-medium  border ${
                               isCritical 
-                                ? 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/40' 
+                                ? 'bg-[#E5484D]/10 text-[#E5484D] border-transparent' 
                                 : isWarning 
-                                  ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/40' 
-                                  : 'bg-[#A6B7D4]/20 text-[#A6B7D4] border-[#A6B7D4]/40'
+                                  ? 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent' 
+                                  : 'bg-[#A6B7D4]/10 text-[#A6B7D4] border-transparent'
                             }`}>
                               {breach.severity}
                             </span>
@@ -525,7 +525,7 @@ export default function AtmosphericAlertCenterDrawer({
                           {!breach.acknowledged ? (
                             <button
                               onClick={() => onAcknowledgeBreach(breach.id)}
-                              className="px-2.5 py-1 bg-[#4CC38A]/20 hover:bg-[#4CC38A]/30 border border-[#4CC38A]/60 text-[#4CC38A] rounded-lg text-xs font-mono font-medium transition-colors flex items-center gap-1 cursor-pointer shadow"
+                              className="px-2.5 py-1 bg-[#4CC38A]/10 hover:bg-[#4CC38A]/30 border border-transparent text-[#4CC38A] rounded-lg text-xs font-mono font-medium transition-colors flex items-center gap-1 cursor-pointer shadow"
                             >
                               <Check className="w-3.5 h-3.5" />
                               <span>Acknowledge</span>
@@ -652,10 +652,10 @@ export default function AtmosphericAlertCenterDrawer({
 
                           <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-medium  border ${
                             isCritical 
-                              ? 'bg-[#E5484D]/20 text-[#E5484D] border-[#E5484D]/40' 
+                              ? 'bg-[#E5484D]/10 text-[#E5484D] border-transparent' 
                               : isWarning 
-                                ? 'bg-[#F0B44D]/20 text-[#F0B44D] border-[#F0B44D]/40' 
-                                : 'bg-[#A6B7D4]/20 text-[#A6B7D4] border-[#A6B7D4]/40'
+                                ? 'bg-[#F0B44D]/10 text-[#F0B44D] border-transparent' 
+                                : 'bg-[#A6B7D4]/10 text-[#A6B7D4] border-transparent'
                           }`}>
                             {rule.severity}
                           </span>
@@ -724,7 +724,7 @@ export default function AtmosphericAlertCenterDrawer({
                         {rule.id.startsWith('rule-') && !DEFAULT_ATMOSPHERIC_RULES.some(d => d.id === rule.id) && (
                           <button
                             onClick={() => onDeleteRule(rule.id)}
-                            className="p-1.5 bg-[#E5484D]/15 hover:bg-[#E5484D]/25 border border-[#E5484D]/40 text-[#E5484D] rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 bg-[#E5484D]/10 hover:bg-[#E5484D]/10 border border-transparent text-[#E5484D] rounded-lg transition-colors cursor-pointer"
                             title="Delete Custom Rule"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -822,11 +822,11 @@ export default function AtmosphericAlertCenterDrawer({
                           {/* Status */}
                           <td className="p-3 text-center">
                             {isBreached ? (
-                              <span className="px-1.5 py-0.5 bg-[#E5484D]/20 text-[#E5484D] border border-[#E5484D]/50 rounded text-[11px] font-medium">
+                              <span className="px-1.5 py-0.5 bg-[#E5484D]/10 text-[#E5484D] border border-transparent rounded text-[11px] font-medium">
                                 BREACH
                               </span>
                             ) : (
-                              <span className="px-1.5 py-0.5 bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50 rounded text-[11px] font-medium">
+                              <span className="px-1.5 py-0.5 bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent rounded text-[11px] font-medium">
                                 NOMINAL
                               </span>
                             )}

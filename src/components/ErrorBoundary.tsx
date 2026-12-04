@@ -34,7 +34,7 @@ export default class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-[#0B0D14] text-[#F0EBDD] flex items-center justify-center p-6 font-sans">
           <div className="max-w-md w-full bg-[#151922] border border-[#252A35] rounded-2xl p-6 text-center">
-            <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-[#E5484D]/15 border border-[#E5484D]/40 flex items-center justify-center text-[#E5484D]">
+            <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-[#E5484D]/10 border border-transparent flex items-center justify-center text-[#E5484D]">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <h2 className="text-lg font-medium text-[#F0EBDD] mb-2">Display telemetry interrupted</h2>

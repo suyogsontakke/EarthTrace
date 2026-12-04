@@ -1,7 +1,11 @@
 import { useRef, useEffect, useState } from 'react';
 import Globe, { GlobeMethods } from 'react-globe.gl';
 import { PRESET_LOCATIONS, PresetLocation } from '../lib/nasaPowerService';
-import { Layers, MapPin, Sparkles } from 'lucide-react';
+import {
+  Layers,
+  MapPin,
+  BrainCircuit
+} from 'lucide-react';
 
 interface ReactGlobeViewerProps {
   selectedLocation: { name: string; lat: number; lon: number };
@@ -133,7 +137,7 @@ export default function ReactGlobeViewer({
       {/* Interactive HUD Overlay */}
       <div className="absolute top-3 left-3 z-20 pointer-events-none">
         <div className="bg-[#121D2D]/90 backdrop-blur border border-[#252A35] rounded-xl px-3 py-2 flex items-center gap-2.5 font-mono text-xs text-[#E8EEF7]">
-          <Sparkles className="w-4 h-4 text-[#16C7D9]" />
+          <BrainCircuit className="w-4 h-4 text-[#16C7D9]" />
           <div>
             <div className="font-medium">REACT-GLOBE.GL 3D WEBGL ENGINE</div>
             <div className="text-[11px] text-[#8D9BB0]">Active Layer: <span className="text-[#16C7D9] font-medium">{activeLayer}</span> · Opacity: {layerOpacity}%</div>

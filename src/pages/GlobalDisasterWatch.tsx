@@ -3,34 +3,34 @@ import { motion } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { 
-  ShieldAlert, 
-  Flame, 
-  Search, 
-  Globe, 
-  GitCompare, 
-  Sparkles, 
-  AlertTriangle, 
-  Layers, 
-  Info, 
-  TrendingUp, 
-  Database, 
-  CheckCircle2, 
-  Clock, 
-  Radar, 
-  ArrowRight, 
-  RefreshCw, 
-  ExternalLink, 
-  X, 
-  BarChart2, 
-  Compass, 
-  Eye, 
-  ShieldCheck, 
+import {
+  ShieldAlert,
+  Flame,
+  Search,
+  Globe,
+  GitCompare,
+  AlertTriangle,
+  Layers,
+  Info,
+  TrendingUp,
+  Database,
+  CheckCircle2,
+  Clock,
+  Radar,
+  ArrowRight,
+  RefreshCw,
+  ExternalLink,
+  X,
+  BarChart2,
+  Compass,
+  Eye,
+  ShieldCheck,
   HelpCircle,
   Activity,
   SlidersHorizontal,
   ChevronDown,
-  Maximize2
+  Maximize2,
+  BrainCircuit
 } from 'lucide-react';
 import PageContainer from '../components/PageContainer';
 import { 
@@ -391,7 +391,7 @@ export default function GlobalDisasterWatch() {
                             <div>Rank: <strong>#{c.informRisk.rank}</strong></div>
                           </div>
                           {c.activeAlerts.length > 0 ? (
-                            <div className="p-1 bg-[#E5484D]/15 border border-[#E5484D]/40 rounded text-[#E5484D] font-medium text-[11px]">
+                            <div className="p-1 bg-[#E5484D]/10 border border-transparent rounded text-[#E5484D] font-medium text-[11px]">
                               Active: {c.activeAlerts[0].title}
                             </div>
                           ) : (
@@ -449,8 +449,8 @@ export default function GlobalDisasterWatch() {
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg font-medium text-[#F0EBDD] tracking-tight">{selectedCountry.name}</h2>
                     <span className={`text-[11px] font-mono px-2 py-0.5 rounded font-medium ${
-                      selectedCountry.informRisk.category === 'Very High' ? 'bg-[#E5484D]/15 text-[#E5484D] border border-[#E5484D]/40' :
-                      selectedCountry.informRisk.category === 'High' ? 'bg-[#F0B44D]/15 text-[#F0B44D] border border-[#F0B44D]/40' :
+                      selectedCountry.informRisk.category === 'Very High' ? 'bg-[#E5484D]/10 text-[#E5484D] border border-transparent' :
+                      selectedCountry.informRisk.category === 'High' ? 'bg-[#F0B44D]/10 text-[#F0B44D] border border-transparent' :
                       'bg-[#0E1118] text-[#A3A9B8] border border-[#252A35]'
                     }`}>
                       {selectedCountry.informRisk.category} Risk
@@ -501,7 +501,7 @@ export default function GlobalDisasterWatch() {
               <button
                 onClick={() => setDetailTab('blindspot')}
                 className={`px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap flex items-center gap-1 ${
-                  detailTab === 'blindspot' ? 'bg-[#F0B44D]/15 text-[#F0B44D] border border-[#F0B44D]/50 font-medium' : 'text-[#A3A9B8] hover:text-[#F0B44D]'
+                  detailTab === 'blindspot' ? 'bg-[#F0B44D]/10 text-[#F0B44D] border border-transparent font-medium' : 'text-[#A3A9B8] hover:text-[#F0B44D]'
                 }`}
               >
                 <Radar className="w-3 h-3 text-[#F0B44D]" />
@@ -513,7 +513,7 @@ export default function GlobalDisasterWatch() {
                   detailTab === 'ai' ? 'bg-[#1A1E28] text-[#A3A9B8] border border-[#252A35] font-medium' : 'text-[#A3A9B8] hover:text-[#A3A9B8]'
                 }`}
               >
-                <Sparkles className="w-3 h-3 text-[#A3A9B8]" />
+                <BrainCircuit className="w-3 h-3 text-[#A3A9B8]" />
                 <span>AI Intelligence</span>
               </button>
             </div>
@@ -560,14 +560,14 @@ export default function GlobalDisasterWatch() {
                       selectedCountry.activeAlerts.map(alert => (
                         <div 
                           key={alert.id}
-                          className="p-3 rounded-xl bg-[#11141C] border border-[#E5484D]/50 space-y-1.5"
+                          className="p-3 rounded-xl bg-[#11141C] border border-transparent space-y-1.5"
                         >
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-medium text-[#E5484D] flex items-center gap-1.5">
                               <AlertTriangle className="w-3.5 h-3.5 text-[#E5484D]" />
                               {alert.title}
                             </span>
-                            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#E5484D]/15 text-[#E5484D] border border-[#E5484D]/40">
+                            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#E5484D]/10 text-[#E5484D] border border-transparent">
                               {alert.source} · {alert.severity}
                             </span>
                           </div>
@@ -765,13 +765,13 @@ export default function GlobalDisasterWatch() {
               {detailTab === 'blindspot' && (
                 <div className="space-y-4">
                   {/* Blindspot Telemetry Metrics Strip */}
-                  <div className="p-3 bg-[#11141C] rounded-xl border border-[#F0B44D]/40 space-y-3">
+                  <div className="p-3 bg-[#11141C] rounded-xl border border-transparent space-y-3">
                     <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
                       <div className="flex items-center gap-1.5 text-xs font-mono font-medium text-[#F0B44D]">
                         <Radar className="w-3.5 h-3.5 text-[#F0B44D] animate-spin" />
                         <span>72-Hour Blindspot observation status</span>
                       </div>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F0B44D]/15 text-[#F0B44D] border border-[#F0B44D]/40 font-medium">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F0B44D]/10 text-[#F0B44D] border border-transparent font-medium">
                         {selectedCountry.blindspot.confidenceClassification}
                       </span>
                     </div>
@@ -853,7 +853,7 @@ export default function GlobalDisasterWatch() {
                   <div className="p-3 bg-[#11141C] rounded-xl border border-[#252A35] space-y-2">
                     <div className="flex items-center justify-between border-b border-[#252A35] pb-2">
                       <div className="flex items-center gap-1.5 text-xs font-mono font-medium text-[#A3A9B8]">
-                        <Sparkles className="w-3.5 h-3.5 text-[#A3A9B8]" />
+                        <BrainCircuit className="w-3.5 h-3.5 text-[#A3A9B8]" />
                         <span>GEMINI 3.8 FLASH DISASTER CO-PILOT</span>
                       </div>
                       <span className="text-[11px] font-mono text-[#A6B7D4]">Strictly grounded</span>
@@ -905,7 +905,7 @@ export default function GlobalDisasterWatch() {
                         disabled={loadingAi}
                         className="px-3 py-1.5 rounded-lg bg-[#A6B7D4] hover:bg-[#B8C6DF] text-[#0B0D14] text-xs font-mono font-medium transition cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shrink-0"
                       >
-                        {loadingAi ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                        {loadingAi ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <BrainCircuit className="w-3.5 h-3.5" />}
                         <span>Ask AI</span>
                       </button>
                     </div>
@@ -952,7 +952,7 @@ export default function GlobalDisasterWatch() {
                   )}
 
                   {aiError && (
-                    <div className="p-3 bg-[#E5484D]/15 border border-[#E5484D]/40 rounded-xl text-xs text-[#E5484D]">
+                    <div className="p-3 bg-[#E5484D]/10 border border-transparent rounded-xl text-xs text-[#E5484D]">
                       {aiError}
                     </div>
                   )}

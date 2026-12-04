@@ -357,8 +357,8 @@ export default function AtmosphericColumn3D({
         <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
           <div className={`px-2.5 py-1 rounded-lg text-xs font-mono border backdrop-blur flex items-center gap-1.5 ${
             isStagnant 
-              ? 'bg-[#E5484D]/20 border-[#E5484D]/50 text-[#E5484D]' 
-              : 'bg-[#4CC38A]/20 border-[#4CC38A]/50 text-[#4CC38A]'
+              ? 'bg-[#E5484D]/10 border-transparent text-[#E5484D]' 
+              : 'bg-[#4CC38A]/10 border-transparent text-[#4CC38A]'
           }`}>
             <span className={`w-2 h-2 rounded-full ${isStagnant ? 'bg-[#E5484D] animate-pulse' : 'bg-[#4CC38A]'}`}></span>
             <span>Ventilation Coeff Vc: {ventilationCoeff.toLocaleString()} m²/s ({isStagnant ? 'Stagnant Smog Trap' : 'Clean Dispersion'})</span>

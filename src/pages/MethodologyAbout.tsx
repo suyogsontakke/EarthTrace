@@ -168,7 +168,7 @@ export default function MethodologyAbout() {
                   <button
                     onClick={() => setCacheEnabled(!cacheEnabled)}
                     className={`px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer ${
-                      cacheEnabled ? 'bg-[#4CC38A]/20 text-[#4CC38A] border border-[#4CC38A]/50' : 'bg-[#0E1118] text-[#A3A9B8]'
+                      cacheEnabled ? 'bg-[#4CC38A]/10 text-[#4CC38A] border border-transparent' : 'bg-[#0E1118] text-[#A3A9B8]'
                     }`}
                   >
                     {cacheEnabled ? 'Enabled, 1h TTL' : 'Disabled'}
